@@ -149,7 +149,7 @@ public class GetFlixNetwork {
             });
         }
         remote.getDeclaredMethod("checkReceiveTime")
-            .insertBefore("{ if (getGameState() < 2 || kotori.util.Clock.time() - lastrecvtime < 90000) return; }");
+            .insertBefore("{ if (getGameState() < 2 || getStagePanel() == null || kotori.util.Clock.time() - lastrecvtime < 180000) return; }");
         emit(remote, args[1]);
     }
 }
