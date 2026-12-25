@@ -230,6 +230,8 @@ export function createRuntime(container, statusEl) {
   }
 
   let slot = '';
+  const jpegCanvas = document.createElement('canvas');
+  const jpegCtx = jpegCanvas.getContext('2d', { willReadFrequently: true });
   const natives = {
     Java_ga2_client_WebClient_profile: () => slot,
     Java_ga2_client_WebClient_returnToLogin: () => { location.reload(); },
@@ -246,14 +248,15 @@ export function createRuntime(container, statusEl) {
     Java_kotori_gfx_MovieTexture_decodeJpeg: async (_, encoded, w, h, rgb) => {
       const image = await createImageBitmap(new Blob([encoded.slice()], {type:'image/jpeg'}));
       try {
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.translate(0,h);
-        ctx.scale(1,-1);
-        ctx.drawImage(image,0,0);
-        const pixels = ctx.getImageData(0,0,w,h).data;
+        if (jpegCanvas.width !== w) jpegCanvas.width = w;
+        if (jpegCanvas.height !== h) jpegCanvas.height = h;
+        jpegCtx.save();
+        jpegCtx.clearRect(0, 0, w, h);
+        jpegCtx.translate(0, h);
+        jpegCtx.scale(1, -1);
+        jpegCtx.drawImage(image, 0, 0);
+        jpegCtx.restore();
+        const pixels = jpegCtx.getImageData(0, 0, w, h).data;
         for (let i = 0, out = 0; i < pixels.length; i += 4) {
           rgb[out++] = pixels[i];
           rgb[out++] = pixels[i+1];
@@ -315,6 +318,11 @@ export function createRuntime(container, statusEl) {
         if (skinBtn) skinBtn.disabled = true;
         document.getElementById('moreMenu').hidden = true;
         document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+        for (const [popId, btnId] of [['modesPopover','btnModes'],['gearPopover','btnGear']]) {
+          const pop = document.getElementById(popId), btn = document.getElementById(btnId);
+          if (pop) pop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
         canvas.focus();
         resolve(mode);
       };

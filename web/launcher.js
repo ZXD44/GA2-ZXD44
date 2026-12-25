@@ -35,25 +35,33 @@ function updateLanguage() {
   $('invite').textContent = $('invite').dataset.channel ? t('ห้องของฉัน','My channel') : t('สร้างห้อง','Create room');
   $('destinations').options[0].text = t('พื้นที่ทั้งหมด & กาชา…','All areas & Gacha…');
   $('btnMyRoom').querySelector('span').textContent = t('ห้องของฉัน','My Room');
-  $('btnTour').querySelector('span').textContent = t('ทัวร์นาเมนต์','Tournament');
-  $('btnStreet').querySelector('span').textContent = t('สตรีทไฟท์','Street Fight');
-  $('btnEquip').querySelector('span').textContent = t('แต่งตัว','Equip');
-  $('btnSkin').querySelector('span').textContent = t('สกิน','Skin');
-  $('btnShop').querySelector('span').textContent = t('ร้านค้า','Shop');
-  $('lblAreas').textContent = t('พื้นที่เสริมและกาชา','Areas & Gacha');
+  $('btnModes').querySelector('span').textContent = t('โหมดเล่น','Play Modes');
+  $('btnGear').querySelector('span').textContent = t('ตัวละคร & ร้าน','Character & Shop');
+  $('lblPvp').textContent = t('โหมดต่อสู้ PvP','PvP Modes');
+  $('lblPve').textContent = t('มินิเกม & เควสต์','Minigames & PvE');
+  $('lblGear').textContent = t('ตัวละคร & ร้านค้า','Character & Shop');
+  $('btnTour').textContent = t('ทัวร์นาเมนต์','Tournament');
+  $('btnStreet').textContent = t('สตรีทไฟท์','Street Fight');
+  $('btnTeamStreet').textContent = t('Team Street','Team Street');
+  $('btnTeamDogfight').textContent = t('Team Dogfight','Team Dogfight');
+  $('btnEquip').textContent = t('แต่งตัว','Equip');
+  $('btnSkin').textContent = t('นำเข้าสกิน .skin2','Import .skin2 Skin');
+  $('btnShop').textContent = t('ร้านค้า','Shop');
+  $('lblAreas').textContent = t('กาชา & พื้นที่ทั้งหมด','Gacha & All Areas');
   $('lblSystem').textContent = t('ตั้งค่าระบบ','System');
   $('btnStadium').textContent = t('สนามบอล (Stadium)','Goal Shoot (Stadium)');
   $('btnEndless').textContent = t('ดันเจี้ยนไม่รู้จบ','Endless Dungeon');
-  $('btnMegaHQ').textContent = t('เควสต์ NPC (HQ)','NPC Quests (HQ)');
+  $('btnMegaHQ').textContent = t('ศูนย์เควสต์ NPC','NPC Quests (HQ)');
   $('btnMarket').textContent = t('ตลาด (Market)','Market');
   $('btnQuests').textContent = t('เควสต์ (Quests)','Quests');
   $('menuToggle').title = $('menuToggle').setAttribute('aria-label', t('เมนู','Menu')) || t('เมนู','Menu');
   const mode = Number($('destinations').dataset.mode || -1);
-  for (const tab of document.querySelectorAll('#hudActions [data-mode-tab]')) {
-    const active = Number(tab.dataset.modeTab) === mode;
-    tab.classList.toggle('active', active);
-    tab.setAttribute('aria-current', active ? 'page' : 'false');
-  }
+  const inRoom = mode === 14;
+  $('btnMyRoom').classList.toggle('active', inRoom);
+  $('btnMyRoom').setAttribute('aria-current', inRoom ? 'page' : 'false');
+  const inOtherMode = mode >= 0 && mode !== 14;
+  $('btnModes').classList.toggle('active', inOtherMode);
+  $('btnModes').setAttribute('aria-current', inOtherMode ? 'page' : 'false');
   const p = Number($('destinations').dataset.players || 1);
   $('roomPlayers').textContent = t(`${p} คน`, `${p} online`);
   $('chatInput').placeholder = t('แชตในห้อง… (Enter)', 'Room chat… (Enter)');
@@ -234,19 +242,35 @@ document.addEventListener('click', e => {
 });
 
 const moreMenu = $('moreMenu'), menuToggle = $('menuToggle');
-function setMenuOpen(open) {
-  moreMenu.hidden = !open;
-  menuToggle.setAttribute('aria-expanded', String(open));
+const menus = [
+  [moreMenu, menuToggle],
+  [$('modesPopover'), $('btnModes')],
+  [$('gearPopover'), $('btnGear')],
+];
+function closeAllMenus(except = null) {
+  for (const [panel, btn] of menus) {
+    if (panel === except) continue;
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
 }
-menuToggle.onclick = e => { e.stopPropagation(); setMenuOpen(moreMenu.hidden); };
+for (const [panel, btn] of menus) {
+  btn.onclick = e => {
+    e.stopPropagation();
+    const open = panel.hidden;
+    closeAllMenus(panel);
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  panel.addEventListener('click', e => {
+    if (e.target.closest('button')) closeAllMenus();
+  });
+}
 document.addEventListener('click', e => {
-  if (!moreMenu.hidden && !moreMenu.contains(e.target) && e.target !== menuToggle) setMenuOpen(false);
-});
-moreMenu.addEventListener('click', e => {
-  if (e.target.closest('button')) setMenuOpen(false);
+  if (!menus.some(([p, b]) => p.contains(e.target) || b === e.target || b.contains(e.target))) closeAllMenus();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !moreMenu.hidden) { e.stopPropagation(); setMenuOpen(false); }
+  if (e.key === 'Escape' && menus.some(([p]) => !p.hidden)) { e.stopPropagation(); closeAllMenus(); }
 });
 
 function toggleLog() {

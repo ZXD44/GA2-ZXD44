@@ -46,9 +46,12 @@ public final class ChannelServer extends WebStages {
         File save = new File(directory, "player-" + user.info.name + ".dat");
         File pending = new File(save.getPath() + ".tmp");
         File previous = new File(save.getPath() + ".bak");
-        try (var out = new ExternalizerOutputStream(new FileOutputStream(pending))) {
+        ByteArrayOutputStream buf = new ByteArrayOutputStream(32768);
+        try (var out = new ExternalizerOutputStream(buf)) {
             out.writeObject(user);
         }
+        byte[] raw = buf.toByteArray();
+        java.nio.file.Files.write(pending.toPath(), raw);
         if (previous.exists() && !previous.delete()) throw new IOException("Cannot rotate character backup");
         if (!save.renameTo(previous)) throw new IOException("Cannot back up character");
         if (!pending.renameTo(save)) {
@@ -56,7 +59,7 @@ public final class ChannelServer extends WebStages {
             throw new IOException("Cannot update character");
         }
         if (cloud != null) {
-            try { cloud.saveData(user.info.name, java.nio.file.Files.readAllBytes(save.toPath())); }
+            try { cloud.saveData(user.info.name, raw); }
             catch (Throwable ignored) {}
         }
     }
@@ -102,7 +105,9 @@ public final class ChannelServer extends WebStages {
                         if (name.equals(loaded.info.name)) {
                             unlockWardrobe(loaded.items);
                             File pending = new File(save.getPath() + ".tmp");
-                            try (var out = new ExternalizerOutputStream(new FileOutputStream(pending))) { out.writeObject(loaded); }
+                            ByteArrayOutputStream buf = new ByteArrayOutputStream(32768);
+                            try (var out = new ExternalizerOutputStream(buf)) { out.writeObject(loaded); }
+                            java.nio.file.Files.write(pending.toPath(), buf.toByteArray());
                             File previous = new File(save.getPath() + ".bak");
                             if (previous.exists()) previous.delete();
                             if (save.exists()) save.renameTo(previous);
@@ -116,7 +121,7 @@ public final class ChannelServer extends WebStages {
         if (local && !save.exists() && new File(save.getPath() + ".bak").exists())
             throw new IOException("Previous character backup present");
         if (local && save.exists()) {
-            try (var in = new ExternalizerInputStream(new FileInputStream(save))) {
+            try (var in = new ExternalizerInputStream(new BufferedInputStream(new FileInputStream(save), 32768))) {
                 UserData loaded = (UserData)in.readObject();
                 if (!name.equals(loaded.info.name)) throw new IOException("Character name mismatch");
                 unlockWardrobe(loaded.items);
@@ -130,10 +135,13 @@ public final class ChannelServer extends WebStages {
         user.talkflags.setFlag(11, true);
         if (local) {
             File pending = new File(save.getPath() + ".tmp");
-            try (var out = new ExternalizerOutputStream(new FileOutputStream(pending))) { out.writeObject(user); }
+            ByteArrayOutputStream buf = new ByteArrayOutputStream(32768);
+            try (var out = new ExternalizerOutputStream(buf)) { out.writeObject(user); }
+            byte[] raw = buf.toByteArray();
+            java.nio.file.Files.write(pending.toPath(), raw);
             if (save.exists() || !pending.renameTo(save)) throw new IOException("Cannot save character");
             if (cloud != null) {
-                try { cloud.saveData(user.info.name, java.nio.file.Files.readAllBytes(save.toPath())); }
+                try { cloud.saveData(user.info.name, raw); }
                 catch (Throwable ignored) {}
             }
         }

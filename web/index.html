@@ -31,28 +31,17 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
       <span>ห้องของฉัน</span>
     </button>
-    <button id="btnTour" type="button" data-dest="2" data-mode-tab="2" class="hud-tab">
+    <button id="btnModes" type="button" class="hud-tab hud-drop-btn" aria-controls="modesPopover" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v4a6 6 0 0 1-12 0V4Zm-3 1h3v3a3 3 0 0 1-3-3Zm18 0h-3v3a3 3 0 0 0 3-3ZM12 14v5m-4 2h8"/></svg>
-      <span>ทัวร์นาเมนต์</span>
+      <span>โหมดเล่น</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
-    <button id="btnStreet" type="button" data-dest="4" data-mode-tab="4" class="hud-tab">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg>
-      <span>สตรีทไฟท์</span>
-    </button>
-    <span class="hud-div" aria-hidden="true"></span>
-    <button id="btnEquip" type="button" data-dest="100" class="hud-btn">
+    <button id="btnGear" type="button" class="hud-btn hud-drop-btn" aria-controls="gearPopover" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0"/></svg>
-      <span>แต่งตัว</span>
-    </button>
-    <button id="btnSkin" type="button" class="hud-btn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4-4 4 4M4 17v3h16v-3"/></svg>
-      <span>สกิน</span>
+      <span>ตัวละคร &amp; ร้าน</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <input id="skinFile" type="file" accept=".skin2" hidden>
-    <button id="btnShop" type="button" data-dest="101" class="hud-btn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Zm3 0V6a3 3 0 0 1 6 0v1"/></svg>
-      <span>ร้านค้า</span>
-    </button>
   </nav>
   <div class="bar-right">
     <button id="invite" hidden>สร้างห้อง</button>
@@ -61,18 +50,40 @@
     </button>
   </div>
 </header>
-<aside id="moreMenu" hidden aria-label="เมนูเพิ่มเติม">
-  <div id="menuAreas" class="menu-group" hidden>
-    <div class="menu-label" id="lblAreas">พื้นที่เสริมและกาชา</div>
+<div id="modesPopover" class="hud-popover" hidden role="menu" aria-label="โหมดเล่น">
+  <div class="menu-group">
+    <div class="menu-label" id="lblPvp">โหมดต่อสู้ PvP</div>
     <div class="menu-row">
+      <button id="btnTour" type="button" data-dest="2" class="menu-chip">ทัวร์นาเมนต์</button>
+      <button id="btnStreet" type="button" data-dest="4" class="menu-chip">สตรีทไฟท์</button>
       <button id="btnTeamBattle" type="button" data-dest="21" class="menu-chip">Team Battle</button>
+      <button id="btnTeamStreet" type="button" data-dest="22" class="menu-chip">Team Street</button>
       <button id="btnDogfight" type="button" data-dest="28" class="menu-chip">Dogfight</button>
-      <button id="btnStadium" type="button" data-dest="12" class="menu-chip">สนามบอล</button>
-      <button id="btnEndless" type="button" data-dest="31" class="menu-chip">Endless</button>
-      <button id="btnMegaHQ" type="button" data-dest="13" class="menu-chip">ศูนย์เควสต์ NPC</button>
-      <button id="btnMarket" type="button" data-dest="11" class="menu-chip">Market</button>
-      <button id="btnQuests" type="button" data-dest="103" class="menu-chip">Quests</button>
+      <button id="btnTeamDogfight" type="button" data-dest="29" class="menu-chip">Team Dogfight</button>
     </div>
+  </div>
+  <div class="menu-group">
+    <div class="menu-label" id="lblPve">มินิเกม &amp; เควสต์</div>
+    <div class="menu-row">
+      <button id="btnStadium" type="button" data-dest="12" class="menu-chip">สนามบอล</button>
+      <button id="btnEndless" type="button" data-dest="31" class="menu-chip">ดันเจี้ยนไม่รู้จบ</button>
+      <button id="btnMegaHQ" type="button" data-dest="13" class="menu-chip">ศูนย์เควสต์ NPC</button>
+      <button id="btnQuests" type="button" data-dest="103" class="menu-chip">เควสต์ (Quests)</button>
+    </div>
+  </div>
+</div>
+<div id="gearPopover" class="hud-popover" hidden role="menu" aria-label="ตัวละครและร้านค้า">
+  <div class="menu-group">
+    <div class="menu-label" id="lblGear">ตัวละคร &amp; ร้านค้า</div>
+    <div class="menu-row">
+      <button id="btnEquip" type="button" data-dest="100" class="menu-chip">แต่งตัว</button>
+      <button id="btnSkin" type="button" class="menu-chip">นำเข้าสกิน .skin2</button>
+      <button id="btnShop" type="button" data-dest="101" class="menu-chip">ร้านค้า</button>
+      <button id="btnMarket" type="button" data-dest="11" class="menu-chip">ตลาด (Market)</button>
+    </div>
+  </div>
+  <div id="menuAreas" class="menu-group" hidden>
+    <div class="menu-label" id="lblAreas">กาชา &amp; พื้นที่ทั้งหมด</div>
     <select id="destinations" hidden aria-label="ไปยัง / Go to">
       <option value="" disabled selected>ไปยัง…</option>
       <option value="14">My Room</option>
@@ -92,6 +103,8 @@
       <optgroup id="machines" label="Gacha"></optgroup>
     </select>
   </div>
+</div>
+<aside id="moreMenu" hidden aria-label="เมนูเพิ่มเติม">
   <div class="menu-group">
     <div class="menu-label" id="lblSystem">ตั้งค่าระบบ</div>
     <button id="language" class="menu-item" aria-label="เปลี่ยนภาษาเป็นอังกฤษ">
