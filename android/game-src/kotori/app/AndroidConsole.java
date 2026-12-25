@@ -5,6 +5,7 @@ import android.opengl.EGLConfig;
 import android.opengl.EGLContext;
 import android.opengl.EGLDisplay;
 import android.opengl.EGLSurface;
+import android.os.Build;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.Surface;
@@ -56,7 +57,9 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
     private volatile int mouseX;
     private volatile int mouseY;
     private volatile int modifiers;
-    private long lastFrameNs;
+    private long fpsWindowNs;
+    private int fpsFrames;
+    private long profSwapNs;
 
     public void attachSurfaceView(SurfaceView sv, Runnable showKb, Runnable hideKb) {
         this.onShowKeyboard = showKb;
@@ -212,11 +215,18 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
         int action = e.getActionMasked();
         synchronized (mouseQueue) {
             if (action == MotionEvent.ACTION_DOWN) {
-                mouseQueue.addLast(new int[]{gx, gy, 1});
+                mouseQueue.addLast(new int[]{gx, gy, 1, 0});
             } else if (action == MotionEvent.ACTION_MOVE) {
-                mouseQueue.addLast(new int[]{gx, gy, 1});
+                // Coalesce consecutive ACTION_MOVE events to prevent input lag at 120-240Hz touch sampling
+                int[] tail = mouseQueue.peekLast();
+                if (tail != null && tail.length >= 4 && tail[3] == 1) {
+                    tail[0] = gx;
+                    tail[1] = gy;
+                } else {
+                    mouseQueue.addLast(new int[]{gx, gy, 1, 1});
+                }
             } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-                mouseQueue.addLast(new int[]{gx, gy, 0});
+                mouseQueue.addLast(new int[]{gx, gy, 0, 2});
             }
         }
     }
@@ -281,18 +291,9 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
 
     @Override
     public void yield() {
-        long now = System.nanoTime();
-        if (lastFrameNs != 0L) {
-            long remNs = FRAME_NS - (now - lastFrameNs);
-            if (remNs > 1_000_000L) {
-                try {
-                    Thread.sleep(remNs / 1_000_000L);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            }
-        }
-        lastFrameNs = System.nanoTime();
+        // Hardware VSync via eglSwapInterval(1) + Surface.setFrameRate paces frames smoothly;
+        // avoid coarse Thread.sleep() here which causes double-waits and 60->30 FPS drops.
+        Thread.yield();
     }
 
     @Override
@@ -468,6 +469,14 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
         if (!EGL14.eglMakeCurrent(eglDisplay, eglSurface, eglSurface, eglContext)) {
             throw new RuntimeException("eglMakeCurrent failed: " + EGL14.eglGetError());
         }
+        EGL14.eglSwapInterval(eglDisplay, 1);
+        if (Build.VERSION.SDK_INT >= 30 && surface != null && surface.isValid()) {
+            try {
+                surface.setFrameRate(60f, Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE);
+            } catch (Throwable t) {
+                Log.w(TAG, "setFrameRate skipped: " + t.getMessage());
+            }
+        }
         surfaceRecreated = false;
     }
 
@@ -498,7 +507,29 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
     public void swapBuffers() {
         if (eglDisplay == EGL14.EGL_NO_DISPLAY || eglSurface == EGL14.EGL_NO_SURFACE) return;
         GLAndroid.present(surfaceW, surfaceH);
+        long st0 = System.nanoTime();
         EGL14.eglSwapBuffers(eglDisplay, eglSurface);
+        profSwapNs += (System.nanoTime() - st0);
+        long now = System.nanoTime();
+        if (fpsWindowNs == 0L) {
+            fpsWindowNs = now;
+            fpsFrames = 0;
+        }
+        fpsFrames++;
+        long elapsed = now - fpsWindowNs;
+        if (elapsed >= 2_000_000_000L) {
+            float fps = (fpsFrames * 1_000_000_000f) / elapsed;
+            float invF = 1f / (fpsFrames * 1_000_000f);
+            Log.i(TAG, String.format("FPS=%.1f draws/f=%d draw=%.2fms pres=%.2fms swap=%.2fms",
+                    fps, GLAndroid.profDraws / fpsFrames,
+                    GLAndroid.profDrawNs * invF, GLAndroid.profPresentNs * invF, profSwapNs * invF));
+            GLAndroid.profDraws = 0;
+            GLAndroid.profDrawNs = 0;
+            GLAndroid.profPresentNs = 0;
+            profSwapNs = 0;
+            fpsWindowNs = now;
+            fpsFrames = 0;
+        }
     }
 
     @Override

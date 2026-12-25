@@ -93,11 +93,16 @@ public final class GLAndroid {
     private static float clearR = 0f, clearG = 0f, clearB = 0f, clearA = 1f;
     private static boolean colorMaskVal = true;
     private static int vbo, ebo, quadEbo;
-    private static int vboCap = 9 * 16384;
+    private static int vboCap = 9 * 4096;
     private static int vboCursor = 0;
+    private static int attribBase = 0;
     private static int quadCap = 0;
     private static int eboCap = 0;
+    private static int eboCursor = 0;
     private static int boundEbo = 0;
+    public static int profDraws = 0;
+    public static long profDrawNs = 0;
+    public static long profPresentNs = 0;
 
     // CPU vertex stream (XYZ, RGBA, UV = 9 floats per vertex)
     private static float[] vertices = new float[9 * 1024];
@@ -186,6 +191,8 @@ public final class GLAndroid {
         eboCap = 0;
         boundEbo = 0;
         vboCursor = 0;
+        eboCursor = 0;
+        attribBase = 0;
         fbWidth = 0;
         fbHeight = 0;
         gDepthTest = false; gDepthMask = true; gStencilTest = false; gBlend = false; gScissor = false; gCull = false;
@@ -217,13 +224,12 @@ public final class GLAndroid {
         ebo = bufs[1];
         quadEbo = bufs[2];
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo);
-        GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, vboCap * 4, null, GLES30.GL_STREAM_DRAW);
+        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0);
         GLES30.glEnableVertexAttribArray(0);
-        GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, 36, 0);
         GLES30.glEnableVertexAttribArray(1);
-        GLES30.glVertexAttribPointer(1, 4, GLES30.GL_FLOAT, false, 36, 12);
         GLES30.glEnableVertexAttribArray(2);
-        GLES30.glVertexAttribPointer(2, 2, GLES30.GL_FLOAT, false, 36, 28);
+        GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, 0);
+        boundEbo = 0;
 
         int[] fb = new int[1];
         GLES30.glGenFramebuffers(1, fb, 0);
@@ -286,6 +292,7 @@ public final class GLAndroid {
 
     public static void present(int surfaceW, int surfaceH) {
         if (!initialized || rttTex != null) return;
+        long pt0 = System.nanoTime();
         int sw = Math.max(1, surfaceW);
         int sh = Math.max(1, surfaceH);
         int fw = Math.max(1, fbWidth);
@@ -319,9 +326,10 @@ public final class GLAndroid {
         GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, frameTex);
         FloatBuffer qb = ensureVertBuf(36);
         qb.put(PRESENT_QUAD, 0, 36);
-        qb.flip();
-        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo);
-        GLES30.glBufferSubData(GLES30.GL_ARRAY_BUFFER, 0, 36 * 4, qb);
+        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0);
+        qb.position(0); GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, 36, qb);
+        qb.position(3); GLES30.glVertexAttribPointer(1, 4, GLES30.GL_FLOAT, false, 36, qb);
+        qb.position(7); GLES30.glVertexAttribPointer(2, 2, GLES30.GL_FLOAT, false, 36, qb);
         GLES30.glDrawArrays(GLES30.GL_TRIANGLE_FAN, 0, 4);
 
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, frameFbo);
@@ -338,6 +346,8 @@ public final class GLAndroid {
         gAt = -1;
         gMvpDirty = true;
         vboCursor = 0;
+        eboCursor = 0;
+        profPresentNs += (System.nanoTime() - pt0);
     }
 
     private static void reserveVerts(int count) {
@@ -474,7 +484,16 @@ public final class GLAndroid {
         boundEbo = quadEbo;
     }
 
-    private static void uploadDynIdx(int len) {
+    private static void setAttribBase(int vertexOffset) {
+        if (attribBase == vertexOffset) return;
+        attribBase = vertexOffset;
+        int baseBytes = vertexOffset * 36;
+        GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, 36, baseBytes);
+        GLES30.glVertexAttribPointer(1, 4, GLES30.GL_FLOAT, false, 36, baseBytes + 12);
+        GLES30.glVertexAttribPointer(2, 2, GLES30.GL_FLOAT, false, 36, baseBytes + 28);
+    }
+
+    private static int uploadDynIdx(int len) {
         if (boundEbo != ebo) {
             GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, ebo);
             boundEbo = ebo;
@@ -483,28 +502,30 @@ public final class GLAndroid {
         ib.put(dynIdx, 0, len);
         ib.flip();
         if (len > eboCap) {
-            eboCap = Math.max(len, eboCap > 0 ? eboCap * 2 : 1024);
+            eboCap = Math.max(len, eboCap > 0 ? eboCap * 2 : 16384);
             GLES30.glBufferData(GLES30.GL_ELEMENT_ARRAY_BUFFER, eboCap * 4, null, GLES30.GL_STREAM_DRAW);
+            eboCursor = 0;
+        } else if (eboCursor + len > eboCap) {
+            GLES30.glBufferData(GLES30.GL_ELEMENT_ARRAY_BUFFER, eboCap * 4, null, GLES30.GL_STREAM_DRAW);
+            eboCursor = 0;
         }
-        GLES30.glBufferSubData(GLES30.GL_ELEMENT_ARRAY_BUFFER, 0, len * 4, ib);
+        int offsetBytes = eboCursor * 4;
+        GLES30.glBufferSubData(GLES30.GL_ELEMENT_ARRAY_BUFFER, offsetBytes, len * 4, ib);
+        eboCursor += len;
+        return offsetBytes;
     }
 
     private static void drawBatch(int mode, int n, float[] src) {
         if (!initialized || n <= 0) return;
+        long dt0 = System.nanoTime();
+        profDraws++;
         applyState();
         int floats = n * 9;
-        boolean indexed = (mode == 7 && n != 4) || mode == 8 || mode == 9;
-        if (floats > vboCap) {
-            vboCap = Math.max(floats, vboCap * 2);
-            GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, vboCap * 4, null, GLES30.GL_STREAM_DRAW);
-        }
-        if (indexed || vboCursor + floats > vboCap) vboCursor = 0;
-        int first = vboCursor / 9;
         FloatBuffer fb = ensureVertBuf(floats);
         fb.put(src, 0, floats);
-        fb.flip();
-        GLES30.glBufferSubData(GLES30.GL_ARRAY_BUFFER, vboCursor * 4, floats * 4, fb);
-        vboCursor += floats;
+        fb.position(0); GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, 36, fb);
+        fb.position(3); GLES30.glVertexAttribPointer(1, 4, GLES30.GL_FLOAT, false, 36, fb);
+        fb.position(7); GLES30.glVertexAttribPointer(2, 2, GLES30.GL_FLOAT, false, 36, fb);
 
         int prim;
         switch (mode) {
@@ -524,6 +545,7 @@ public final class GLAndroid {
                     boundEbo = quadEbo;
                 }
                 GLES30.glDrawElements(GLES30.GL_TRIANGLES, q * 6, GLES30.GL_UNSIGNED_INT, 0);
+                profDrawNs += (System.nanoTime() - dt0);
                 return;
             }
             case 8: {
@@ -536,8 +558,15 @@ public final class GLAndroid {
                     dynIdx[j++] = b0; dynIdx[j++] = b0 + 1; dynIdx[j++] = b0 + 3;
                     dynIdx[j++] = b0; dynIdx[j++] = b0 + 3; dynIdx[j++] = b0 + 2;
                 }
-                uploadDynIdx(len);
-                GLES30.glDrawElements(GLES30.GL_TRIANGLES, len, GLES30.GL_UNSIGNED_INT, 0);
+                if (boundEbo != 0) {
+                    GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, 0);
+                    boundEbo = 0;
+                }
+                IntBuffer ib = ensureIdxBuf(len);
+                ib.put(dynIdx, 0, len);
+                ib.flip();
+                GLES30.glDrawElements(GLES30.GL_TRIANGLES, len, GLES30.GL_UNSIGNED_INT, ib);
+                profDrawNs += (System.nanoTime() - dt0);
                 return;
             }
             case 9: {
@@ -547,13 +576,21 @@ public final class GLAndroid {
                 for (int i = 0, j = 0; i < n - 2; i++) {
                     dynIdx[j++] = 0; dynIdx[j++] = i + 1; dynIdx[j++] = i + 2;
                 }
-                uploadDynIdx(len);
-                GLES30.glDrawElements(GLES30.GL_TRIANGLES, len, GLES30.GL_UNSIGNED_INT, 0);
+                if (boundEbo != 0) {
+                    GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, 0);
+                    boundEbo = 0;
+                }
+                IntBuffer ib = ensureIdxBuf(len);
+                ib.put(dynIdx, 0, len);
+                ib.flip();
+                GLES30.glDrawElements(GLES30.GL_TRIANGLES, len, GLES30.GL_UNSIGNED_INT, ib);
+                profDrawNs += (System.nanoTime() - dt0);
                 return;
             }
             default: prim = GLES30.GL_TRIANGLES; break;
         }
-        GLES30.glDrawArrays(prim, first, n);
+        GLES30.glDrawArrays(prim, 0, n);
+        profDrawNs += (System.nanoTime() - dt0);
     }
 
     private static TexEntry getTex(int id, boolean create) {
