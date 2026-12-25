@@ -65,6 +65,15 @@ try {
     if (!(Test-Path "$game\build-manifest.json") -or (Get-Content "$game\build-manifest.json" -Raw).Trim() -ne $manifest.Trim()) {
         [IO.File]::WriteAllText("$root\$game\build-manifest.json", $manifest)
     }
+    $versions = [ordered]@{}
+    $gameFull = (Resolve-Path -LiteralPath $game).Path.TrimEnd('\') + '\'
+    Get-ChildItem -LiteralPath $game -Recurse -File | Sort-Object FullName | ForEach-Object {
+        $rel = $_.FullName.Substring($gameFull.Length).Replace('\', '/')
+        $enc = ($rel -split '/' | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/'
+        $mtime = [DateTimeOffset]$_.LastWriteTimeUtc
+        $versions["/game/$enc"] = "$($_.Length)-$($mtime.ToUnixTimeMilliseconds())"
+    }
+    [IO.File]::WriteAllText("$root\$web\game-versions.json", ($versions | ConvertTo-Json -Compress))
     $test = "$work\jvm"
     New-Item -ItemType Directory -Force -Path "$test\server\userdb\getflix2","$test\lang" | Out-Null
     Copy-Item "$game\lang\tw.txt" "$test\lang" -Force
