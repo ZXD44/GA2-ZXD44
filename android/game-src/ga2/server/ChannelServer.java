@@ -257,6 +257,7 @@ public final class ChannelServer extends AndroidStages {
             return out;
         }
         if (arg instanceof Integer mask) {
+            if (mask == 0) return player.info;
             return myDataPart(player, mask);
         }
         return player;
@@ -268,6 +269,7 @@ public final class ChannelServer extends AndroidStages {
             case 0: return player;
             case 1: return player.items;
             case 11: return Boolean.TRUE;
+            case 12: return player.talkflags;
             case 13: return new Object[]{Boolean.FALSE, ""};
             default: return player;
         }
