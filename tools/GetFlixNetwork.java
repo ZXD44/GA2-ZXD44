@@ -131,10 +131,23 @@ public class GetFlixNetwork {
         }
         for (String name : new String[]{"close", "closeInternal"})
             tcp.getDeclaredMethod(name).insertBefore("{ kotori.net.LocalTransport.disconnect(this); }");
+        tcp.getDeclaredMethod("read", new CtClass[]{CtClass.intType})
+            .insertBefore("{ if ($1 > 0 && $1 < 60000) $1 = 60000; }");
         emit(tcp, args[1]);
         CtClass server = pool.get("kotori.net.TCPConnectionServer");
         server.getDeclaredMethod("bind").setBody("{ kotori.net.LocalTransport.bind(this, $1); }");
         server.getDeclaredMethod("close").setBody("{ kotori.net.LocalTransport.closeServer(this); }");
         emit(server, args[1]);
+        CtClass remote = pool.get("ga2.stage.StageConnector$Remote");
+        for (CtMethod m : remote.getDeclaredMethods()) {
+            if (!m.getName().equals("login")) continue;
+            m.instrument(new ExprEditor() {
+                public void edit(FieldAccess f) throws CannotCompileException {
+                    if (f.isWriter() && f.getFieldName().equals("setuptimeout"))
+                        f.replace("{ $proceed($1 == 0L ? 0L : $1 + 52000L); }");
+                }
+            });
+        }
+        emit(remote, args[1]);
     }
 }
