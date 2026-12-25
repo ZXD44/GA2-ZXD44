@@ -16,7 +16,9 @@ import kotori.util.ThreadPool;
 public final class ChannelServer extends WebStages {
     public static final int ROOM = 1;
     private static final int ARENA = 8000;
+    private static final int GUARDIAN = 8100;
     private final GameRoomList tournaments = new GameRoomList();
+    private final GameRoomList guardians = new GameRoomList();
     private final Map<Integer,ChannelServerEntry> players = new HashMap<>();
     private final Map<Integer,byte[]> skins = new HashMap<>();
     private final TCPConnectionServer channel;
@@ -251,8 +253,10 @@ public final class ChannelServer extends WebStages {
         synchronized (player) {
             UserInfo beforeInfo = player.info;
             UserShortcuts.AvatorShortcut[] beforeSc = player.shortcuts == null ? null : player.shortcuts.avatorsc;
+            UserQuest beforeQuest = player.quest;
             UserInfo updatedInfo = null;
             UserShortcuts updatedSc = null;
+            UserQuest updatedQuest = null;
             for (Object part : parts) {
                 if (part instanceof UserInfo req) {
                     UserInfo next = player.info.clone();
@@ -281,20 +285,33 @@ public final class ChannelServer extends WebStages {
                     if (player.shortcuts == null) player.shortcuts = new UserShortcuts();
                     player.shortcuts.avatorsc = sc;
                     updatedSc = player.shortcuts;
+                } else if (part instanceof UserQuest req) {
+                    UserQuest next = (UserQuest)req.clone();
+                    next.checkAllQuest();
+                    updatedQuest = next;
                 }
             }
             if (updatedInfo != null) player.info = updatedInfo;
-            if ((updatedInfo != null || updatedSc != null) && player.info.useridhash == owner) {
+            if (updatedQuest != null) player.quest = updatedQuest;
+            if ((updatedInfo != null || updatedSc != null || updatedQuest != null) && player.info.useridhash == owner) {
                 try {
                     persist(player);
                 } catch (IOException failure) {
                     player.info = beforeInfo;
+                    player.quest = beforeQuest;
                     if (player.shortcuts != null) player.shortcuts.avatorsc = beforeSc;
                     throw new AmpedException(AmpedException.ERR_IO);
                 }
             }
-            if (updatedInfo != null && updatedSc != null) return new Object[]{updatedInfo, updatedSc};
-            return updatedInfo != null ? updatedInfo : updatedSc != null ? updatedSc : player.info;
+            int count = (updatedInfo != null ? 1 : 0) + (updatedSc != null ? 1 : 0) + (updatedQuest != null ? 1 : 0);
+            if (count > 1) {
+                var list = new java.util.ArrayList<Object>(count);
+                if (updatedInfo != null) list.add(updatedInfo);
+                if (updatedSc != null) list.add(updatedSc);
+                if (updatedQuest != null) list.add(updatedQuest);
+                return list.toArray();
+            }
+            return updatedInfo != null ? updatedInfo : updatedSc != null ? updatedSc : updatedQuest != null ? updatedQuest : player.info;
         }
     }
 
@@ -334,6 +351,7 @@ public final class ChannelServer extends WebStages {
     // StageServerRunner.Basic emits GetFlix2 membership, master, settings and round events.
     public void updateGameRoom(ChannelEvent event) {
         if (event.roomlistid == GameRoomList.LISTID_TOURNAMENT) tournaments.sendChannelEvent(event);
+        else if (event.roomlistid == GameRoomList.LISTID_GUARDIAN) guardians.sendChannelEvent(event);
     }
 
     private ChannelEvent[] roomEvents(Object arg) throws AmpedException {
@@ -353,35 +371,69 @@ public final class ChannelServer extends WebStages {
         int ssid;
         int gameId = 0;
         if (create) {
-            if (entry.peer != 0 || entry.getUserData().info.useridhash != owner || !(arg instanceof GameRoomInfo req) ||
-                    req.gametype != GameRoomInfo.GAME_TOURNAMENT || req.subid != 0)
+            if (entry.peer != 0 || entry.getUserData().info.useridhash != owner || !(arg instanceof GameRoomInfo req))
                 throw new AmpedException(AmpedException.ERR_INVALID_DATA);
-            gameId = req.gameid;
-            var td = ga2.setting.GameSetting.getSetting().getTournament(gameId);
-            if (td == null || (gameId != 0 && gameId != 1 && gameId != 2 && gameId != 8 && gameId != 9))
-                throw new AmpedException(AmpedException.ERR_INVALID_DATA);
-            ssid = ARENA + gameId;
-            StageServer arena = getStageServer(ssid);
-            if (arena == null) {
-                var info = new GameRoomInfo();
-                info.addr = getAddressString();
-                info.ssid = ssid;
-                info.gameid = gameId;
-                info.name = entry.getUserData().info.name;
-                info.maxnum = Math.min(8, td.maxplayers);
-                info.setGrade(entry.getUserData().info);
-                arena = new StageServer(new Stage());
-                arena.roominfo = info;
-                arena.roomlistid = GameRoomList.LISTID_TOURNAMENT;
-                arena.setupTournament(info.gameid, info.subid, info.maxnum, false, false, null);
-                arena.getStage().roominfo = info;
-                arena.setAutoShutdown(0);
-                arena.bindServer(this, ssid);
-                var added = new ChannelEvent(ChannelEvent.ROOM_ADDED);
-                added.srcid = ssid;
-                added.argv = info;
-                added.roomlistid = arena.roomlistid;
-                updateGameRoom(added);
+            if (req.gametype == GameRoomInfo.GAME_GUARDIAN) {
+                int endlessEid = -1;
+                var eps = ga2.setting.GameSetting.getSetting().getGuardian().episode;
+                for (int i = 0; i < eps.length; i++) {
+                    if (eps[i] != null && eps[i].isDungeonEndless()) { endlessEid = i; break; }
+                }
+                if (endlessEid < 0) throw new AmpedException(AmpedException.ERR_INVALID_DATA);
+                ssid = GUARDIAN;
+                StageServer arena = getStageServer(ssid);
+                if (arena == null) {
+                    var info = new GameRoomInfo();
+                    info.gametype = GameRoomInfo.GAME_GUARDIAN;
+                    info.addr = getAddressString();
+                    info.ssid = ssid;
+                    info.gameid = endlessEid;
+                    info.name = entry.getUserData().info.name;
+                    info.maxnum = 4;
+                    info.setGrade(entry.getUserData().info);
+                    arena = new StageServer(new Stage());
+                    arena.roominfo = info;
+                    arena.roomlistid = GameRoomList.LISTID_GUARDIAN;
+                    arena.setupGuardian(endlessEid, false);
+                    arena.getStage().roominfo = info;
+                    arena.setAutoShutdown(0);
+                    arena.bindServer(this, ssid);
+                    var added = new ChannelEvent(ChannelEvent.ROOM_ADDED);
+                    added.srcid = ssid;
+                    added.argv = info;
+                    added.roomlistid = arena.roomlistid;
+                    updateGameRoom(added);
+                }
+            } else {
+                if (req.gametype != GameRoomInfo.GAME_TOURNAMENT || req.subid != 0)
+                    throw new AmpedException(AmpedException.ERR_INVALID_DATA);
+                gameId = req.gameid;
+                var td = ga2.setting.GameSetting.getSetting().getTournament(gameId);
+                if (td == null || (gameId != 0 && gameId != 1 && gameId != 2 && gameId != 8 && gameId != 9))
+                    throw new AmpedException(AmpedException.ERR_INVALID_DATA);
+                ssid = ARENA + gameId;
+                StageServer arena = getStageServer(ssid);
+                if (arena == null) {
+                    var info = new GameRoomInfo();
+                    info.addr = getAddressString();
+                    info.ssid = ssid;
+                    info.gameid = gameId;
+                    info.name = entry.getUserData().info.name;
+                    info.maxnum = Math.min(8, td.maxplayers);
+                    info.setGrade(entry.getUserData().info);
+                    arena = new StageServer(new Stage());
+                    arena.roominfo = info;
+                    arena.roomlistid = GameRoomList.LISTID_TOURNAMENT;
+                    arena.setupTournament(info.gameid, info.subid, info.maxnum, false, false, null);
+                    arena.getStage().roominfo = info;
+                    arena.setAutoShutdown(0);
+                    arena.bindServer(this, ssid);
+                    var added = new ChannelEvent(ChannelEvent.ROOM_ADDED);
+                    added.srcid = ssid;
+                    added.argv = info;
+                    added.roomlistid = arena.roomlistid;
+                    updateGameRoom(added);
+                }
             }
         } else {
             if (!(arg instanceof Integer id) || id < ARENA) return null;
@@ -434,10 +486,34 @@ public final class ChannelServer extends WebStages {
                 }
                 case 13 -> ret[0] = getSkins(arg);
                 case 21 -> ret[0] = writeMyData(player, arg);
+                case 26 -> {
+                    synchronized (player) {
+                        if (player.quest != null) player.quest.checkAllQuest();
+                        if (player.info.useridhash == owner) {
+                            try { persist(player); }
+                            catch (IOException failure) { throw new AmpedException(AmpedException.ERR_IO); }
+                        }
+                        ret[0] = new Object[]{player.items, player.quest};
+                    }
+                }
+                case 241 -> ret[0] = 0;
+                case 248 -> {
+                    synchronized (player) {
+                        if (arg instanceof Integer floor && floor > player.talkflags.getValue(248)) {
+                            player.talkflags.setValue(248, floor);
+                            if (player.info.useridhash == owner) {
+                                try { persist(player); }
+                                catch (IOException failure) { throw new AmpedException(AmpedException.ERR_IO); }
+                            }
+                        }
+                        ret[0] = Boolean.TRUE;
+                    }
+                }
                 case 280 -> {
                     if (player.quest != null) player.quest.checkAllQuest();
                     ret[0] = player.quest;
                 }
+                case 283 -> ret[0] = new Object[0];
                 case -7 -> ret[0] = System.currentTimeMillis();
                 case -20 -> ret[0] = entry.getUserData();
                 case -30 -> ret[0] = roomEvents(arg);

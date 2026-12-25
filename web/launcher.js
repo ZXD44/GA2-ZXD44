@@ -42,6 +42,9 @@ function updateLanguage() {
   $('btnShop').querySelector('span').textContent = t('ร้านค้า','Shop');
   $('lblAreas').textContent = t('พื้นที่เสริมและกาชา','Areas & Gacha');
   $('lblSystem').textContent = t('ตั้งค่าระบบ','System');
+  $('btnStadium').textContent = t('สนามบอล (Stadium)','Goal Shoot (Stadium)');
+  $('btnEndless').textContent = t('ดันเจี้ยนไม่รู้จบ','Endless Dungeon');
+  $('btnMegaHQ').textContent = t('เควสต์ NPC (HQ)','NPC Quests (HQ)');
   $('btnMarket').textContent = t('ตลาด (Market)','Market');
   $('btnQuests').textContent = t('เควสต์ (Quests)','Quests');
   $('menuToggle').title = $('menuToggle').setAttribute('aria-label', t('เมนู','Menu')) || t('เมนู','Menu');

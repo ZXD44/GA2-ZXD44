@@ -354,7 +354,7 @@ async function checkGetFlix() {
     console.log('[check] captured quests, shop and gacha for visual review');
   }
   for (const client of [host, guest]) {
-    if (!client.lines.some(l => l.includes('[audio] playing') && l.includes('/game/music/')))
+    if (!client.lines.some(l => l.includes('[audio] playing') && (l.includes('/game/music/') || l.includes('/ga2/music/'))))
       throw new Error(client.name + ' no music playback');
     if (client.lines.some(l => /Exception|Error:|timeout\.\.\.\.|Voice decode failed|\[font\] fetch failed|\[log\.error\]/.test(l)))
       throw new Error(client.name + ' reported a runtime or resource error');

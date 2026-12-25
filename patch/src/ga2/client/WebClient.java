@@ -210,6 +210,23 @@ public final class WebClient extends GetAmped2 {
                     }
                 } else if (next == 11) {
                     connectLounge(getLounge(3), -1);
+                } else if (next == 12) {
+                    connectLounge(getLounge(1), -1);
+                } else if (next == 13) {
+                    connectLounge(getLounge(2), -1);
+                } else if (next == 31) {
+                    GameRoomInfo match;
+                    if (guest) {
+                        match = (GameRoomInfo)term.command("get_gameroominfo", 8100);
+                    } else {
+                        var req = new GameRoomInfo();
+                        req.gametype = GameRoomInfo.GAME_GUARDIAN;
+                        match = (GameRoomInfo)term.command("make_room", req);
+                    }
+                    if (match == null) {
+                        WebRuntime.joining(false);
+                        LocalTransport.noMatch();
+                    } else connectGameRoom(match, true);
                 }
             }
         } catch (Throwable failure) {

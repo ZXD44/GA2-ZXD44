@@ -202,6 +202,34 @@ public class ChannelCheck {
                             throw new AssertionError("extra mode failed: " + extra);
                     }
                     System.out.println("PASS extra modes: Team Battle, Team Street Fight, Dogfight, Team Dogfight");
+                    // Quest persistence, finish_reward, cquestvalue
+                    var qCopy = (UserQuest)user.quest.clone();
+                    var qSaved = (UserQuest)client.command("write_mydata", new Object[]{qCopy});
+                    if (qSaved == null) throw new AssertionError("write_mydata UserQuest failed");
+                    var rewarded = (Object[])client.command("finish_reward", null);
+                    if (rewarded == null || rewarded.length != 2) throw new AssertionError("finish_reward failed");
+                    if (!Integer.valueOf(0).equals(client.command("get_cquestvalue", new Object[]{1})))
+                        throw new AssertionError("get_cquestvalue failed");
+                    // Endless Dungeon (GAME_GUARDIAN, ssid=8100, eid=245) + best floor + ranking
+                    var eReq = new GameRoomInfo();
+                    eReq.gametype = GameRoomInfo.GAME_GUARDIAN;
+                    var eRoom = (GameRoomInfo)client.command("make_room", eReq);
+                    if (eRoom == null || eRoom.ssid != 8100 || eRoom.gameid != 245
+                            || host.getStageServer(eRoom.ssid).getStage().getStageMode() != 6)
+                        throw new AssertionError("endless dungeon failed: " + eRoom);
+                    if (!Boolean.TRUE.equals(client.command("update_endlessbest", 12)))
+                        throw new AssertionError("update_endlessbest failed");
+                    if (client.command("get_endlessranking", null) == null)
+                        throw new AssertionError("get_endlessranking failed");
+                    // GAT Stadium (lounge 1) and Mega Force HQ (lounge 2)
+                    var dests = host.destinations();
+                    boolean hasStadium = false, hasMegaHQ = false;
+                    for (var d : dests) {
+                        if (d.loungeid == 1) hasStadium = true;
+                        if (d.loungeid == 2) hasMegaHQ = true;
+                    }
+                    if (!hasStadium || !hasMegaHQ) throw new AssertionError("missing stadium or megahq lounge");
+                    System.out.println("PASS NPC Quests, Endless Dungeon (ssid=8100 eid=245), GAT Stadium & Mega Force HQ");
                 }
                 var rooms = new ga2.data.net.GameRoomList();
                 for (var event : (ga2.data.net.ChannelEvent[])client.command("get_events",new int[]{2,0}))
