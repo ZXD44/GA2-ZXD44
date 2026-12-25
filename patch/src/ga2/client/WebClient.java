@@ -37,6 +37,7 @@ public final class WebClient extends GetAmped2 {
     private static native String pendingChat();
     private static native int pendingEmote();
     private static native void onChat(String sender, String text);
+    private static native void returnToLogin();
     private static native String profile();
     private static native byte[] cloudLoadSave();
     private static native void cloudSaveData(String name, byte[] data);
@@ -46,6 +47,15 @@ public final class WebClient extends GetAmped2 {
 
     public static void chatReceived(String sender, String text) {
         if (text != null && !text.isEmpty()) onChat(sender == null ? "" : sender, text);
+    }
+
+    public static void returnToWebLogin() {
+        returnToLogin();
+    }
+
+    @Override public void errorLogout(Exception ex) {
+        if (ex != null) ex.printStackTrace();
+        returnToLogin();
     }
 
     @Override public int getConnectID() { return entryid; }

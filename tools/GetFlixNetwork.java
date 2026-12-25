@@ -151,5 +151,10 @@ public class GetFlixNetwork {
         remote.getDeclaredMethod("checkReceiveTime")
             .insertBefore("{ if (getGameState() < 2 || getStagePanel() == null || kotori.util.Clock.time() - lastrecvtime < 180000) return; }");
         emit(remote, args[1]);
+        CtClass titleScene = pool.get("ga2.client.ui.TitleScene");
+        for (CtMethod m : titleScene.getDeclaredMethods()) {
+            if (m.getName().equals("start")) m.setBody("{ ga2.client.WebClient.returnToWebLogin(); }");
+        }
+        emit(titleScene, args[1]);
     }
 }

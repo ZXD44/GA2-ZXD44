@@ -232,6 +232,7 @@ export function createRuntime(container, statusEl) {
   let slot = '';
   const natives = {
     Java_ga2_client_WebClient_profile: () => slot,
+    Java_ga2_client_WebClient_returnToLogin: () => { location.reload(); },
     Java_ga2_client_WebClient_cloudLoadSave: () => cloudLoadSave(),
     Java_ga2_client_WebClient_cloudSaveData: (_, name, bytes) => { cloudSaveData(name, bytes); },
     Java_ga2_client_WebClient_cloudLoadSkin: (_, sid) => cloudLoadSkin(sid),
