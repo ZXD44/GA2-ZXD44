@@ -1,5 +1,6 @@
 import { createRuntime } from './runtime.js';
 import { rememberAssets } from './assets.js';
+import { CLOUD_AUTH } from './config.js';
 
 const $ = id => document.getElementById(id);
 const loading = $('loading'), status = $('status'), log = $('log');
@@ -87,8 +88,8 @@ function updateLanguage() {
   if (gCards[1]) gCards[1].querySelector('span').textContent = t('นักสู้หญิง','Female fighter');
   const account = $('account');
   account.options[0].text = t('เล่นด้วยเซฟเดิม','Play with local save');
-  account.options[1].text = t('เข้าสู่ระบบบนเครื่องนี้','Local sign in');
-  account.options[2].text = t('สมัครบนเครื่องนี้','Create local account');
+  account.options[1].text = CLOUD_AUTH ? t('เข้าสู่ระบบคลาวด์','Cloud sign in') : t('เข้าสู่ระบบบนเครื่องนี้','Local sign in');
+  account.options[2].text = CLOUD_AUTH ? t('สมัครบัญชีคลาวด์','Create cloud account') : t('สมัครบนเครื่องนี้','Create local account');
   account.options[1].disabled = account.options[2].disabled = !window.crypto?.subtle;
   const tabLabels = [t('เล่นทันที','Quick play'), t('เข้าสู่ระบบ','Sign in'), t('สมัครใหม่','Register')];
   [...document.querySelectorAll('.auth-tab')].forEach((tab, i) => {
@@ -109,7 +110,8 @@ function updateLanguage() {
   $('joinGame').textContent = t('เข้าร่วม','Join');
   $('saveHint').textContent = !window.crypto?.subtle ?
     t('เล่นเป็นแขกได้ • บัญชีต้องใช้ HTTPS หรือ localhost','Guest play available. Sign in requires HTTPS or localhost.') :
-    account.value ? t('บัญชีเฉพาะเครื่องนี้ • เข้าห้องเพื่อนด้วยตัวละครชั่วคราว','Local account. Joining uses a temporary guest.') :
+    account.value ? (CLOUD_AUTH ? t('บัญชีคลาวด์ • ซิงค์เซฟและสกินข้ามเครื่อง','Cloud account • syncs saves and skins across devices')
+      : t('บัญชีเฉพาะเครื่องนี้ • เข้าห้องเพื่อนด้วยตัวละครชั่วคราว','Local account. Joining uses a temporary guest.')) :
     t('ใช้ชื่อเดิมเพื่อเล่นต่อบนเครื่องนี้','Use the same name to continue on this device.');
   $('installTitle').textContent = t('ติดตั้งแอป GA2','Install GA2');
   $('installHelp').querySelector('button').textContent = t('ปิด','Close');

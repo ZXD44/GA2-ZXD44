@@ -38,6 +38,10 @@ public final class WebClient extends GetAmped2 {
     private static native int pendingEmote();
     private static native void onChat(String sender, String text);
     private static native String profile();
+    private static native byte[] cloudLoadSave();
+    private static native void cloudSaveData(String name, byte[] data);
+    private static native byte[] cloudLoadSkin(int sid);
+    private static native void cloudSaveSkin(int sid, byte[] data);
     private static native void machine(int id, int price, int currency);
 
     public static void chatReceived(String sender, String text) {
@@ -91,7 +95,17 @@ public final class WebClient extends GetAmped2 {
             StringBuilder name = new StringBuilder();
             for (int ch : input) if (ch != 0) name.append((char)ch);
             boolean guest = choice >= 2;
-            if (!guest) ChannelServer.selectProfile(profile());
+            if (!guest) {
+                ChannelServer.selectProfile(profile());
+                ChannelServer.cloud = new ChannelServer.CloudSync() {
+                    public byte[] loadSave() { return cloudLoadSave(); }
+                    public void saveData(String n, byte[] d) { cloudSaveData(n, d); }
+                    public byte[] loadSkin(int sid) { return cloudLoadSkin(sid); }
+                    public void saveSkin(int sid, byte[] d) { cloudSaveSkin(sid, d); }
+                };
+            } else {
+                ChannelServer.cloud = null;
+            }
             var machines = FluidSetting.getSetting().gacha;
             for (int i = 0; i < machines.length; i++) {
                 var m = machines[i];

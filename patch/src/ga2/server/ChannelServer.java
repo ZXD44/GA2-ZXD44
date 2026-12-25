@@ -25,6 +25,14 @@ public final class ChannelServer extends WebStages {
     private int owner;
     private static File directory = new File("server/userdb/getflix2");
 
+    public interface CloudSync {
+        byte[] loadSave();
+        void saveData(String name, byte[] data);
+        byte[] loadSkin(int sid);
+        void saveSkin(int sid, byte[] data);
+    }
+    public static volatile CloudSync cloud;
+
     public static void selectProfile(String id) throws IOException {
         if (id.isEmpty()) return;
         if (!id.matches("[a-f0-9]{32}")) throw new IOException("Invalid profile");
@@ -44,6 +52,10 @@ public final class ChannelServer extends WebStages {
         if (!pending.renameTo(save)) {
             if (!previous.renameTo(save)) throw new IOException("Character recovery needed from .bak");
             throw new IOException("Cannot update character");
+        }
+        if (cloud != null) {
+            try { cloud.saveData(user.info.name, java.nio.file.Files.readAllBytes(save.toPath())); }
+            catch (Throwable ignored) {}
         }
     }
 
@@ -79,6 +91,26 @@ public final class ChannelServer extends WebStages {
         if (!name.matches("[\\p{L}\\p{M}0-9_]{1,16}") || style < 0 || style > 1)
             throw new IllegalArgumentException("Invalid character");
         File save = new File(directory, "player-" + name + ".dat");
+        if (local && cloud != null) {
+            try {
+                byte[] remote = cloud.loadSave();
+                if (remote != null && remote.length > 0) {
+                    try (var in = new ExternalizerInputStream(new ByteArrayInputStream(remote))) {
+                        UserData loaded = (UserData)in.readObject();
+                        if (name.equals(loaded.info.name)) {
+                            unlockWardrobe(loaded.items);
+                            File pending = new File(save.getPath() + ".tmp");
+                            try (var out = new ExternalizerOutputStream(new FileOutputStream(pending))) { out.writeObject(loaded); }
+                            File previous = new File(save.getPath() + ".bak");
+                            if (previous.exists()) previous.delete();
+                            if (save.exists()) save.renameTo(previous);
+                            if (!pending.renameTo(save)) pending.delete();
+                            return loaded;
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {}
+        }
         if (local && !save.exists() && new File(save.getPath() + ".bak").exists())
             throw new IOException("Previous character backup present");
         if (local && save.exists()) {
@@ -98,6 +130,10 @@ public final class ChannelServer extends WebStages {
             File pending = new File(save.getPath() + ".tmp");
             try (var out = new ExternalizerOutputStream(new FileOutputStream(pending))) { out.writeObject(user); }
             if (save.exists() || !pending.renameTo(save)) throw new IOException("Cannot save character");
+            if (cloud != null) {
+                try { cloud.saveData(user.info.name, java.nio.file.Files.readAllBytes(save.toPath())); }
+                catch (Throwable ignored) {}
+            }
         }
         return user;
     }
@@ -162,6 +198,10 @@ public final class ChannelServer extends WebStages {
                     if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Cannot open skins dir");
                     java.nio.file.Files.write(new File(dir, sid + ".bin").toPath(), packed);
                     persist(player);
+                    if (cloud != null) {
+                        try { cloud.saveSkin(sid, packed); }
+                        catch (Throwable ignored) {}
+                    }
                 } catch (IOException failure) {
                     player.items = beforeItems;
                     player.info = beforeInfo;
@@ -187,6 +227,17 @@ public final class ChannelServer extends WebStages {
                         data = java.nio.file.Files.readAllBytes(f.toPath());
                         synchronized (skins) { skins.put(sid, data); }
                     } catch (IOException ignored) {}
+                } else if (cloud != null) {
+                    try {
+                        byte[] remote = cloud.loadSkin(sid);
+                        if (remote != null && remote.length > 0 && remote.length <= 512 * 1024) {
+                            File dir = f.getParentFile();
+                            if (!dir.isDirectory()) dir.mkdirs();
+                            java.nio.file.Files.write(f.toPath(), remote);
+                            data = remote;
+                            synchronized (skins) { skins.put(sid, data); }
+                        }
+                    } catch (Throwable ignored) {}
                 }
             }
             out[i] = data;

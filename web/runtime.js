@@ -4,7 +4,8 @@ import { createFonts } from './font.js';
 import { createLabels } from './labels.js';
 import { createAudio } from './audio.js';
 import { roomNatives } from './rooms.js';
-import { GAME_BASE_URL } from './config.js';
+import { GAME_BASE_URL, CLOUD_AUTH } from './config.js';
+import { cloudSignIn, cloudClear, cloudLoadSave, cloudSaveData, cloudLoadSkin, cloudSaveSkin } from './cloud.js';
 
 export function createRuntime(container, statusEl) {
   const q = [];                 // input event queue: 6 ints per record
@@ -157,6 +158,10 @@ export function createRuntime(container, statusEl) {
   let slot = '';
   const natives = {
     Java_ga2_client_WebClient_profile: () => slot,
+    Java_ga2_client_WebClient_cloudLoadSave: () => cloudLoadSave(),
+    Java_ga2_client_WebClient_cloudSaveData: (_, name, bytes) => { cloudSaveData(name, bytes); },
+    Java_ga2_client_WebClient_cloudLoadSkin: (_, sid) => cloudLoadSkin(sid),
+    Java_ga2_client_WebClient_cloudSaveSkin: (_, sid, bytes) => { cloudSaveSkin(sid, bytes); },
     Java_ga2_client_WebClient_machine: (_,id,price,currency) => {
       const group = document.getElementById('machines');
       if (!id) group.replaceChildren();
@@ -294,13 +299,20 @@ export function createRuntime(container, statusEl) {
         if (mode.value) {
           form.inert = true;
           try {
-            const { signIn } = await import('./profile.js');
-            slot = await signIn(value, password.value, mode.value === 'register');
+            if (CLOUD_AUTH) {
+              slot = await cloudSignIn(value, password.value, mode.value === 'register');
+            } else {
+              cloudClear();
+              const { signIn } = await import('./profile.js');
+              slot = await signIn(value, password.value, mode.value === 'register');
+            }
           } catch (err) {
             error.hidden = false;
             error.textContent = err.message;
             return;
           } finally { form.inert = false; password.value = ''; }
+        } else {
+          cloudClear();
         }
         name.fill(0);
         for (let i = 0; i < value.length; i++) name[i] = value.charCodeAt(i);
