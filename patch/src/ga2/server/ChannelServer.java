@@ -104,6 +104,7 @@ public final class ChannelServer extends WebStages {
                         UserData loaded = (UserData)in.readObject();
                         if (name.equals(loaded.info.name)) {
                             unlockWardrobe(loaded.items);
+                            applyGender(loaded, style);
                             File pending = new File(save.getPath() + ".tmp");
                             ByteArrayOutputStream buf = new ByteArrayOutputStream(32768);
                             try (var out = new ExternalizerOutputStream(buf)) { out.writeObject(loaded); }
@@ -121,12 +122,14 @@ public final class ChannelServer extends WebStages {
         if (local && !save.exists() && new File(save.getPath() + ".bak").exists())
             throw new IOException("Previous character backup present");
         if (local && save.exists()) {
+            UserData loaded;
             try (var in = new ExternalizerInputStream(new BufferedInputStream(new FileInputStream(save), 32768))) {
-                UserData loaded = (UserData)in.readObject();
-                if (!name.equals(loaded.info.name)) throw new IOException("Character name mismatch");
-                unlockWardrobe(loaded.items);
-                return loaded;
+                loaded = (UserData)in.readObject();
             }
+            if (!name.equals(loaded.info.name)) throw new IOException("Character name mismatch");
+            unlockWardrobe(loaded.items);
+            if (applyGender(loaded, style)) persist(loaded);
+            return loaded;
         }
         UserData user = UserData.getInitial((local ? "local-" : "guest-") + name, "", style, null);
         user.info.name = name;
@@ -146,6 +149,20 @@ public final class ChannelServer extends WebStages {
             }
         }
         return user;
+    }
+
+    private static boolean applyGender(UserData user, int sex) {
+        if (user.sex == sex) return false;
+        var preset = ga2.setting.GameSetting.getSetting().getNPCInfo(sex == 0 ? 0 : 1);
+        if (preset != null) {
+            user.info.style = preset.style;
+            user.info.head = preset.head;
+            user.info.face = preset.face;
+            user.info.body = preset.body;
+            user.info.skin = 0;
+        }
+        user.sex = sex;
+        return true;
     }
 
     private static void unlockWardrobe(UserItems items) {

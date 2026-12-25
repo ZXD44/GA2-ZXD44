@@ -156,16 +156,19 @@ for (const tab of document.querySelectorAll('.auth-tab')) {
     $('account').dispatchEvent(new Event('change'));
   };
 }
+function setGender(idx) {
+  const g = idx === 1 ? 1 : 0;
+  $('appearance').selectedIndex = g;
+  for (const c of document.querySelectorAll('.gender-card')) {
+    const on = Number(c.dataset.gender) === g;
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-pressed', String(on));
+  }
+  try { localStorage.setItem('ga2.gender', String(g)); } catch {}
+}
+try { if (localStorage.getItem('ga2.gender') === '1') setGender(1); } catch {}
 for (const card of document.querySelectorAll('.gender-card')) {
-  card.onclick = () => {
-    const idx = Number(card.dataset.gender);
-    $('appearance').selectedIndex = idx;
-    for (const c of document.querySelectorAll('.gender-card')) {
-      const on = Number(c.dataset.gender) === idx;
-      c.classList.toggle('active', on);
-      c.setAttribute('aria-pressed', String(on));
-    }
-  };
+  card.onclick = () => setGender(Number(card.dataset.gender));
 }
 $('toggleSecret').onclick = () => {
   const sec = $('secret');

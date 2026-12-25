@@ -230,6 +230,22 @@ public class ChannelCheck {
                     }
                     if (!hasStadium || !hasMegaHQ) throw new AssertionError("missing stadium or megahq lounge");
                     System.out.println("PASS NPC Quests, Endless Dungeon (ssid=8100 eid=245), GAT Stadium & Mega Force HQ");
+                    var male = ChannelServer.character("MaleQA", 0, false);
+                    var female = ChannelServer.character("FemaleQA", 1, false);
+                    if (male.sex != 0 || male.info.style != 0 || male.info.head != 102)
+                        throw new AssertionError("male preset mismatch");
+                    if (female.sex != 1 || female.info.style != 1 || female.info.head != 1500)
+                        throw new AssertionError("female preset mismatch");
+                    String gName = "GQA" + Long.toUnsignedString(System.nanoTime(), 36);
+                    File gFile = new File("server/userdb/getflix2", "player-" + gName + ".dat");
+                    File gBak = new File(gFile + ".bak");
+                    gFile.deleteOnExit();
+                    gBak.deleteOnExit();
+                    var g1 = ChannelServer.character(gName, 0, true);
+                    var g2 = ChannelServer.character(gName, 1, true);
+                    if (g1.sex != 0 || g2.sex != 1 || g2.info.style != 1 || g2.info.head != 1500)
+                        throw new AssertionError("existing save gender switch failed");
+                    System.out.println("PASS gender selection (male/female new + existing save switch)");
                 }
                 var rooms = new ga2.data.net.GameRoomList();
                 for (var event : (ga2.data.net.ChannelEvent[])client.command("get_events",new int[]{2,0}))
