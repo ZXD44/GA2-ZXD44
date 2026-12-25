@@ -1,5 +1,6 @@
-// Deployment endpoints. Defaults work locally with `node server/server.mjs`.
-// For Cloudflare Pages + R2 + Worker, set GAME_BASE_URL to your R2 public URL (with trailing slash)
-// and CHANNEL_URL to your Worker WebSocket URL (e.g. 'wss://ga2-rooms.<account>.workers.dev/channel').
-export const GAME_BASE_URL = './game/';
+// Deployment endpoints. Uses local ./game/ on localhost/127.0.0.1, Cloudflare R2 on hosted domains.
+const local = typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+export const GAME_BASE_URL = local ? './game/' : 'https://pub-e4c653dc3f0c409394686d08f6a87a0a.r2.dev/ga2/';
 export const CHANNEL_URL = '';
+export const SUPABASE_URL = '';
+export const SUPABASE_KEY = 'sb_publishable_dB8fD9oCpliNbZA8Svk4Mw_XqcJPL7j';
