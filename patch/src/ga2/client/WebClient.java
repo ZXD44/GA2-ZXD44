@@ -166,15 +166,20 @@ public final class WebClient extends GetAmped2 {
                     continue;
                 }
                 WebRuntime.joining(true);
-                if (next == 2) {
+                if (next == 2 || next == 21 || next == 22 || next == 28 || next == 29) {
+                    int gameId = next == 2 ? 0 : next - 20;
                     GameRoomInfo match;
                     if (guest) {
                         var rooms = getGameRoomList(GameRoomList.LISTID_TOURNAMENT);
                         for (var event : (ChannelEvent[])term.command("get_events", new int[]{2, rooms.getSeq()}))
                             rooms.processChannelEvent(event);
-                        var room = rooms.getRoomInfoType(GameRoomInfo.GAMEID_TORNAMENT);
+                        var room = rooms.getRoomInfoType(gameId);
                         match = room == null ? null : (GameRoomInfo)term.command("get_gameroominfo", room.ssid);
-                    } else match = (GameRoomInfo)term.command("make_room", new GameRoomInfo());
+                    } else {
+                        var req = new GameRoomInfo();
+                        req.gameid = gameId;
+                        match = (GameRoomInfo)term.command("make_room", req);
+                    }
                     if (match == null) {
                         WebRuntime.joining(false);
                         LocalTransport.noMatch();

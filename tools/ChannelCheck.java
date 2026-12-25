@@ -192,7 +192,17 @@ public class ChannelCheck {
                         if (expected.getErrorID() != ga2.data.net.AmpedException.ERR_INVALID_DATA) throw expected;
                     }
                 }
-                if (i == 1) client.command("make_room",new GameRoomInfo());
+                if (i == 1) {
+                    client.command("make_room", new GameRoomInfo());
+                    for (int extra : new int[]{1, 2, 8, 9}) {
+                        var req = new GameRoomInfo();
+                        req.gameid = extra;
+                        var created = (GameRoomInfo)client.command("make_room", req);
+                        if (created == null || created.gameid != extra || created.ssid != 8000 + extra)
+                            throw new AssertionError("extra mode failed: " + extra);
+                    }
+                    System.out.println("PASS extra modes: Team Battle, Team Street Fight, Dogfight, Team Dogfight");
+                }
                 var rooms = new ga2.data.net.GameRoomList();
                 for (var event : (ga2.data.net.ChannelEvent[])client.command("get_events",new int[]{2,0}))
                     rooms.processChannelEvent(event);

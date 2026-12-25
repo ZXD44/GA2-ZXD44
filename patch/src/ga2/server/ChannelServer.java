@@ -251,8 +251,8 @@ public final class ChannelServer extends WebStages {
         var player = getEntry(login.entryid);
         if (player == null || player.peer != peer || login.conid != player.getConnectID()
                 || login.uid != player.getUserData().info.useridhash) return false;
-        if (login.stageserverid != ARENA) return true;
-        var arena = getStageServer(ARENA);
+        if (login.stageserverid < ARENA) return true;
+        var arena = getStageServer(login.stageserverid);
         return arena != null && arena.roominfo.state == GameRoomInfo.STATE_MATCHING
                 && (arena.roominfo.isMember(login.entryid) || arena.roominfo.getMembersNum() < arena.roominfo.maxnum);
     }
@@ -296,20 +296,28 @@ public final class ChannelServer extends WebStages {
         return new ChannelEvent[0];
     }
 
-    // One private tournament per hosted channel. Only the host creates it.
+    // One private room per mode (ARENA + gameid). Only the host creates them.
     private synchronized GameRoomInfo tournament(ChannelServerEntry entry, boolean create, Object arg)
             throws AmpedException {
-        StageServer arena = getStageServer(ARENA);
+        int ssid;
+        int gameId = 0;
         if (create) {
             if (entry.peer != 0 || entry.getUserData().info.useridhash != owner || !(arg instanceof GameRoomInfo req) ||
-                    req.gametype != GameRoomInfo.GAME_TOURNAMENT || req.gameid != 0 || req.subid != 0)
+                    req.gametype != GameRoomInfo.GAME_TOURNAMENT || req.subid != 0)
                 throw new AmpedException(AmpedException.ERR_INVALID_DATA);
+            gameId = req.gameid;
+            var td = ga2.setting.GameSetting.getSetting().getTournament(gameId);
+            if (td == null || (gameId != 0 && gameId != 1 && gameId != 2 && gameId != 8 && gameId != 9))
+                throw new AmpedException(AmpedException.ERR_INVALID_DATA);
+            ssid = ARENA + gameId;
+            StageServer arena = getStageServer(ssid);
             if (arena == null) {
                 var info = new GameRoomInfo();
                 info.addr = getAddressString();
-                info.ssid = ARENA;
+                info.ssid = ssid;
+                info.gameid = gameId;
                 info.name = entry.getUserData().info.name;
-                info.maxnum = Math.min(8, ga2.setting.GameSetting.getSetting().getTournament(0).maxplayers);
+                info.maxnum = Math.min(8, td.maxplayers);
                 info.setGrade(entry.getUserData().info);
                 arena = new StageServer(new Stage());
                 arena.roominfo = info;
@@ -317,15 +325,19 @@ public final class ChannelServer extends WebStages {
                 arena.setupTournament(info.gameid, info.subid, info.maxnum, false, false, null);
                 arena.getStage().roominfo = info;
                 arena.setAutoShutdown(0);
-                arena.bindServer(this, ARENA);
+                arena.bindServer(this, ssid);
                 var added = new ChannelEvent(ChannelEvent.ROOM_ADDED);
-                added.srcid = ARENA;
+                added.srcid = ssid;
                 added.argv = info;
                 added.roomlistid = arena.roomlistid;
                 updateGameRoom(added);
             }
+        } else {
+            if (!(arg instanceof Integer id) || id < ARENA) return null;
+            ssid = id;
         }
-        if (arena == null || (!create && !Integer.valueOf(ARENA).equals(arg))) return null;
+        StageServer arena = getStageServer(ssid);
+        if (arena == null) return null;
         GameRoomInfo info = arena.roominfo;
         if (info.state != GameRoomInfo.STATE_MATCHING) return null;
         if (!info.isMember(entry.getEntryID()) && info.getMembersNum() >= info.maxnum) return null;
