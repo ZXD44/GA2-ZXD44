@@ -131,6 +131,12 @@ function updateLanguage() {
   full.title = document.fullscreenElement ? t('ออกจากโหมดเต็มจอ','Exit fullscreen') : t('เต็มจอ','Fullscreen');
   full.querySelector('span').textContent = full.title;
   full.setAttribute('aria-label',full.title);
+  $('rotateTitle').textContent = t('กรุณาหมุนจอเป็นแนวนอน','Rotate to Landscape');
+  $('rotateSub').textContent = t('GetAmped 2 ออกแบบสำหรับแนวนอน (16:9) เพื่อการควบคุมที่แม่นยำ','GetAmped 2 is designed for landscape (16:9) for accurate controls');
+  $('btnLockLandscape').textContent = t('เต็มจอ + ล็อกแนวนอน','Fullscreen + Lock Landscape');
+  const ctrlOn = !document.body.classList.contains('controls-off');
+  $('btnControlsToggle').setAttribute('aria-pressed', String(ctrlOn));
+  $('btnControlsToggle').querySelector('span').textContent = ctrlOn ? t('ซ่อนปุ่มกดสัมผัส','Hide touch controls') : t('แสดงปุ่มกดสัมผัส','Show touch controls');
 }
 try { if (localStorage.getItem('ga2.lang') === 'en') document.documentElement.lang = 'en'; } catch {}
 updateLanguage();
@@ -262,10 +268,30 @@ document.addEventListener('keydown', e => {
 });
 
 full.hidden = !document.fullscreenEnabled;
+const lockLandscape = async () => {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+    await screen.orientation?.lock?.('landscape');
+  } catch {}
+};
+if (new URLSearchParams(location.search).has('mobile-ui')) document.body.classList.add('touch-ui');
+$('btnLockLandscape').onclick = lockLandscape;
+$('btnControlsToggle').onclick = () => {
+  document.body.classList.toggle('controls-off');
+  updateLanguage();
+};
+window.addEventListener('ga2-stage-ready', () => {
+  if (matchMedia('(any-pointer: coarse)').matches) screen.orientation?.lock?.('landscape').catch(() => {});
+});
 full.onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
+    else {
+      await document.documentElement.requestFullscreen();
+      if (matchMedia('(any-pointer: coarse)').matches) screen.orientation?.lock?.('landscape').catch(() => {});
+    }
     if (loading.hidden) runtime.getCanvas().focus();
   } catch (e) { console.warn('เปิดโหมดเต็มจอไม่ได้', e); }
 };

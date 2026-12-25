@@ -3,11 +3,6 @@ package kotori.app;
 import ga2web.WebRuntime;
 import java.io.File;
 import java.util.HashSet;
-import kotori.app.AudioManager;
-import kotori.app.Console;
-import kotori.app.Controller;
-import kotori.app.DisplayMode;
-import kotori.app.WebAudioManager;
 import kotori.gfx.GLFunction;
 import kotori.gfx.GLGraphics;
 
@@ -25,7 +20,7 @@ extends Console {
     private AudioManager audio;
     private Controller[] ctrls;
     private final int[] evbuf = new int[6 * 256];
-    private final HashSet keys = new HashSet();
+    private final HashSet<Integer> keys = new HashSet<>();
     private int modifiers;
 
     public DisplayMode[] getDisplayModeList() {

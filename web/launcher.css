@@ -210,24 +210,63 @@ h1 svg { width: 100%; display: block; overflow: visible }
 }
 @media (max-width: 415px) { .brand span { display: none } }
 @media (max-width: 360px) { #install svg { display: none } #bar { gap: 4px; padding-inline: 7px } }
-html[lang=en] .playing #stage::after { content: "Rotate your device for a wider view" }
-@media (min-aspect-ratio: 4/5), (min-width: 961px) { html[lang=en] .playing #stage::after { content: none } }
+/* ---- Force Landscape Overlay (mobile portrait) ---- */
+#rotateLock { display: none; }
+@media (max-width: 960px) and (orientation: portrait) {
+  #rotateLock {
+    position: fixed; z-index: 99; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: 28px max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    background: #090b11f4; backdrop-filter: blur(16px); color: var(--paper); text-align: center;
+  }
+  #rotateLock .rotate-icon {
+    width: 72px; height: 72px; fill: none; stroke: var(--gold); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round;
+    animation: tiltPhone 2.2s ease-in-out infinite;
+  }
+  #rotateLock h2 { margin: 0; font: 700 22px/1.3 "Leelawadee UI", system-ui, sans-serif; color: var(--gold); }
+  #rotateLock p { margin: 0; max-width: 300px; font: 400 14px/1.55 "Leelawadee UI", system-ui, sans-serif; color: #b9c2d8; }
+  #btnLockLandscape {
+    margin-top: 6px; padding: 0 22px; min-height: 46px; border-radius: 10px;
+    background: var(--gold); border: 1px solid var(--gold); color: var(--ink);
+    font: 700 15px/1 "Leelawadee UI", system-ui, sans-serif; box-shadow: 0 6px 20px #ffcc1433;
+  }
+}
+@keyframes tiltPhone {
+  0%, 25% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
 @media (max-height: 510px) and (orientation: landscape) {
-  #bar { padding-top: max(8px,env(safe-area-inset-top)) }
-  .brand { font-size: 20px }
-  .brand svg { width: 32px }
-  h1 { width: min(44%,77vh); top: 55% }
-  .deck { padding-block: 8px max(10px,env(safe-area-inset-bottom)) }
-  .deck::before, #loading:not(.stopped) .small { display: none }
-  .row { flex-wrap: nowrap }
-  #loadTitle, #loadPct { font-size: 27px }
-  #loadDetail { order: 0; flex-basis: auto; font-size: 14px }
-  .track { height: 10px; margin: 7px 2px 0 }
+  #bar { padding: max(4px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); gap: 6px; }
+  .brand { font-size: 20px; }
+  .brand svg { width: 32px; }
+  h1 { width: min(44%, 77vh); top: 55%; }
+  .deck { padding-block: 8px max(10px, env(safe-area-inset-bottom)); }
+  .deck::before, #loading:not(.stopped) .small { display: none; }
+  .row { flex-wrap: nowrap; }
+  #loadTitle, #loadPct { font-size: 27px; }
+  #loadDetail { order: 0; flex-basis: auto; font-size: 14px; }
+  .track { height: 10px; margin: 7px 2px 0; }
+  #character { width: min(340px, 52vw); padding: 10px 16px; gap: 6px; overflow-y: auto; }
+  #hudActions { overflow-x: auto; scrollbar-width: none; max-width: 66vw; gap: 2px; padding: 2px 4px; }
+  #hudActions::-webkit-scrollbar { display: none; }
+  .hud-tab, .hud-btn { min-height: 28px; padding: 0 8px; font-size: 12px; gap: 4px; }
+  .hud-tab svg, .hud-btn svg { width: 13px; height: 13px; }
+  #invite { min-height: 30px; padding: 0 10px; font-size: 12px; }
+  #menuToggle { min-width: 32px; min-height: 30px; }
+  #roomPill { padding: 3px 8px; font-size: 11px; }
+  #roomBadge { top: calc(max(4px, env(safe-area-inset-top)) + 40px); left: max(10px, env(safe-area-inset-left)); transform: scale(0.88); transform-origin: top left; }
+}
+@media (max-height: 510px) and (max-width: 900px) and (orientation: landscape) {
+  .playing .brand span { display: none; }
 }
 @media (max-height: 360px) {
-  .stopped .small, .slashes { display: none }
+  .stopped .small, .slashes { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { #loadBar { transition: none } }
+@media (prefers-reduced-motion: reduce) {
+  #loadBar { transition: none; }
+  #rotateLock .rotate-icon { animation: none; }
+}
 
 /* ---- Gesture guard (no page pan / select / drag outside text fields) ---- */
 html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
@@ -236,20 +275,69 @@ img, svg, canvas { -webkit-user-drag: none; user-drag: none; }
 #stage, #loading { touch-action: none; }
 #controls { display: none; }
 @media (any-pointer: coarse) {
-  #controls:not([hidden]) {
-    position: fixed; inset: auto max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
-    display: flex; justify-content: space-between; pointer-events: none;
+  body:not(.controls-off) #controls:not([hidden]) {
+    position: fixed; z-index: 4;
+    inset: auto max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
   }
-  #controls .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-  #controls button {
-    pointer-events: auto; touch-action: none; background: #11151bc7; border: 2px solid #fff9; color: white;
-    border-radius: 50%; padding: 0; width: clamp(48px, 7vw, 72px); height: clamp(48px, 7vw, 72px); font-size: 22px;
+  .playing:not(.controls-off) #chatDock {
+    left: 50%; right: auto; transform: translateX(-50%);
+    bottom: max(10px, env(safe-area-inset-bottom)); width: min(260px, 34vw);
   }
-  #controls button:first-child { grid-column: 2; }
-  #controls button:nth-child(2) { grid-column: 1; }
-  #controls button:active { background: #ffce16; color: #101115; }
-  #bar:has(#destinations:not([hidden])) :is(.brand,#install,#fps) { display:none; }
+  #bar:has(#destinations:not([hidden])) :is(.brand, #install, #fps) { display: none; }
   #bar:has(#destinations:not([hidden])) { justify-content: center; }
+}
+body.touch-ui:not(.controls-off) #controls:not([hidden]) {
+  position: fixed; z-index: 4;
+  inset: auto max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+}
+body.touch-ui.playing:not(.controls-off) #chatDock {
+  left: 50%; right: auto; transform: translateX(-50%);
+  bottom: max(10px, env(safe-area-inset-bottom)); width: min(260px, 34vw);
+}
+#controls .pad { pointer-events: none; }
+#controls .pad.dpad {
+  pointer-events: auto; touch-action: none;
+  display: grid; grid-template-columns: repeat(3, clamp(44px, 12.5vh, 58px)); grid-template-rows: repeat(3, clamp(44px, 12.5vh, 58px)); gap: 0;
+  padding: 4px; border-radius: 50%;
+}
+#controls .pad.dpad button, #controls .pad.dpad .dp-center {
+  display: flex; align-items: center; justify-content: center;
+  background: #0e121bcc; border: 1.5px solid #ffffff38; color: #f4f6fc;
+  backdrop-filter: blur(8px); box-shadow: 0 4px 14px #000a; padding: 0; min-width: 0; min-height: 0;
+  font-size: clamp(16px, 4.2vh, 21px); touch-action: none; pointer-events: none;
+}
+#controls .dp-up { grid-column: 2; grid-row: 1; border-radius: 12px 12px 0 0; border-bottom: 0; }
+#controls .dp-left { grid-column: 1; grid-row: 2; border-radius: 12px 0 0 12px; border-right: 0; }
+#controls .dp-center { grid-column: 2; grid-row: 2; background: #141926e0; border-color: #ffffff1f; }
+#controls .dp-right { grid-column: 3; grid-row: 2; border-radius: 0 12px 12px 0; border-left: 0; }
+#controls .dp-down { grid-column: 2; grid-row: 3; border-radius: 0 0 12px 12px; border-top: 0; }
+#controls .pad.actions {
+  display: grid; grid-template-columns: repeat(3, clamp(46px, 13vh, 60px)); grid-template-rows: repeat(3, clamp(46px, 13vh, 60px)); gap: 6px;
+  align-items: center; justify-items: center;
+}
+#controls .pad.actions button {
+  pointer-events: auto; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; height: 100%; min-width: 0; min-height: 0; padding: 0; border-radius: 50%;
+  background: #0e121bcc; border: 2px solid #ffffff45; color: #fff;
+  backdrop-filter: blur(8px); box-shadow: 0 5px 16px #000b;
+  transition: transform .06s, background .06s, color .06s;
+}
+#controls .pad.actions button b { font: 800 clamp(15px, 3.8vh, 19px)/1 system-ui, sans-serif; }
+#controls .pad.actions button small { font: 700 clamp(7.5px, 1.8vh, 9.5px)/1 system-ui, sans-serif; letter-spacing: .5px; opacity: .82; }
+#controls .act-v { grid-column: 2; grid-row: 1; }
+#controls .act-z { grid-column: 1; grid-row: 2; }
+#controls .act-x { grid-column: 3; grid-row: 2; border-color: #ed2119cc; background: #2a1114d6; }
+#controls .act-c { grid-column: 2; grid-row: 3; border-color: #ffcc14cc; background: #26210ed6; }
+#controls .act-sp {
+  grid-column: 3; grid-row: 1; width: 90%; height: 74%; border-radius: 14px;
+  border-color: #ffcc14aa; background: linear-gradient(135deg, #2b1416dd, #2c240cdd); color: var(--gold);
+}
+#controls button.pressed, #controls button:active {
+  background: var(--gold) !important; border-color: #fff !important; color: #0e1017 !important;
+  transform: scale(0.93); box-shadow: 0 0 18px #ffcc1488;
 }
 input, textarea, select, option, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"], [data-allow-touch] {
   -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; touch-action: auto;

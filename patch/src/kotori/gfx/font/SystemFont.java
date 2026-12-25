@@ -4,7 +4,6 @@ package kotori.gfx.font;
 
 import kotori.gfx.GLGraphics;
 import kotori.gfx.Registerable;
-import kotori.gfx.font.BufferedFont;
 
 public class SystemFont
 extends BufferedFont

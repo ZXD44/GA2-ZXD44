@@ -66,23 +66,97 @@ export function createRuntime(container, statusEl) {
     window.addEventListener('keydown', e => onKey(e, true));
     window.addEventListener('keyup', e => onKey(e, false));
     const held = new Map();
-    const release = id => {
-      const code = held.get(id);
-      held.delete(id);
-      if (code && ![...held.values()].includes(code)) push(1, 402, 0, code, 0xFFFF, 0);
+    const keyCounts = new Map();
+    const pressKey = code => {
+      const c = (keyCounts.get(code) || 0) + 1;
+      keyCounts.set(code, c);
+      if (c === 1) push(1, 401, 0, code, 0xFFFF, 0);
     };
-    for (const button of document.querySelectorAll('#controls button')) {
-      button.onpointerdown = e => {
+    const releaseKey = code => {
+      const c = (keyCounts.get(code) || 0) - 1;
+      if (c <= 0) { keyCounts.delete(code); push(1, 402, 0, code, 0xFFFF, 0); }
+      else keyCounts.set(code, c);
+    };
+    const setPointerKeys = (id, nextCodes) => {
+      const prev = held.get(id) || [];
+      for (const k of nextCodes) if (!prev.includes(k)) pressKey(k);
+      for (const k of prev) if (!nextCodes.includes(k)) releaseKey(k);
+      if (nextCodes.length) held.set(id, nextCodes);
+      else held.delete(id);
+    };
+    const dpad = document.querySelector('#controls .pad.dpad');
+    const syncDpadVisual = () => {
+      if (!dpad) return;
+      for (const b of dpad.querySelectorAll('button[data-key]')) {
+        b.classList.toggle('pressed', (keyCounts.get(Number(b.dataset.key)) || 0) > 0);
+      }
+    };
+    const dpadCodes = e => {
+      const r = dpad.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist < 0.18) return [];
+      const angle = Math.atan2(dy, dx);
+      const codes = [];
+      if (Math.cos(angle) > 0.38) codes.push(39);
+      else if (Math.cos(angle) < -0.38) codes.push(37);
+      if (Math.sin(angle) > 0.38) codes.push(40);
+      else if (Math.sin(angle) < -0.38) codes.push(38);
+      return codes;
+    };
+    if (dpad) {
+      let dpadPtr = null;
+      dpad.onpointerdown = e => {
         e.preventDefault();
+        audio.unlock();
+        canvas.focus();
+        dpadPtr = e.pointerId;
+        dpad.setPointerCapture(e.pointerId);
+        setPointerKeys(e.pointerId, dpadCodes(e));
+        syncDpadVisual();
+      };
+      dpad.onpointermove = e => {
+        if (e.pointerId !== dpadPtr) return;
+        e.preventDefault();
+        setPointerKeys(e.pointerId, dpadCodes(e));
+        syncDpadVisual();
+      };
+      const endDpad = e => {
+        if (e.pointerId !== dpadPtr) return;
+        dpadPtr = null;
+        setPointerKeys(e.pointerId, []);
+        syncDpadVisual();
+      };
+      dpad.onpointerup = endDpad;
+      dpad.onpointercancel = endDpad;
+      dpad.onlostpointercapture = endDpad;
+    }
+    for (const button of document.querySelectorAll('#controls .pad.actions button')) {
+      const codes = (button.dataset.keys || button.dataset.key || '').split(',').map(Number).filter(Boolean);
+      const down = e => {
+        e.preventDefault();
+        audio.unlock();
         canvas.focus();
         button.setPointerCapture(e.pointerId);
-        const code = Number(button.dataset.key);
-        held.set(e.pointerId, code);
-        push(1, 401, 0, code, 0xFFFF, 0);
+        button.classList.add('pressed');
+        setPointerKeys(e.pointerId, codes);
+        syncDpadVisual();
       };
-      button.onlostpointercapture = e => release(e.pointerId);
+      const up = e => {
+        button.classList.remove('pressed');
+        setPointerKeys(e.pointerId, []);
+        syncDpadVisual();
+      };
+      button.onpointerdown = down;
+      button.onpointerup = up;
+      button.onpointercancel = up;
+      button.onlostpointercapture = up;
     }
-    window.addEventListener('blur', () => { for (const id of held.keys()) release(id); });
+    window.addEventListener('blur', () => {
+      for (const id of [...held.keys()]) setPointerKeys(id, []);
+      for (const b of document.querySelectorAll('#controls button.pressed')) b.classList.remove('pressed');
+    });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     canvas.addEventListener('mousedown', e => {
       audio.unlock();

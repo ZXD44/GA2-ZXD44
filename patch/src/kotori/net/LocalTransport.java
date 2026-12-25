@@ -120,6 +120,7 @@ public final class LocalTransport {
         for (Object c : clients) ((TCPConnection)c).close();
     }
 
+    @SuppressWarnings("unchecked")
     public static synchronized TCPConnection connect(TCPConnection client) throws IOException {
         InetSocketAddress address = (InetSocketAddress)client.addr;
         TCPConnectionServer server = servers.get(address.getPort());
@@ -160,8 +161,9 @@ public final class LocalTransport {
 
     // The relay assigns a slot to each guest and reserves slot zero for the host.
     public static synchronized int roomPeer(NetConnection c) {
-        Integer route = routes.get(c);
-        return route != null ? route >>> 8 : peers.containsKey(c) ? 0 : -1;
+        if (!(c instanceof TCPConnection tc)) return -1;
+        Integer route = routes.get(tc);
+        return route != null ? route >>> 8 : peers.containsKey(tc) ? 0 : -1;
     }
 
     public static void disconnect(TCPConnection c) {

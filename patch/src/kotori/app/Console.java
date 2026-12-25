@@ -6,10 +6,6 @@ package kotori.app;
 import java.io.File;
 import java.util.ArrayList;
 
-import kotori.app.AudioManager;
-import kotori.app.Controller;
-import kotori.app.DisplayMode;
-import kotori.app.HeadlessConsole;
 import kotori.gfx.GLGraphics;
 import kotori.gfx.PixelFormat;
 import kotori.kwt.dnd.DropTargetEvent;
@@ -25,7 +21,7 @@ public abstract class Console
     public static final int WINDOWMODE_GAME = 0;
     public static final int WINDOWMODE_TOOL = 1;
     public static final int WINDOWMODE_LAUNCHER = 2;
-    private final ArrayList ebuf = new ArrayList();
+    private final ArrayList<Event> ebuf = new ArrayList<>();
 
     public static Console getConsole() {
         return console;
@@ -67,7 +63,7 @@ public abstract class Console
     public abstract void update();
 
     public synchronized Event peekEvent() {
-        return this.ebuf.isEmpty() ? null : (Event)this.ebuf.remove(0);
+        return this.ebuf.isEmpty() ? null : this.ebuf.remove(0);
     }
 
     protected synchronized void postEvent(Event e) {

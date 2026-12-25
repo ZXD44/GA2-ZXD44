@@ -110,6 +110,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h8"/></svg>
       <span>บันทึกระบบ</span>
     </button>
+    <button id="btnControlsToggle" class="menu-item" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="4"/><path d="M6 12h4M8 10v4m7-2h.01M18 12h.01"/></svg>
+      <span>ปุ่มกดสัมผัส</span>
+    </button>
   </div>
   <button id="logout" class="menu-item danger" hidden title="ออกจากเกมและปิดห้องของคุณ">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"/></svg>
@@ -135,6 +139,16 @@
     </div>
   </form>
 </dialog>
+<div id="rotateLock" role="dialog" aria-modal="true" aria-labelledby="rotateTitle" hidden>
+  <svg class="rotate-icon" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="20" y="10" width="24" height="44" rx="5"/>
+    <circle cx="32" cy="47" r="2"/>
+    <path d="M48 22a16 16 0 0 1 2 18m-2-18 6 2m-6-2 1 6"/>
+  </svg>
+  <h2 id="rotateTitle">กรุณาหมุนจอเป็นแนวนอน</h2>
+  <p id="rotateSub">GetAmped 2 ออกแบบสำหรับแนวนอน (16:9) เพื่อการควบคุมที่แม่นยำ</p>
+  <button id="btnLockLandscape" type="button">เต็มจอ + ล็อกแนวนอน</button>
+</div>
 <main id="stage" aria-label="หน้าจอเกม">
   <form id="character" hidden>
     <div class="auth-head">
@@ -239,17 +253,19 @@
   </div>
 </div>
 <div id="controls" hidden>
-  <div class="pad">
-    <button data-key="38" aria-label="Up">▲</button>
-    <button data-key="37" aria-label="Left">◀</button>
-    <button data-key="40" aria-label="Down">▼</button>
-    <button data-key="39" aria-label="Right">▶</button>
+  <div class="pad dpad" aria-label="ทิศทาง / Movement">
+    <button type="button" class="dp-up" data-key="38" aria-label="Up">▲</button>
+    <button type="button" class="dp-left" data-key="37" aria-label="Left">◀</button>
+    <span class="dp-center" aria-hidden="true"></span>
+    <button type="button" class="dp-right" data-key="39" aria-label="Right">▶</button>
+    <button type="button" class="dp-down" data-key="40" aria-label="Down">▼</button>
   </div>
-  <div class="pad">
-    <button data-key="86" aria-label="Jump">V</button>
-    <button data-key="90" aria-label="Aim">Z</button>
-    <button data-key="88" aria-label="Heavy attack">X</button>
-    <button data-key="67" aria-label="Light attack">C</button>
+  <div class="pad actions" aria-label="ปุ่มต่อสู้ / Actions">
+    <button type="button" class="act-sp" data-keys="90,88" aria-label="Special (Z+X)"><b>SP</b><small>Z+X</small></button>
+    <button type="button" class="act-v" data-key="86" aria-label="Jump"><b>V</b><small>JUMP</small></button>
+    <button type="button" class="act-z" data-key="90" aria-label="Aim"><b>Z</b><small>AIM</small></button>
+    <button type="button" class="act-x" data-key="88" aria-label="Heavy attack"><b>X</b><small>HEAVY</small></button>
+    <button type="button" class="act-c" data-key="67" aria-label="Light attack"><b>C</b><small>LIGHT</small></button>
   </div>
 </div>
 <div id="joining" role="status" hidden>กำลังเตรียมห้องเล่น…</div>
