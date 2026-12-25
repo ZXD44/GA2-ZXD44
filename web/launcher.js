@@ -73,6 +73,9 @@ function updateLanguage() {
   $('rbCount').textContent = t(`${p}/8 คน`, `${p}/8 players`);
   $('rbAction').hidden = !canHost;
   $('rbAction').textContent = hosted ? t('ดู / คัดลอกรหัสห้อง', 'View / Copy key') : t('สร้างห้องชวนเพื่อน', 'Open LAN room');
+  $('authStatus').textContent = t('เซิร์ฟเวอร์พร้อมใช้งาน','Server ready');
+  $('authTitle').textContent = t('เข้าสู่ระบบ','Sign in');
+  $('authSub').textContent = t('เลือกบัญชีหรือตั้งชื่อนักสู้เพื่อเข้าห้องเล่นทันที','Sign in or pick a fighter name to enter your room');
   $('nameLabel').textContent = t('ชื่อตัวละคร','Character name');
   $('playerName').placeholder = t('กรอกชื่อ 1–16 ตัวอักษร','Enter 1–16 characters');
   $('secretLabel').textContent = t('รหัสผ่าน','Password');

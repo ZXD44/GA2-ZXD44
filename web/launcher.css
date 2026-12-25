@@ -78,10 +78,14 @@ body:not(.playing) #chatDock { display:none }
 @media (max-width:1080px) { .hud-tab span, .hud-btn span { display:none } .hud-tab, .hud-btn { padding: 0 9px } }
 @media (max-width:740px) { #roomPill, .playing .brand span { display:none } }
 @media (max-width:520px) { .playing .brand { display:none } #hudActions { gap: 2px; padding: 2px 3px } }
-#character { position: absolute; z-index: 1; left: max(4vw, (100% - 145vh) / 2); top: 50%; transform: translateY(-50%); width: clamp(300px, 33vw, 420px); max-width: 94%; max-height: 94%; overflow: auto; background: #11141ef0; border: 1px solid #2b3246; border-top: 4px solid var(--gold); border-radius: 14px; padding: 22px 24px 20px; display: grid; gap: 13px; text-align: left; box-shadow: 0 20px 55px #000b, 0 0 0 1px #ffffff08 inset; backdrop-filter: blur(14px) }
-.auth-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px }
-#character strong { font: italic 900 clamp(30px,4vw,44px)/1 Bogle,Impact,sans-serif; letter-spacing: 1px; color: var(--gold); text-shadow: 0 3px 0 #0008 }
-#authBadge { font: 700 11px/1 system-ui,sans-serif; letter-spacing: 1px; color: #b8c2da; background: #1c2232; border: 1px solid #303952; padding: 4px 8px; border-radius: 999px }
+#character { position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; transform: none; width: clamp(320px, 34vw, 410px); max-width: 100%; max-height: 100%; overflow: auto; background: linear-gradient(90deg, #0b0d14f5 0%, #0f131fee 78%, #0f131fb8 100%); border: 0; border-right: 1px solid #ffffff1a; border-radius: 0; padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: left; box-shadow: 18px 0 50px #0008; backdrop-filter: blur(18px) }
+.auth-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px }
+.auth-status { display: inline-flex; align-items: center; gap: 7px; font: 600 12px/1.2 "Leelawadee UI",system-ui,sans-serif; color: var(--gold) }
+.auth-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #22d37a; box-shadow: 0 0 8px #22d37a99; flex: none }
+.auth-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+#authTitle { margin: 0; font: 800 26px/1.15 "Leelawadee UI",system-ui,sans-serif; color: #fff; letter-spacing: -.3px }
+#authSub { margin: 2px 0 0; font: 400 12.5px/1.45 "Leelawadee UI",system-ui,sans-serif; color: #9aa4be }
+#authBadge { font: 700 11px/1 system-ui,sans-serif; letter-spacing: 1px; color: #b8c2da; background: #1c2232; border: 1px solid #303952; padding: 4px 8px; border-radius: 999px; white-space: nowrap }
 .auth-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; padding: 4px; border-radius: 9px; background: #0b0d14; border: 1px solid #23293a }
 .auth-tab { min-width: 0; min-height: 34px; padding: 0 6px; border-radius: 6px; background: transparent; border: 1px solid transparent; color: #9ea8c2; font: 600 13px/1 "Leelawadee UI",system-ui,sans-serif; box-shadow: none; white-space: nowrap }
 .auth-tab:hover:not(:disabled) { background: #191f2e; border-color: #2d354c; color: #fff }
@@ -111,11 +115,12 @@ body:not(.playing) #chatDock { display:none }
 #character small { color: #9aa4be; font-size: 12.5px; line-height: 1.45 }
 #authError { color: #ffb3a1; background: #3a161a; border: 1px solid #ed211988; border-radius: 7px; padding: 7px 10px; font-size: 13px; font-weight: 600 }
 @media (max-height:500px) {
-  #character { width: min(440px,76vw); padding: 14px 18px; gap: 8px }
-  #character strong { font-size: 26px }
-  #character small { display: none }
+  #character { padding: 14px 20px; gap: 8px; justify-content: flex-start }
+  #authSub, #character small { display: none }
 }
-@media(max-width:540px) and (orientation:portrait) { #character { left: 50%; top: 62%; transform:translate(-50%,-50%); width: min(360px,92vw); max-height:72% } }
+@media(max-width:560px) and (orientation:portrait) {
+  #character { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 70%; border-right: 0; border-top: 1px solid #ffffff1f; border-radius: 18px 18px 0 0; padding: 20px 20px max(20px, env(safe-area-inset-bottom)); justify-content: flex-start; box-shadow: 0 -16px 40px #000b }
+}
 #roomDialog { width: min(440px,94vw); color: var(--paper); background: var(--ink); border: 0; border-top: 5px solid var(--gold); border-radius: 5px; padding: 18px 24px 24px; font-size: 17px; line-height: 1.65 }
 #roomDialog::backdrop { background: #030408b8 }
 #roomDialog h2 { margin: 0; font-size: 24px; color: var(--gold) }

@@ -126,8 +126,12 @@
 <main id="stage" aria-label="หน้าจอเกม">
   <form id="character" hidden>
     <div class="auth-head">
-      <strong lang="en">GETFLIX2</strong>
-      <span id="authBadge">LOCAL</span>
+      <div class="auth-status"><span class="dot" aria-hidden="true"></span><span id="authStatus">เซิร์ฟเวอร์พร้อมใช้งาน</span></div>
+      <div class="auth-title-row">
+        <h2 id="authTitle">เข้าสู่ระบบ</h2>
+        <span id="authBadge">เซฟเดิม</span>
+      </div>
+      <p id="authSub">เลือกบัญชีหรือตั้งชื่อนักสู้เพื่อเข้าห้องเล่นทันที</p>
     </div>
     <div class="auth-tabs" role="tablist" aria-label="โหมดบัญชี">
       <button type="button" role="tab" class="auth-tab active" data-mode="" aria-selected="true">เล่นทันที</button>
