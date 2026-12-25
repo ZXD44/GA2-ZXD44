@@ -31,13 +31,21 @@ export async function rememberAssets() {
     const db = await result(open);
     db.onversionchange = () => db.close();
     let writable = true;
+    const canonicalPath = url => {
+      if (url.origin === location.origin && url.pathname.startsWith('/game/')) return url.pathname;
+      if (useRemote && url.origin === remoteBase.origin && url.pathname.startsWith(remoteBase.pathname)) {
+        return '/game/' + url.pathname.slice(remoteBase.pathname.length);
+      }
+      return null;
+    };
     window.fetch = async (input,options) => {
       const url = new URL(input instanceof Request ? input.url : input, location.href);
-      const version = versions[url.pathname];
-      if (!version || url.origin !== location.origin || url.search) return network(rewrite(input),options);
+      const pathKey = canonicalPath(url);
+      const version = pathKey && versions[pathKey];
+      if (!version || url.search) return network(rewrite(input),options);
       const request = new Request(rewrite(input),options);
       if (request.method !== 'GET' || request.signal.aborted) return network(request);
-      const key = url.pathname + '|' + (request.headers.get('Range') || '');
+      const key = pathKey + '|' + (request.headers.get('Range') || '');
       let cached;
       try { cached = await result(db.transaction('files').objectStore('files').get(key)); }
       catch { return network(request); }

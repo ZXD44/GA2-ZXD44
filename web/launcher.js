@@ -425,16 +425,17 @@ function loadCheerpJ() {
 try {
   progress(5, 'กำลังโหลดฟอนต์และระบบเกม');
   runtime.assets = await rememberAssets();
+  const fontPromise = runtime.preloadFonts();
   const [response, build] = await Promise.all([fetch('./glweb-natives.json'), fetch('./game/build-manifest.json').then(r => r.json()), loadCheerpJ()]);
   if (build.dataFlavor !== 'GetFlix2' || build.java !== 17 || build.main !== 'ga2.client.WebClient')
     throw new Error('Run build.ps1 to install GetFlix2');
-  await runtime.preloadFonts();
   if (!response.ok) throw new Error('glweb-natives.json HTTP ' + response.status);
   runtime.installGL(await response.json());
   progress(14, 'กำลังเริ่มระบบเกม');
   await cheerpjInit({ version: build.java, natives: runtime.natives, status: 'none', enableInputMethods: false, javaProperties: ['user.dir=/files'] });
   try { cheerpjCreateDisplay(1, 1, $('awt')); } catch (e) { console.warn(e); }
   progress(24, 'กำลังเตรียมไฟล์เกม');
+  await fontPromise;
   const code = await cheerpjRunMain(build.main, build.entries.map(jar => '/app/game/' + jar).join(':'));
   stop(code === 0 ? 'ปิดเกมแล้ว' : 'เกมหยุดทำงาน', code && build.main + ' exited with ' + code, 'exit ' + code);
 } catch (e) {
