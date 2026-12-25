@@ -1,0 +1,298 @@
+[
+  {
+    "path": "bin/1.ga2",
+    "size": 378416810
+  },
+  {
+    "path": "bin/2.ga2",
+    "size": 149580146
+  },
+  {
+    "path": "bin/3.ga2",
+    "size": 588286807
+  },
+  {
+    "path": "bin/4.ga2",
+    "size": 86269354
+  },
+  {
+    "path": "bin/5.ga2",
+    "size": 82723643
+  },
+  {
+    "path": "bin/fs.ga2",
+    "size": 151371
+  },
+  {
+    "path": "bin/gs.ga2",
+    "size": 12599590
+  },
+  {
+    "path": "bin/icon.png",
+    "size": 148615
+  },
+  {
+    "path": "bin/mingliu.ttc",
+    "size": 8823308
+  },
+  {
+    "path": "bin/msyh.ttf",
+    "size": 15044440
+  },
+  {
+    "path": "bin/msyhbd.ttf",
+    "size": 14685876
+  },
+  {
+    "path": "lang/tw.txt",
+    "size": 116071
+  },
+  {
+    "path": "music/accsdungeon.gam",
+    "size": 1945
+  },
+  {
+    "path": "music/boss.ogg",
+    "size": 3741737
+  },
+  {
+    "path": "music/city.ogg",
+    "size": 3000710
+  },
+  {
+    "path": "music/club.ogg",
+    "size": 2821753
+  },
+  {
+    "path": "music/devil.ogg",
+    "size": 2658791
+  },
+  {
+    "path": "music/downtown.ogg",
+    "size": 2646941
+  },
+  {
+    "path": "music/dungeon1.gam",
+    "size": 1412
+  },
+  {
+    "path": "music/dungeon2.gam",
+    "size": 1152
+  },
+  {
+    "path": "music/dungeon3.gam",
+    "size": 1089
+  },
+  {
+    "path": "music/dungeonboss.gam",
+    "size": 1023
+  },
+  {
+    "path": "music/elevator.ogg",
+    "size": 2780936
+  },
+  {
+    "path": "music/gameset.ogg",
+    "size": 2427578
+  },
+  {
+    "path": "music/Getflix - ArenaofRelentless.ogg",
+    "size": 2803613
+  },
+  {
+    "path": "music/Getflix - ClockTower.ogg",
+    "size": 1355308
+  },
+  {
+    "path": "music/Getflix - Colors-From-a-Innocence-Heart.ogg",
+    "size": 3399678
+  },
+  {
+    "path": "music/Getflix - CrystalCave.ogg",
+    "size": 1378568
+  },
+  {
+    "path": "music/Getflix - Devil.ogg",
+    "size": 1356146
+  },
+  {
+    "path": "music/Getflix - Extra Track 11.ogg",
+    "size": 1652383
+  },
+  {
+    "path": "music/Getflix - Extra Track 14.ogg",
+    "size": 1882917
+  },
+  {
+    "path": "music/Getflix - Extra Track 18.ogg",
+    "size": 2134369
+  },
+  {
+    "path": "music/Getflix - Extra Track 20.ogg",
+    "size": 2321942
+  },
+  {
+    "path": "music/Getflix - Extra Track 5.ogg",
+    "size": 2090758
+  },
+  {
+    "path": "music/Getflix - Game Set.ogg",
+    "size": 403583
+  },
+  {
+    "path": "music/Getflix - GAT STADIUM.ogg",
+    "size": 2717878
+  },
+  {
+    "path": "music/Getflix - GreatAvyon.ogg",
+    "size": 1318104
+  },
+  {
+    "path": "music/Getflix - Jungle.ogg",
+    "size": 2889284
+  },
+  {
+    "path": "music/Getflix - Market.ogg",
+    "size": 2034782
+  },
+  {
+    "path": "music/Getflix - Matching Room (PVP Lobby).ogg",
+    "size": 4798647
+  },
+  {
+    "path": "music/Getflix - Mega Force HQ.ogg",
+    "size": 1059416
+  },
+  {
+    "path": "music/Getflix - Melty-Skies.ogg",
+    "size": 3206775
+  },
+  {
+    "path": "music/Getflix - Memorial Hall.ogg",
+    "size": 1214749
+  },
+  {
+    "path": "music/Getflix - MyGuild.ogg",
+    "size": 2554607
+  },
+  {
+    "path": "music/Getflix - MyRoom.ogg",
+    "size": 2445187
+  },
+  {
+    "path": "music/Getflix - Ninja Arena.ogg",
+    "size": 4162986
+  },
+  {
+    "path": "music/Getflix - Space Dock.ogg",
+    "size": 1456933
+  },
+  {
+    "path": "music/Getflix - Spin Square.ogg",
+    "size": 4436401
+  },
+  {
+    "path": "music/Getflix - Station (Wing Station).ogg",
+    "size": 1746896
+  },
+  {
+    "path": "music/Getflix - Title.ogg",
+    "size": 1073327
+  },
+  {
+    "path": "music/Getflix - Track 31.ogg",
+    "size": 5580469
+  },
+  {
+    "path": "music/Getflix - Track 48.ogg",
+    "size": 4136530
+  },
+  {
+    "path": "music/hihill.ogg",
+    "size": 2845274
+  },
+  {
+    "path": "music/hotel1.ogg",
+    "size": 3322532
+  },
+  {
+    "path": "music/hotel2.ogg",
+    "size": 2852119
+  },
+  {
+    "path": "music/inthedark.gam",
+    "size": 2457
+  },
+  {
+    "path": "music/market.ogg",
+    "size": 2998600
+  },
+  {
+    "path": "music/matching.ogg",
+    "size": 2828133
+  },
+  {
+    "path": "music/megaforce.ogg",
+    "size": 3008190
+  },
+  {
+    "path": "music/menu.ogg",
+    "size": 3194074
+  },
+  {
+    "path": "music/mission.ogg",
+    "size": 3063913
+  },
+  {
+    "path": "music/myroom.ogg",
+    "size": 2627433
+  },
+  {
+    "path": "music/ruin1.ogg",
+    "size": 2806086
+  },
+  {
+    "path": "music/ruin2.ogg",
+    "size": 2659243
+  },
+  {
+    "path": "music/senkou.gam",
+    "size": 2738
+  },
+  {
+    "path": "music/shrine.ogg",
+    "size": 2890546
+  },
+  {
+    "path": "music/spacearena1.ogg",
+    "size": 3111265
+  },
+  {
+    "path": "music/spacearena2.ogg",
+    "size": 2958441
+  },
+  {
+    "path": "music/square.ogg",
+    "size": 3105610
+  },
+  {
+    "path": "music/temple1.ogg",
+    "size": 2802343
+  },
+  {
+    "path": "music/temple2.ogg",
+    "size": 2731529
+  },
+  {
+    "path": "music/title.ogg",
+    "size": 551797
+  },
+  {
+    "path": "music/train1.ogg",
+    "size": 2710717
+  },
+  {
+    "path": "music/train2.ogg",
+    "size": 2794375
+  }
+]

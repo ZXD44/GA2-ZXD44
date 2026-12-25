@@ -1,26 +1,24 @@
-# GA2-ZXD44 · Workspace Agent Guide
+# GA2-ZXD44 · Native Android APK Agent Guide
 
-โปรเจกต์พอร์ต **GetAmped 2 (GetFlix2 66334)** ขึ้นเว็บเบราว์เซอร์ด้วย **CheerpJ 4.3, Java 17 และ WebGL2** โดยโฮสต์หน้าเว็บผ่าน **Vercel** (`https://ga2-zxd44.vercel.app`) และเก็บแพ็กเกม **1.43 GB** บน **Cloudflare R2**
+โปรเจกต์พอร์ต **GetAmped 2 (GetFlix2 66334)** เป็น **Native Android APK** (ART + OpenGL ES 3.0 + Tailscale LAN TCP) โดยคง UI/ปุ่ม/หน้าต้นฉบับ 2008 ไว้ครบ 100% และเก็บแพ็กเกมบน **Cloudflare R2** (`https://pub-e4c653dc3f0c409394686d08f6a87a0a.r2.dev/ga2/`)
+
+> พอร์ตเว็บเดิม (CheerpJ 4.3 + Vercel) ถูกสำรองถาวรไว้ใน git branch `archive/web-port`
 
 ## กฎหลัก (Always-On Rules)
 
 1. **ใช้ GetFlix2 รุ่น 66334 เท่านั้น** — ห้ามนำระบบห้องหรือโค้ดไคลเอนต์ 1.1 เดิมกลับมาใช้
 2. **ห้ามแก้ต้นทางอ่านอย่างเดียว** — เก็บ `extract/` และ `sources/` ไว้เป็น read-only และอย่าแก้ `SHA256SUMS`
-3. **ห้าม commit ไฟล์ใหญ่หรือความลับ** — `.build/`, `web/game/`, `extract/`, `sources/`, `.env*`, คีย์ R2 และ service-role key ห้ามขึ้น GitHub
-4. **เสนอดีไซน์ก่อนแก้ UI ใหม่** — เมื่อจะออกแบบหน้าหรือ HUD ใหม่ ให้เสนอตัวเลือกและรอผู้ใช้ยืนยันก่อนลงมือแก้โค้ด
+3. **ห้ามลบเครื่องมือสำคัญ** — ห้ามลบ `.build/gf2/jdk-25*` หรือ `tools/jdk6/lib/javassist.jar`
+4. **ห้าม commit ไฟล์ใหญ่หรือความลับ** — `.build/`, `extract/`, `sources/`, `*.apk`, `*.keystore`, `*.jks`, `.env*`, คีย์ R2 ห้ามขึ้น GitHub
 5. **ตรวจสอบทุกครั้งหลังแก้โค้ด**:
-   - แก้ Java/แพตช์ (`patch/src/`, `tools/*.java`) → รัน `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -SkipData`
-   - แก้ JS/Web/Server/Worker (`web/`, `server/`, `worker/`) → รัน `node tools/js_check.mjs`, `node tools/room_check.mjs`, `node tools/profile_check.mjs`
-   - ห้ามใช้โปรไฟล์ Chrome ส่วนตัวของผู้เล่นในการทดสอบ
+   - แก้ `android/`, `tools/Android*.java`, หรือ `build-apk.ps1` → รัน `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-apk.ps1 -SkipData`
 
-## แผนที่กฏและสกิล (`.agent/`)
+## โครงสร้างหลัก
 
-### Rules (`.agent/rules/`)
-- [project-rules.md](.agent/rules/project-rules.md) — โครงสร้างโปรเจกต์, source of truth, และกฎการทดสอบ/ดูแล `.build/`
-- [ui-hud-design.md](.agent/rules/ui-hud-design.md) — ระบบออกแบบ Arcade Tactical, ความละเอียด `1280×720`, สองภาษา TH/EN และ DOM ID contracts
-- [security-and-deploy.md](.agent/rules/security-and-deploy.md) — กฎตรวจสอบฝั่งเซิร์ฟเวอร์ (`write_mydata`, `.skin2`), การแยกคีย์ลับ, R2 และ Vercel
-
-### Skills (`.agent/skills/`)
-- [ga2-build-and-test](.agent/skills/ga2-build-and-test/SKILL.md) — ขั้นตอนบิลด์ ทดสอบ JVM/JS/Chrome 2 โปรไฟล์ และล้าง `.build/` อย่างปลอดภัย
-- [ga2-deploy-vercel-r2](.agent/skills/ga2-deploy-vercel-r2/SKILL.md) — ขั้นตอนอัปโหลด R2, deploy Vercel, Worker WebSocket และตรวจเว็บจริง
-- [ga2-add-mode-or-feature](.agent/skills/ga2-add-mode-or-feature/SKILL.md) — ขั้นตอนเพิ่มโหมดเกม คำสั่ง `ChannelServer` และ bridge Java↔JS อย่างปลอดภัย
+- `build-apk.ps1` — สคริปต์บิลด์ APK ครบวงจร (JDK 25 → `AndroidRelocate` → `aapt2` → `javac` → `d8` → `zipalign` → `apksigner`)
+- `tools/AndroidGetFlixBuild.java` — แปลง `classes_getflix2.jar` จาก major 69 → 61 (ตัด `MethodParameters` เพื่อแก้บั๊ก R8/d8) และคัดลอก 79 resources จาก `classes.ga2`
+- `tools/AndroidRelocate.java` — ย้ายอ้างอิงแพ็กเกจเดสก์ท็อป (`java.awt.*`, `javax.swing.*`, `javax.imageio.*`, `javax.sound.*`, `java.lang.management.*`) → `ga2.compat.*` ใน Constant Pool โดยไม่เปลี่ยน index/offset
+- `android/AndroidManifest.xml`, `android/res/`, `android/assets/r2-manifest.json` — คอนฟิกแอปและรายการไฟล์ 74 ไฟล์ (1.38 GiB / 1.48 GB) บน R2
+- `android/app-src/com/zxd44/getflix2/` — `MainActivity`, `R2AssetDownloader` (HTTP Range resume), `TailscaleNet` (ตรวจจับ Tailscale `100.64.0.0/10` + LAN IP)
+- `android/server-src/` — โค้ด `ChannelServer` / `ShopTransactions` / `GLArray` ที่เก็บไว้ต่อยอด Phase 2
+- `worker/` — Cloudflare Worker WebSocket relay (เก็บไว้เผื่อเชื่อมต่อข้ามเน็ตนอกเหนือจาก Tailscale)
