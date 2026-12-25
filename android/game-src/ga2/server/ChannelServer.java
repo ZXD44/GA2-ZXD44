@@ -153,6 +153,7 @@ public final class ChannelServer extends AndroidStages {
                     new BufferedInputStream(new FileInputStream(save), 32768))) {
                 UserData loaded = (UserData) in.readObject();
                 unlockWardrobe(loaded.items);
+                loaded.setTestFlags(loaded.talkflags);
                 return loaded;
             } catch (Throwable t) {
                 System.err.println("[ChannelServer] save load failed, recreating " + name + ": " + t);
@@ -162,7 +163,7 @@ public final class ChannelServer extends AndroidStages {
         user.info.name = name;
         user.info.weapon = 0;
         unlockWardrobe(user.items);
-        user.talkflags.setFlag(11, true);
+        user.setTestFlags(user.talkflags);
         persist(user);
         return user;
     }
@@ -232,12 +233,19 @@ public final class ChannelServer extends AndroidStages {
         if (!(arg instanceof int[] ids) || ids.length > 16 || ids.length % 2 != 0) {
             return new ChannelEvent[0];
         }
+        ArrayList<ChannelEvent> combined = new ArrayList<>();
+        ChannelEvent[] buf = new ChannelEvent[101];
         for (int i = 0; i < ids.length; i += 2) {
-            if (ids[i] != 2) continue;
-            ChannelEvent[] events = new ChannelEvent[101];
-            return Arrays.copyOf(events, tournaments.getDiff(ids[i + 1], events, 0));
+            int listId = ids[i];
+            int seq = ids[i + 1];
+            int count = 0;
+            if (listId == 2) count = tournaments.getDiff(seq, buf, 0);
+            else if (listId == 3) count = guardians.getDiff(seq, buf, 0);
+            for (int j = 0; j < count; j++) {
+                if (buf[j] != null) combined.add(buf[j]);
+            }
         }
-        return new ChannelEvent[0];
+        return combined.toArray(new ChannelEvent[0]);
     }
 
     private Object handleGetMyData(UserData player, Object arg) {
@@ -256,6 +264,7 @@ public final class ChannelServer extends AndroidStages {
 
     private Object myDataPart(UserData player, int mask) {
         switch (mask) {
+            case -1: return player.info;
             case 0: return player;
             case 1: return player.items;
             case 11: return Boolean.TRUE;
@@ -339,6 +348,7 @@ public final class ChannelServer extends AndroidStages {
             UserInfo updatedInfo = null;
             UserShortcuts updatedSc = null;
             UserQuest updatedQuest = null;
+            boolean dirty = false;
             for (Object part : parts) {
                 if (part instanceof UserInfo req) {
                     UserInfo next = player.info.clone();
@@ -363,19 +373,40 @@ public final class ChannelServer extends AndroidStages {
                     if (!next.checkValidUpdate(player.info, player))
                         throw new AmpedException(AmpedException.ERR_INVALID_DATA);
                     updatedInfo = next;
+                    dirty = true;
                 } else if (part instanceof UserShortcuts.AvatorShortcut[] sc && sc.length <= 32) {
                     if (player.shortcuts == null) player.shortcuts = new UserShortcuts();
                     player.shortcuts.avatorsc = sc;
                     updatedSc = player.shortcuts;
+                    dirty = true;
+                } else if (part instanceof UserShortcuts.ChatShortcut[] cc && cc.length <= 32) {
+                    if (player.shortcuts == null) player.shortcuts = new UserShortcuts();
+                    player.shortcuts.chatsc = cc;
+                    updatedSc = player.shortcuts;
+                    dirty = true;
+                } else if (part instanceof int[] emo && emo.length <= 32) {
+                    if (player.shortcuts == null) player.shortcuts = new UserShortcuts();
+                    player.shortcuts.emotionsc = emo;
+                    updatedSc = player.shortcuts;
+                    dirty = true;
+                } else if (part instanceof UserNavigation navi) {
+                    player.navi = navi;
+                    dirty = true;
+                } else if (part instanceof UserTalkFlags tf) {
+                    player.talkflags = tf;
+                    dirty = true;
                 } else if (part instanceof UserQuest req) {
                     UserQuest next = (UserQuest) req.clone();
                     next.checkAllQuest();
                     updatedQuest = next;
+                    dirty = true;
+                } else if (part instanceof MyRoomData.Setting) {
+                    dirty = true;
                 }
             }
             if (updatedInfo != null) player.info = updatedInfo;
             if (updatedQuest != null) player.quest = updatedQuest;
-            if (updatedInfo != null || updatedSc != null || updatedQuest != null) {
+            if (dirty) {
                 try { persist(player); }
                 catch (IOException failure) { throw new AmpedException(AmpedException.ERR_IO); }
             }
@@ -601,9 +632,26 @@ public final class ChannelServer extends AndroidStages {
                             && machines[id] != null && machines[id].make(id).isFree(u);
                     return 1;
                 }
+                case 100 -> { ret[0] = new MailMessage[0]; return 1; }
+                case -142 -> { ret[0] = new PartyInfo[0]; return 1; }
+                case 131, 132 -> { ret[0] = new Object[0]; return 1; }
+                case 253 -> { ret[0] = ""; return 1; }
+                case 175 -> { ret[0] = Boolean.TRUE; return 1; }
+                case 272 -> { ret[0] = remoteHostFor(connection); return 1; }
+                case 300 -> { ret[0] = System.currentTimeMillis(); return 1; }
+                case -39 -> {
+                    UserData u = activeUser();
+                    if (u != null && arg instanceof Integer cond) {
+                        synchronized (u) { u.info.condition = cond.byteValue(); }
+                    }
+                    ret[0] = null;
+                    return 1;
+                }
+                case -50, -53, -57 -> { ret[0] = null; return 1; }
+                case 47 -> { ret[0] = Boolean.TRUE; return 1; }
                 case 107, 181 -> { ret[0] = Boolean.FALSE; return 1; }
                 case 128, 129 -> { ret[0] = new Object[]{1}; return 1; }
-                case 176, 4, 5, 23, -49, 182, 241 -> { ret[0] = 0; return 1; }
+                case 176, 4, 5, 23, -49, 182, 241, 254, 257, 258, 261, 278, 289 -> { ret[0] = 0; return 1; }
                 case 248 -> {
                     UserData u = activeUser();
                     if (u != null && arg instanceof Integer floor && floor > u.talkflags.getValue(248)) {

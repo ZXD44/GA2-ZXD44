@@ -222,16 +222,6 @@ public final class MainActivity extends Activity {
         frame.addView(gameView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        Button kbBtn = smallButton("KB", "#880B0F17", "#FACC15");
-        kbBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        FrameLayout.LayoutParams kbLp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP | Gravity.END);
-        kbLp.topMargin = dp(8);
-        kbLp.rightMargin = dp(8);
-        kbBtn.setOnClickListener(v -> showSoftKeyboard());
-        frame.addView(kbBtn, kbLp);
-
         setContentView(frame);
         applyImmersive();
         gameView.requestFocus();

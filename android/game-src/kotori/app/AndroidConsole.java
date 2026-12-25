@@ -377,7 +377,6 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
 
     @Override
     public boolean setInputMethodActiveMode() {
-        if (onShowKeyboard != null) onShowKeyboard.run();
         return true;
     }
 
