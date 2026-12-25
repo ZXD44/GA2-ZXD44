@@ -103,6 +103,7 @@ public final class WebClient extends GetAmped2 {
             con = TCPConnection.openNewConnection(new InetSocketAddress("127.0.0.1", 8000), tcpconengine);
             con.connect();
             term = new Terminal();
+            term.setTimeOut(90000);
             term.setCommandHandlerThreadPool(pool);
             term.addCommandHandler(new ClientCommandHandler(this));
             term.setConnection(con);
