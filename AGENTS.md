@@ -2,7 +2,7 @@
 
 โปรเจกต์พอร์ต **GetAmped 2 (GetFlix2 66334)** เป็น **Native Android APK** (ART + OpenGL ES 3.0 + Tailscale LAN TCP) โดยคง UI/ปุ่ม/หน้าต้นฉบับ 2008 ไว้ครบ 100% และเก็บแพ็กเกมบน **Cloudflare R2** (`https://pub-e4c653dc3f0c409394686d08f6a87a0a.r2.dev/ga2/`)
 
-> พอร์ตเว็บเดิม (CheerpJ 4.3 + Vercel) ถูกสำรองถาวรไว้ใน git branch `archive/web-port`
+> พอร์ตเว็บเดิม (CheerpJ 4.3 + Vercel) ถูกลบออกจาก `main` แล้ว (สำรองถาวรไว้ใน git branch `archive/web-port`)
 
 ## กฎหลัก (Always-On Rules)
 
@@ -15,10 +15,12 @@
 
 ## โครงสร้างหลัก
 
-- `build-apk.ps1` — สคริปต์บิลด์ APK ครบวงจร (JDK 25 → `AndroidRelocate` → `aapt2` → `javac` → `d8` → `zipalign` → `apksigner`)
-- `tools/AndroidGetFlixBuild.java` — แปลง `classes_getflix2.jar` จาก major 69 → 61 (ตัด `MethodParameters` เพื่อแก้บั๊ก R8/d8) และคัดลอก 79 resources จาก `classes.ga2`
-- `tools/AndroidRelocate.java` — ย้ายอ้างอิงแพ็กเกจเดสก์ท็อป (`java.awt.*`, `javax.swing.*`, `javax.imageio.*`, `javax.sound.*`, `java.lang.management.*`) → `ga2.compat.*` ใน Constant Pool โดยไม่เปลี่ยน index/offset
-- `android/AndroidManifest.xml`, `android/res/`, `android/assets/r2-manifest.json` — คอนฟิกแอปและรายการไฟล์ 74 ไฟล์ (1.38 GiB / 1.48 GB) บน R2
-- `android/app-src/com/zxd44/getflix2/` — `MainActivity`, `R2AssetDownloader` (HTTP Range resume), `TailscaleNet` (ตรวจจับ Tailscale `100.64.0.0/10` + LAN IP)
-- `android/server-src/` — โค้ด `ChannelServer` / `ShopTransactions` / `GLArray` ที่เก็บไว้ต่อยอด Phase 2
-- `worker/` — Cloudflare Worker WebSocket relay (เก็บไว้เผื่อเชื่อมต่อข้ามเน็ตนอกเหนือจาก Tailscale)
+- `build-apk.ps1` — สคริปต์บิลด์ APK ครบวงจร (JDK 25 → `AndroidRelocate` → `gen_glandroid` → `javac` → `AndroidPatch` → `aapt2` → `d8` → `zipalign` → `apksigner`)
+- `tools/AndroidGetFlixBuild.java` — แปลง `classes_getflix2.jar` จาก major 69 → 61 (ตัด `MethodParameters`) และคัดลอก 79 resources จาก `classes.ga2`
+- `tools/AndroidRelocate.java` — ย้ายอ้างอิงแพ็กเกจเดสก์ท็อป (`java.awt.*`, `javax.swing.*`, `javax.imageio.*`, `javax.sound.*`, `java.lang.management.*`) → `ga2.compat.*`
+- `tools/AndroidPatch.java` — Javassist hook เส้นทางไฟล์ Android (`AndroidPaths`), resource ใน APK, JPEG/VecMovie และ null guard
+- `tools/gen_glandroid.py` — สร้าง `kotori.gfx.GLGraphics` ที่ส่งต่อเข้า `kotori.gfx.GLAndroid` (OpenGL ES 3.0)
+- `android/AndroidManifest.xml`, `android/res/`, `android/assets/r2-manifest.json` — คอนฟิกแอปและรายการไฟล์ 74 ไฟล์ (1.38 GiB) บน R2
+- `android/app-src/com/zxd44/getflix2/` — `MainActivity`, `R2AssetDownloader`, `TailscaleNet`
+- `android/compat-src/ga2/compat/` — Android shims สำหรับ `java.awt`/`javax.swing`/`javax.imageio`/`javax.sound`/`java.lang.management`
+- `android/game-src/` — `AndroidPaths`, `Console`/`AndroidConsole` (EGL14 + Touch + Soft Keyboard), `SystemFont`/`AndroidFont`, `AndroidAudioManager`/`VorbisSong`, `GLAndroid`, `AndroidClient`, `ChannelServer`/`AndroidStages`

@@ -35,12 +35,12 @@ public final class MovieTexture {
         }
     }
 
-    public static void upload(BufferedImage img, GLGraphics g, int texId, int format) {
+    public static void upload(BufferedImage img, int target, int x, int y) {
         if (img == null) return;
         int w = img.getWidth();
         int h = img.getHeight();
         int[] pixels = new int[w * h];
         img.toBitmap().getPixels(pixels, 0, w, 0, 0, w, h);
-        GLAndroid.n_kglTexImage2D(texId, 3553, 0, 6408, w, h, 0, 32993, 33639, pixels);
+        GLAndroid.n_kglTexSubImage2D(target, 0, x, y, w, h, 32993, 33639, pixels);
     }
 }

@@ -112,6 +112,15 @@ print(f'    Filtered {skipped} overridden class(es) from classes_getflix2_androi
 "@
     if ($LASTEXITCODE) { throw 'Merge filter failed' }
 
+    # 4b. Surgical Javassist patch (AndroidPaths, APK resources, JPEG/VecMovie, null guards)
+    Write-Host '[4b/9] Running AndroidPatch (Javassist)...'
+    $classesPatched = "$work\classes_getflix2_patched.jar"
+    $javassist = 'tools\jdk6\lib\javassist.jar'
+    javac --release 17 -encoding UTF-8 -cp $javassist -d $work tools\AndroidPatch.java
+    if ($LASTEXITCODE) { throw 'AndroidPatch compile failed' }
+    java -cp "$work;$javassist" AndroidPatch $classesMerged $classesPatched $androidJar $compatJar $gameOverridesJar
+    if ($LASTEXITCODE) { throw 'AndroidPatch run failed' }
+
     # 5. Compile Android resources & link base APK
     Write-Host '[5/9] Running aapt2 compile & link...'
     & $aapt2 compile --dir android\res -o "$work\res.zip"
@@ -122,7 +131,7 @@ print(f'    Filtered {skipped} overridden class(es) from classes_getflix2_androi
     # 6. Compile Android native Java app sources
     Write-Host '[6/9] Compiling Android app sources...'
     $appFiles = (Get-ChildItem android\app-src, $genDir -Recurse -Filter *.java).FullName
-    javac --release 17 -encoding UTF-8 -cp "$androidJar;$compatJar;$gameOverridesJar" -d $appClasses @appFiles
+    javac --release 17 -encoding UTF-8 -cp "$androidJar;$compatJar;$gameOverridesJar;$classesPatched" -d $appClasses @appFiles
     if ($LASTEXITCODE) { throw 'App javac failed' }
     jar cfM "$work\app.jar" -C $appClasses .
     if ($LASTEXITCODE) { throw 'app.jar failed' }
@@ -136,7 +145,7 @@ print(f'    Filtered {skipped} overridden class(es) from classes_getflix2_androi
         "$src\app\jackson-core-asl-1.9.13.jar",
         "$src\app\jackson-mapper-asl-1.9.13.jar"
     )
-    $d8Args = @('--min-api', '26', '--lib', $androidJar, '--output', $dexDir, "$work\app.jar", $compatJar, $gameOverridesJar, $classesMerged) + $libs
+    $d8Args = @('--min-api', '26', '--lib', $androidJar, '--output', $dexDir, "$work\app.jar", $compatJar, $gameOverridesJar, $classesPatched) + $libs
     & $d8 @d8Args
     if ($LASTEXITCODE) { throw 'd8 failed' }
     $dexFiles = Get-ChildItem $dexDir -Filter 'classes*.dex' | Sort-Object Name
@@ -167,15 +176,25 @@ with zipfile.ZipFile(out_apk, 'w') as zout:
             zout.writestr(name, f.read(), compress_type=zipfile.ZIP_DEFLATED)
         seen.add(name)
     added_res = 0
+    added_dirs = set()
     with zipfile.ZipFile(cls_jar, 'r') as zcls:
         for info in zcls.infolist():
             fn = info.filename
             if fn.endswith('/') or fn.endswith('.class') or fn.startswith('META-INF/') or fn in seen:
                 continue
+            parts = fn.split('/')
+            for i in range(1, len(parts)):
+                d = '/'.join(parts[:i]) + '/'
+                if d not in added_dirs and d not in seen:
+                    zi = zipfile.ZipInfo(d)
+                    zi.external_attr = 0o040755 << 16
+                    zout.writestr(zi, b'', compress_type=zipfile.ZIP_STORED)
+                    added_dirs.add(d)
+                    seen.add(d)
             zout.writestr(fn, zcls.read(fn), compress_type=zipfile.ZIP_DEFLATED)
             seen.add(fn)
             added_res += 1
-print(f'    Assembled {len(seen)} entries ({added_res} game resources from classes.ga2)')
+print(f'    Assembled {len(seen)} entries ({added_res} game resources, {len(added_dirs)} dirs from classes.ga2)')
 "@
     if ($LASTEXITCODE) { throw 'APK assembly failed' }
 

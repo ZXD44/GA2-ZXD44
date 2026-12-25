@@ -1,0 +1,546 @@
+package kotori.app;
+
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.util.Log;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
+
+import java.io.File;
+import java.util.ArrayDeque;
+import java.util.HashSet;
+
+import kotori.gfx.GLAndroid;
+import kotori.gfx.GLFunction;
+import kotori.gfx.GLGraphics;
+import kotori.gfx.PixelFormat;
+import kotori.kwt.event.ApplicationEvent;
+import kotori.kwt.event.KeyEvent;
+
+/** Native Android Console driving EGL14 (GLES 3.0) directly on GetFlix2's game thread. */
+public class AndroidConsole extends Console implements SurfaceHolder.Callback {
+    private static final String TAG = "AndroidConsole";
+    private static final int EGL_OPENGL_ES3_BIT_KHR = 0x0040;
+    private static final long FRAME_NS = 16_666_666L;
+
+    private final GLGraphics glGraphics = new GLGraphics() {};
+    private final Object surfaceLock = new Object();
+    private volatile Surface surface;
+    private volatile int surfaceW = 1280;
+    private volatile int surfaceH = 720;
+    private volatile boolean surfaceRecreated;
+
+    private int gameW = 1280;
+    private int gameH = 720;
+    private DisplayMode dispmode = new DisplayMode(1280, 720, 32, 60);
+    private PixelFormat[] pflist = new PixelFormat[]{new PixelFormat(1L, 32, 8, 8, 8, 8, 24, 8)};
+    private PixelFormat currentpf;
+
+    private EGLDisplay eglDisplay = EGL14.EGL_NO_DISPLAY;
+    private EGLConfig eglConfig;
+    private EGLContext eglContext = EGL14.EGL_NO_CONTEXT;
+    private EGLSurface eglSurface = EGL14.EGL_NO_SURFACE;
+
+    private Runnable onShowKeyboard;
+    private Runnable onHideKeyboard;
+    private AudioManager audio;
+    private Controller[] ctrls = new Controller[0];
+
+    private final ArrayDeque<int[]> mouseQueue = new ArrayDeque<>();
+    private final HashSet<Integer> keys = new HashSet<>();
+    private volatile int mouseX;
+    private volatile int mouseY;
+    private volatile int modifiers;
+    private long lastFrameNs;
+
+    public void attachSurfaceView(SurfaceView sv, Runnable showKb, Runnable hideKb) {
+        this.onShowKeyboard = showKb;
+        this.onHideKeyboard = hideKb;
+        SurfaceHolder holder = sv.getHolder();
+        holder.addCallback(this);
+        synchronized (surfaceLock) {
+            Surface cur = holder.getSurface();
+            if (cur != null && cur.isValid()) {
+                this.surface = cur;
+                if (sv.getWidth() > 0 && sv.getHeight() > 0) {
+                    this.surfaceW = sv.getWidth();
+                    this.surfaceH = sv.getHeight();
+                }
+            }
+            surfaceLock.notifyAll();
+        }
+    }
+
+    @Override
+    public void surfaceCreated(SurfaceHolder holder) {
+        synchronized (surfaceLock) {
+            this.surface = holder.getSurface();
+            this.surfaceRecreated = true;
+            surfaceLock.notifyAll();
+        }
+    }
+
+    @Override
+    public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
+        synchronized (surfaceLock) {
+            this.surface = holder.getSurface();
+            this.surfaceW = Math.max(1, width);
+            this.surfaceH = Math.max(1, height);
+            this.surfaceRecreated = true;
+            surfaceLock.notifyAll();
+        }
+    }
+
+    @Override
+    public void surfaceDestroyed(SurfaceHolder holder) {
+        synchronized (surfaceLock) {
+            this.surface = null;
+            this.surfaceRecreated = true;
+            surfaceLock.notifyAll();
+        }
+    }
+
+    private void awaitValidSurface() {
+        synchronized (surfaceLock) {
+            while (surface == null || !surface.isValid()) {
+                try {
+                    surfaceLock.wait(200L);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public DisplayMode[] getDisplayModeList() {
+        return new DisplayMode[]{
+            new DisplayMode(800, 600, 32, 60),
+            new DisplayMode(1024, 768, 32, 60),
+            new DisplayMode(1280, 720, 32, 60)
+        };
+    }
+
+    @Override
+    public boolean isDisplayAvailable(DisplayMode d) {
+        return true;
+    }
+
+    @Override
+    public void createWindow(String title, int w, int h, int winmode) {
+        this.gameW = Math.max(1, w);
+        this.gameH = Math.max(1, h);
+        this.dispmode = new DisplayMode(this.gameW, this.gameH, 32, 60);
+        this.pflist = new PixelFormat[]{new PixelFormat(1L, 32, 8, 8, 8, 8, 24, 8)};
+        postEvent(new ApplicationEvent(ApplicationEvent.RESIZED));
+        postEvent(new ApplicationEvent(ApplicationEvent.ACTIVATED));
+    }
+
+    @Override
+    public void createFullWindow() {
+        createWindow("GETAMPED 2", 1280, 720, 0);
+    }
+
+    @Override
+    public void createDisplay(DisplayMode d) {
+        createWindow("GETAMPED 2", d.width, d.height, 0);
+    }
+
+    @Override
+    public boolean applyWindowMode(int mode, String title, int w, int h) {
+        createWindow(title, w, h, mode);
+        return eglContext != EGL14.EGL_NO_CONTEXT && eglDisplay != EGL14.EGL_NO_DISPLAY;
+    }
+
+    @Override
+    public void disposeDisplay() {
+        disposeGraphics();
+    }
+
+    @Override
+    public DisplayMode getDisplayMode() {
+        return dispmode;
+    }
+
+    @Override
+    public void getScreenSize(int[] s) {
+        s[0] = gameW;
+        s[1] = gameH;
+    }
+
+    @Override
+    public int getWindowHandle() {
+        return 0;
+    }
+
+    @Override
+    public void update() {
+        int[] ev;
+        synchronized (mouseQueue) {
+            ev = mouseQueue.pollFirst();
+        }
+        if (ev != null) {
+            mouseX = ev[0];
+            mouseY = ev[1];
+            modifiers = (modifiers & ~64) | (ev[2] != 0 ? 64 : 0);
+        }
+    }
+
+    public void onTouch(MotionEvent e) {
+        int vx = GLAndroid.viewX;
+        int vy = GLAndroid.viewY;
+        int vw = GLAndroid.viewW;
+        int vh = GLAndroid.viewH;
+        int sw = Math.max(1, surfaceW);
+        int sh = Math.max(1, surfaceH);
+        if (vw <= 0 || vh <= 0) {
+            vx = 0; vy = 0; vw = sw; vh = sh;
+        }
+        // Android MotionEvent Y is top-down; OpenGL viewport Y is bottom-up.
+        float topY = sh - (vy + vh);
+        int gx = Math.round((e.getX() - vx) * gameW / (float) vw);
+        int gy = Math.round((e.getY() - topY) * gameH / (float) vh);
+        gx = Math.max(0, Math.min(gameW - 1, gx));
+        gy = Math.max(0, Math.min(gameH - 1, gy));
+
+        int action = e.getActionMasked();
+        synchronized (mouseQueue) {
+            if (action == MotionEvent.ACTION_DOWN) {
+                mouseQueue.addLast(new int[]{gx, gy, 1});
+            } else if (action == MotionEvent.ACTION_MOVE) {
+                mouseQueue.addLast(new int[]{gx, gy, 1});
+            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                mouseQueue.addLast(new int[]{gx, gy, 0});
+            }
+        }
+    }
+
+    public void injectKey(int vkCode, char ch, boolean down) {
+        if (down) {
+            if (vkCode != 0) keys.add(vkCode);
+            postEvent(new KeyEvent(401, modifiers, vkCode, ch));
+            if (ch != 0) postEvent(new KeyEvent(400, modifiers, vkCode, ch));
+        } else {
+            if (vkCode != 0) keys.remove(vkCode);
+            postEvent(new KeyEvent(402, modifiers, vkCode, ch));
+        }
+    }
+
+    public void injectText(String text) {
+        if (text == null || text.isEmpty()) return;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            int vk = mapCharToVk(c);
+            injectKey(vk, c, true);
+            injectKey(vk, c, false);
+        }
+    }
+
+    public static int mapCharToVk(char c) {
+        if (c == '\n' || c == '\r') return 10;
+        if (c == '\b') return 8;
+        if (c == '\t') return 9;
+        if (c >= 'a' && c <= 'z') return 'A' + (c - 'a');
+        if (c >= 'A' && c <= 'Z') return c;
+        if (c >= '0' && c <= '9') return c;
+        return 0;
+    }
+
+    public static int mapAndroidKeyToVk(int androidCode) {
+        if (androidCode >= android.view.KeyEvent.KEYCODE_A && androidCode <= android.view.KeyEvent.KEYCODE_Z) {
+            return 'A' + (androidCode - android.view.KeyEvent.KEYCODE_A);
+        }
+        if (androidCode >= android.view.KeyEvent.KEYCODE_0 && androidCode <= android.view.KeyEvent.KEYCODE_9) {
+            return '0' + (androidCode - android.view.KeyEvent.KEYCODE_0);
+        }
+        switch (androidCode) {
+            case android.view.KeyEvent.KEYCODE_DEL: return 8;
+            case android.view.KeyEvent.KEYCODE_TAB: return 9;
+            case android.view.KeyEvent.KEYCODE_ENTER:
+            case android.view.KeyEvent.KEYCODE_NUMPAD_ENTER: return 10;
+            case android.view.KeyEvent.KEYCODE_SHIFT_LEFT:
+            case android.view.KeyEvent.KEYCODE_SHIFT_RIGHT: return 16;
+            case android.view.KeyEvent.KEYCODE_CTRL_LEFT:
+            case android.view.KeyEvent.KEYCODE_CTRL_RIGHT: return 17;
+            case android.view.KeyEvent.KEYCODE_ESCAPE: return 27;
+            case android.view.KeyEvent.KEYCODE_SPACE: return 32;
+            case android.view.KeyEvent.KEYCODE_DPAD_LEFT: return 37;
+            case android.view.KeyEvent.KEYCODE_DPAD_UP: return 38;
+            case android.view.KeyEvent.KEYCODE_DPAD_RIGHT: return 39;
+            case android.view.KeyEvent.KEYCODE_DPAD_DOWN: return 40;
+            case android.view.KeyEvent.KEYCODE_FORWARD_DEL: return 127;
+            default: return 0;
+        }
+    }
+
+    @Override
+    public void yield() {
+        long now = System.nanoTime();
+        if (lastFrameNs != 0L) {
+            long remNs = FRAME_NS - (now - lastFrameNs);
+            if (remNs > 1_000_000L) {
+                try {
+                    Thread.sleep(remNs / 1_000_000L);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+        lastFrameNs = System.nanoTime();
+    }
+
+    @Override
+    public void enableDrop(boolean b) {}
+
+    @Override
+    public void enableScreenSaver(boolean b) {}
+
+    @Override
+    public int getPlatformID() {
+        return 0;
+    }
+
+    @Override
+    public File getCommonDirectory() {
+        return null;
+    }
+
+    @Override
+    public int getCommandModifier() {
+        return 2;
+    }
+
+    @Override
+    public int getDnDAction(int modif) {
+        if (modif == 1) return 2;
+        if (modif == 3) return 0x40000000;
+        return 1;
+    }
+
+    @Override
+    public Object command(int id, Object o) {
+        return null;
+    }
+
+    @Override
+    public boolean isForeProcess() {
+        return true;
+    }
+
+    @Override
+    public void getMousePos(int[] p) {
+        p[0] = mouseX;
+        p[1] = mouseY;
+    }
+
+    @Override
+    public void setMousePos(int x, int y) {
+        mouseX = x;
+        mouseY = y;
+    }
+
+    @Override
+    public int getModifiers() {
+        return modifiers;
+    }
+
+    @Override
+    public boolean isKeyPressed(int key) {
+        return keys.contains(key);
+    }
+
+    @Override
+    public void setCursorVisible(boolean b) {}
+
+    @Override
+    public void disableEvents(int[] id) {}
+
+    @Override
+    public long getTimeMillis() {
+        return System.currentTimeMillis();
+    }
+
+    @Override
+    public void enableInputMethods(boolean b) {
+        Runnable r = b ? onShowKeyboard : onHideKeyboard;
+        if (r != null) r.run();
+    }
+
+    @Override
+    public void setInputMethodPassiveMode(boolean floating) {}
+
+    @Override
+    public boolean setInputMethodActiveMode() {
+        if (onShowKeyboard != null) onShowKeyboard.run();
+        return true;
+    }
+
+    @Override
+    public void setCandidateLocation(int x, int y) {}
+
+    @Override
+    public void showWebBanner(int id, String url, int x, int y, int w, int h) {}
+
+    @Override
+    public void hideWebBanners() {}
+
+    @Override
+    public GLGraphics getGLGraphics() {
+        return glGraphics;
+    }
+
+    @Override
+    public PixelFormat[] getPixelFormatList() {
+        return pflist;
+    }
+
+    @Override
+    public void createGraphics(PixelFormat f) {
+        this.currentpf = f;
+        if (eglContext == EGL14.EGL_NO_CONTEXT) {
+            initEgl();
+            GLAndroid.initContext(gameW, gameH);
+            if (!GLFunction.isInitialized()) GLFunction.init();
+            postEvent(new ApplicationEvent(ApplicationEvent.RESIZED));
+            postEvent(new ApplicationEvent(ApplicationEvent.ACTIVATED));
+        } else {
+            makeCurrent();
+            GLAndroid.resize(gameW, gameH);
+        }
+    }
+
+    private void initEgl() {
+        awaitValidSurface();
+        eglDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
+        if (eglDisplay == EGL14.EGL_NO_DISPLAY) throw new RuntimeException("eglGetDisplay failed");
+        int[] vers = new int[2];
+        if (!EGL14.eglInitialize(eglDisplay, vers, 0, vers, 1)) throw new RuntimeException("eglInitialize failed");
+
+        int[][] candidates = {
+            {
+                EGL14.EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT_KHR,
+                EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8,
+                EGL14.EGL_DEPTH_SIZE, 24, EGL14.EGL_STENCIL_SIZE, 8,
+                EGL14.EGL_NONE
+            },
+            {
+                EGL14.EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT_KHR,
+                EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8,
+                EGL14.EGL_DEPTH_SIZE, 16,
+                EGL14.EGL_NONE
+            }
+        };
+        EGLConfig[] configs = new EGLConfig[1];
+        int[] num = new int[1];
+        for (int[] attrs : candidates) {
+            if (EGL14.eglChooseConfig(eglDisplay, attrs, 0, configs, 0, 1, num, 0) && num[0] > 0) {
+                eglConfig = configs[0];
+                break;
+            }
+        }
+        if (eglConfig == null) throw new RuntimeException("No EGL ES3 config found");
+
+        int[] ctxAttrs = {EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, EGL14.EGL_NONE};
+        eglContext = EGL14.eglCreateContext(eglDisplay, eglConfig, EGL14.EGL_NO_CONTEXT, ctxAttrs, 0);
+        if (eglContext == EGL14.EGL_NO_CONTEXT) throw new RuntimeException("eglCreateContext failed: " + EGL14.eglGetError());
+
+        recreateWindowSurface();
+        Log.i(TAG, "EGL14 GLES3 initialized " + gameW + "x" + gameH + " surface=" + surfaceW + "x" + surfaceH);
+    }
+
+    private void recreateWindowSurface() {
+        awaitValidSurface();
+        if (eglSurface != EGL14.EGL_NO_SURFACE) {
+            EGL14.eglMakeCurrent(eglDisplay, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT);
+            EGL14.eglDestroySurface(eglDisplay, eglSurface);
+            eglSurface = EGL14.EGL_NO_SURFACE;
+        }
+        int[] surfAttrs = {EGL14.EGL_NONE};
+        eglSurface = EGL14.eglCreateWindowSurface(eglDisplay, eglConfig, surface, surfAttrs, 0);
+        if (eglSurface == EGL14.EGL_NO_SURFACE) {
+            throw new RuntimeException("eglCreateWindowSurface failed: " + EGL14.eglGetError());
+        }
+        if (!EGL14.eglMakeCurrent(eglDisplay, eglSurface, eglSurface, eglContext)) {
+            throw new RuntimeException("eglMakeCurrent failed: " + EGL14.eglGetError());
+        }
+        surfaceRecreated = false;
+    }
+
+    @Override
+    public void disposeGraphics() {
+        if (eglDisplay != EGL14.EGL_NO_DISPLAY) {
+            EGL14.eglMakeCurrent(eglDisplay, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT);
+            if (eglSurface != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(eglDisplay, eglSurface);
+                eglSurface = EGL14.EGL_NO_SURFACE;
+            }
+            if (eglContext != EGL14.EGL_NO_CONTEXT) {
+                EGL14.eglDestroyContext(eglDisplay, eglContext);
+                eglContext = EGL14.EGL_NO_CONTEXT;
+            }
+            EGL14.eglTerminate(eglDisplay);
+            eglDisplay = EGL14.EGL_NO_DISPLAY;
+        }
+        GLAndroid.resetContext();
+    }
+
+    @Override
+    public PixelFormat getCurrentPixelFormat() {
+        return currentpf;
+    }
+
+    @Override
+    public void swapBuffers() {
+        if (eglDisplay == EGL14.EGL_NO_DISPLAY || eglSurface == EGL14.EGL_NO_SURFACE) return;
+        GLAndroid.present(surfaceW, surfaceH);
+        EGL14.eglSwapBuffers(eglDisplay, eglSurface);
+    }
+
+    @Override
+    public boolean makeCurrent() {
+        if (eglDisplay == EGL14.EGL_NO_DISPLAY || eglContext == EGL14.EGL_NO_CONTEXT) return false;
+        if (surfaceRecreated || eglSurface == EGL14.EGL_NO_SURFACE) {
+            if (surface == null || !surface.isValid()) return false;
+            try {
+                recreateWindowSurface();
+            } catch (RuntimeException e) {
+                Log.w(TAG, "recreateWindowSurface skipped: " + e.getMessage());
+                return false;
+            }
+        }
+        if (EGL14.eglGetCurrentContext().equals(eglContext)) return true;
+        return EGL14.eglMakeCurrent(eglDisplay, eglSurface, eglSurface, eglContext);
+    }
+
+    @Override
+    public void free() {
+        // Keep EGL context bound on the game thread to avoid per-frame bind/unbind overhead.
+    }
+
+    @Override
+    public AudioManager getAudioManager() {
+        if (audio == null) audio = AndroidAudioManager.obj;
+        return audio;
+    }
+
+    @Override
+    public void scanControllers() {
+        ctrls = new Controller[0];
+    }
+
+    @Override
+    public int getNumControllers() {
+        return ctrls.length;
+    }
+
+    @Override
+    public Controller getController(int l) {
+        return null;
+    }
+}

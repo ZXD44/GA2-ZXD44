@@ -81,8 +81,17 @@ public final class GLAndroid {
     private static boolean initialized;
     private static int prog;
     private static int uMvp, uTex, uUseTex, uAt, uAf, uAref;
-    private static int frameFbo, colorRb, depthRb;
+    private static int frameFbo, frameTex, depthRb;
     private static int fbWidth, fbHeight;
+    private static final float[] PRESENT_QUAD = {
+            -1f, -1f, 0f, 1f, 1f, 1f, 1f, 0f, 0f,
+             1f, -1f, 0f, 1f, 1f, 1f, 1f, 1f, 0f,
+             1f,  1f, 0f, 1f, 1f, 1f, 1f, 1f, 1f,
+            -1f,  1f, 0f, 1f, 1f, 1f, 1f, 0f, 1f
+    };
+    private static final float[] ID_MAT = identity();
+    private static float clearR = 0f, clearG = 0f, clearB = 0f, clearA = 1f;
+    private static boolean colorMaskVal = true;
     private static int vbo, ebo, quadEbo;
     private static int vboCap = 9 * 16384;
     private static int vboCursor = 0;
@@ -126,6 +135,7 @@ public final class GLAndroid {
     private static TexEntry rttTex;
     private static int rttFbo, rttRb, rttW, rttH;
     private static int vpX = 0, vpY = 0, vpW = 1, vpH = 1;
+    public static volatile int viewX = 0, viewY = 0, viewW = 1, viewH = 1;
 
     // Shadow of live GPU state
     private static boolean gDepthTest, gDepthMask = true, gStencilTest, gBlend, gScissor, gCull;
@@ -218,10 +228,18 @@ public final class GLAndroid {
         int[] fb = new int[1];
         GLES30.glGenFramebuffers(1, fb, 0);
         frameFbo = fb[0];
-        int[] rbs = new int[2];
-        GLES30.glGenRenderbuffers(2, rbs, 0);
-        colorRb = rbs[0];
-        depthRb = rbs[1];
+        int[] tex = new int[1];
+        GLES30.glGenTextures(1, tex, 0);
+        frameTex = tex[0];
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, frameTex);
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR);
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR);
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE);
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, 0);
+        int[] rbs = new int[1];
+        GLES30.glGenRenderbuffers(1, rbs, 0);
+        depthRb = rbs[0];
 
         initialized = true;
         resize(width, height);
@@ -236,9 +254,11 @@ public final class GLAndroid {
         fbHeight = h;
         vpX = 0; vpY = 0; vpW = w; vpH = h;
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, frameFbo);
-        GLES30.glBindRenderbuffer(GLES30.GL_RENDERBUFFER, colorRb);
-        GLES30.glRenderbufferStorage(GLES30.GL_RENDERBUFFER, GLES30.GL_RGBA8, w, h);
-        GLES30.glFramebufferRenderbuffer(GLES30.GL_FRAMEBUFFER, GLES30.GL_COLOR_ATTACHMENT0, GLES30.GL_RENDERBUFFER, colorRb);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, frameTex);
+        GLES30.glTexImage2D(GLES30.GL_TEXTURE_2D, 0, GLES30.GL_RGBA8, w, h, 0, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, null);
+        GLES30.glFramebufferTexture2D(GLES30.GL_FRAMEBUFFER, GLES30.GL_COLOR_ATTACHMENT0, GLES30.GL_TEXTURE_2D, frameTex, 0);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, 0);
+        gGlTex = -1;
         GLES30.glBindRenderbuffer(GLES30.GL_RENDERBUFFER, depthRb);
         GLES30.glRenderbufferStorage(GLES30.GL_RENDERBUFFER, GLES30.GL_DEPTH24_STENCIL8, w, h);
         GLES30.glFramebufferRenderbuffer(GLES30.GL_FRAMEBUFFER, GLES30.GL_DEPTH_STENCIL_ATTACHMENT, GLES30.GL_RENDERBUFFER, depthRb);
@@ -250,14 +270,74 @@ public final class GLAndroid {
         GLES30.glViewport(0, 0, w, h);
     }
 
+    public static void resetContext() {
+        initialized = false;
+        fbWidth = 0;
+        fbHeight = 0;
+        rttTex = null;
+        textures.clear();
+        arrays.clear();
+        attribStack.clear();
+    }
+
     public static void present() {
+        present(fbWidth, fbHeight);
+    }
+
+    public static void present(int surfaceW, int surfaceH) {
         if (!initialized || rttTex != null) return;
-        if (gScissor) GLES30.glDisable(GLES30.GL_SCISSOR_TEST);
-        GLES30.glBindFramebuffer(GLES30.GL_READ_FRAMEBUFFER, frameFbo);
-        GLES30.glBindFramebuffer(GLES30.GL_DRAW_FRAMEBUFFER, 0);
-        GLES30.glBlitFramebuffer(0, 0, fbWidth, fbHeight, 0, 0, fbWidth, fbHeight, GLES30.GL_COLOR_BUFFER_BIT, GLES30.GL_NEAREST);
+        int sw = Math.max(1, surfaceW);
+        int sh = Math.max(1, surfaceH);
+        int fw = Math.max(1, fbWidth);
+        int fh = Math.max(1, fbHeight);
+        float scale = Math.min(sw / (float) fw, sh / (float) fh);
+        int dw = Math.max(1, Math.round(fw * scale));
+        int dh = Math.max(1, Math.round(fh * scale));
+        int dx = (sw - dw) / 2;
+        int dy = (sh - dh) / 2;
+        viewX = dx;
+        viewY = dy;
+        viewW = dw;
+        viewH = dh;
+        // Present texture-backed frameFbo onto default framebuffer using fullscreen quad.
+        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0);
+        GLES30.glColorMask(true, true, true, true);
+        GLES30.glDisable(GLES30.GL_SCISSOR_TEST);
+        GLES30.glDisable(GLES30.GL_DEPTH_TEST);
+        GLES30.glDisable(GLES30.GL_STENCIL_TEST);
+        GLES30.glDisable(GLES30.GL_BLEND);
+        GLES30.glDisable(GLES30.GL_CULL_FACE);
+        GLES30.glViewport(0, 0, sw, sh);
+        GLES30.glClearColor(0f, 0f, 0f, 1f);
+        GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT);
+        GLES30.glViewport(dx, dy, dw, dh);
+        GLES30.glUseProgram(prog);
+        GLES30.glUniformMatrix4fv(uMvp, 1, false, ID_MAT, 0);
+        GLES30.glUniform1i(uUseTex, 1);
+        GLES30.glUniform1i(uAt, 0);
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE0);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, frameTex);
+        FloatBuffer qb = ensureVertBuf(36);
+        qb.put(PRESENT_QUAD, 0, 36);
+        qb.flip();
+        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo);
+        GLES30.glBufferSubData(GLES30.GL_ARRAY_BUFFER, 0, 36 * 4, qb);
+        GLES30.glDrawArrays(GLES30.GL_TRIANGLE_FAN, 0, 4);
+
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, frameFbo);
-        if (gScissor) GLES30.glEnable(GLES30.GL_SCISSOR_TEST);
+        GLES30.glViewport(vpX, vpY, vpW, vpH);
+        GLES30.glClearColor(clearR, clearG, clearB, clearA);
+        GLES30.glColorMask(colorMaskVal, colorMaskVal, colorMaskVal, colorMaskVal);
+        gDepthTest = false;
+        gStencilTest = false;
+        gBlend = false;
+        gScissor = false;
+        gCull = false;
+        gUseTex = -1;
+        gGlTex = -1;
+        gAt = -1;
+        gMvpDirty = true;
+        vboCursor = 0;
     }
 
     private static void reserveVerts(int count) {
@@ -605,7 +685,10 @@ public final class GLAndroid {
         gScissor = false; GLES30.glDisable(GLES30.GL_SCISSOR_TEST);
     }
 
-    public static void n_kglClearColor(float r, float g, float b, float a) { if (initialized) GLES30.glClearColor(r, g, b, a); }
+    public static void n_kglClearColor(float r, float g, float b, float a) {
+        clearR = r; clearG = g; clearB = b; clearA = a;
+        if (initialized) GLES30.glClearColor(r, g, b, a);
+    }
     public static void n_kglReadBuffer(int mode) {}
 
     public static void n_kglReadPixels(int x, int y, int w, int h, int format, int type, Object pixels) {
@@ -645,7 +728,10 @@ public final class GLAndroid {
     }
 
     public static void n_kglAlphaFunc(int func, float ref) { alphaFunc = func; alphaRef = ref; }
-    public static void n_kglColorMask(boolean b) { if (initialized) GLES30.glColorMask(b, b, b, b); }
+    public static void n_kglColorMask(boolean b) {
+        colorMaskVal = b;
+        if (initialized) GLES30.glColorMask(b, b, b, b);
+    }
     public static void n_kglDepthFunc(int f) { depthFunc = f; }
     public static void n_kglDepthMask(boolean b) { depthMask = b; }
     public static void n_kglDepthWrite(int b) { depthMask = b != 0; }

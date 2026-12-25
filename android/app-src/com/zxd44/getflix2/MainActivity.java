@@ -7,18 +7,24 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.opengl.GLES30;
-import android.opengl.GLSurfaceView;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.SurfaceView;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.view.inputmethod.BaseInputConnection;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
@@ -27,15 +33,13 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import ga2.client.AndroidClient;
 import ga2.compat.CompatBridge;
-import kotori.gfx.GLAndroid;
+import kotori.app.AndroidConsole;
 
 import java.io.File;
 import java.util.List;
 import java.util.Locale;
-
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.opengles.GL10;
 
 public final class MainActivity extends Activity {
     private static final String PREFS = "ga2_prefs";
@@ -43,14 +47,18 @@ public final class MainActivity extends Activity {
     private static final String KEY_JOIN_IP = "join_ip";
 
     private R2AssetDownloader downloader;
-    private GLSurfaceView glView;
     private TextView ipView;
-    private TextView glInfoView;
     private TextView assetStatusView;
     private ProgressBar progressBar;
     private Button downloadBtn;
+    private Button playBtn;
     private EditText joinIpInput;
+    private RadioButton hostRb;
+    private String primaryIp = "127.0.0.1";
     private volatile boolean downloading = false;
+    private volatile boolean packsReady = false;
+    private boolean gameRunning = false;
+    private GameSurfaceView gameView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,40 +70,33 @@ public final class MainActivity extends Activity {
         downloader = new R2AssetDownloader(this);
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.HORIZONTAL);
-        root.setBackgroundColor(Color.parseColor("#0B0F17"));
-        int pad = dp(14);
-        root.setPadding(pad, pad, pad, pad);
-
-        // Left panel: controls, Tailscale networking, R2 pack downloader
-        ScrollView leftScroll = new ScrollView(this);
-        LinearLayout.LayoutParams leftParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1.35f);
-        leftParams.rightMargin = dp(12);
-        leftScroll.setLayoutParams(leftParams);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(Color.parseColor("#0B0F17"));
+        int pad = dp(16);
 
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
-        leftScroll.addView(left);
+        left.setPadding(pad, pad, pad, pad);
+        scroll.addView(left);
 
         TextView title = new TextView(this);
-        title.setText("GetFlix2 66334 · Native Android (Phase 1)");
+        title.setText("GetFlix2 66334 · Native Android");
         title.setTextColor(Color.parseColor("#FACC15"));
-        title.setTextSize(18);
+        title.setTextSize(20);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         left.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("ART + OpenGL ES 3.0 + Tailscale LAN · Authentic 2008 Engine Bootstrap");
+        sub.setText("ART + OpenGL ES 3.0 + Tailscale LAN TCP · Authentic 2008 Engine");
         sub.setTextColor(Color.parseColor("#94A3B8"));
-        sub.setTextSize(11);
-        sub.setPadding(0, dp(2), 0, dp(10));
+        sub.setTextSize(12);
+        sub.setPadding(0, dp(2), 0, dp(12));
         left.addView(sub);
 
         // Tailscale / LAN IP card
         LinearLayout netCard = card();
         TailscaleNet.NetInfo netInfo = TailscaleNet.inspect();
-        final String primaryIp = netInfo.primaryIp();
+        primaryIp = netInfo.primaryIp();
 
         LinearLayout ipRow = new LinearLayout(this);
         ipRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -124,11 +125,11 @@ public final class MainActivity extends Activity {
 
         RadioGroup modeGroup = new RadioGroup(this);
         modeGroup.setOrientation(RadioGroup.HORIZONTAL);
-        modeGroup.setPadding(0, dp(6), 0, dp(4));
+        modeGroup.setPadding(0, dp(8), 0, dp(6));
 
-        RadioButton hostRb = new RadioButton(this);
+        hostRb = new RadioButton(this);
         hostRb.setId(View.generateViewId());
-        hostRb.setText("Host (0.0.0.0:8000)");
+        hostRb.setText("Host (0.0.0.0:7000/8000/8001)");
         hostRb.setTextColor(Color.WHITE);
         hostRb.setTextSize(12);
 
@@ -143,7 +144,7 @@ public final class MainActivity extends Activity {
         netCard.addView(modeGroup);
 
         joinIpInput = new EditText(this);
-        joinIpInput.setHint("e.g. 100.64.x.x");
+        joinIpInput.setHint("Friend Tailscale / LAN IP (e.g. 100.64.x.x)");
         joinIpInput.setHintTextColor(Color.parseColor("#64748B"));
         joinIpInput.setTextColor(Color.WHITE);
         joinIpInput.setTextSize(13);
@@ -162,11 +163,6 @@ public final class MainActivity extends Activity {
             joinIpInput.setEnabled(j);
             prefs.edit().putString(KEY_MODE, j ? "join" : "host").apply();
         });
-        joinIpInput.setOnFocusChangeListener((v, hasFocus) -> {
-            if (!hasFocus) {
-                prefs.edit().putString(KEY_JOIN_IP, joinIpInput.getText().toString().trim()).apply();
-            }
-        });
         left.addView(netCard);
 
         // R2 Asset Pack card
@@ -180,78 +176,164 @@ public final class MainActivity extends Activity {
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(1000);
         progressBar.setPadding(0, dp(6), 0, dp(6));
-        assetCard.addView(progressBar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        assetCard.addView(progressBar, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        downloadBtn = smallButton("Download / Verify Packs (1.38 GB)", "#FACC15", "#0B0F17");
-        downloadBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        LinearLayout btnRow = new LinearLayout(this);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+
+        downloadBtn = smallButton("Download / Verify Packs (1.38 GB)", "#334155", "#F8FAFC");
         downloadBtn.setOnClickListener(v -> onDownloadClicked());
-        assetCard.addView(downloadBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams dlParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        dlParams.rightMargin = dp(8);
+        btnRow.addView(downloadBtn, dlParams);
+
+        playBtn = smallButton("Play GetFlix2 2008", "#FACC15", "#0B0F17");
+        playBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        playBtn.setTextSize(14);
+        playBtn.setEnabled(false);
+        playBtn.setOnClickListener(v -> launchGame());
+        btnRow.addView(playBtn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        assetCard.addView(btnRow);
         left.addView(assetCard);
 
-        // Engine / DEX self-check card
-        LinearLayout checkCard = card();
-        TextView dexCheck = new TextView(this);
-        String dexResult;
-        try {
-            Class.forName("ga2.client.GetAmped2", false, getClassLoader());
-            Class.forName("ga2.compat.awt.image.BufferedImage", false, getClassLoader());
-            Class.forName("kotori.gfx.GLAndroid", false, getClassLoader());
-            dexResult = "DEX check: PASS (GetAmped2 + ga2.compat + GLAndroid)";
-        } catch (Throwable t) {
-            dexResult = "DEX check: FAIL (" + t.getClass().getSimpleName() + ": " + t.getMessage() + ")";
-        }
-        dexCheck.setText(dexResult);
-        dexCheck.setTextColor(dexResult.contains("PASS") ? Color.parseColor("#4ADE80") : Color.parseColor("#F87171"));
-        dexCheck.setTextSize(11);
-        dexCheck.setTypeface(Typeface.MONOSPACE);
-        checkCard.addView(dexCheck);
-
-        glInfoView = new TextView(this);
-        glInfoView.setText("OpenGL ES 3.0: initializing…");
-        glInfoView.setTextColor(Color.parseColor("#38BDF8"));
-        glInfoView.setTextSize(11);
-        glInfoView.setTypeface(Typeface.MONOSPACE);
-        glInfoView.setPadding(0, dp(4), 0, 0);
-        checkCard.addView(glInfoView);
-        left.addView(checkCard);
-
-        root.addView(leftScroll);
-
-        // Right panel: live OpenGL ES 3.0 GLSurfaceView preview
-        glView = new GLSurfaceView(this);
-        glView.setEGLContextClientVersion(3);
-        glView.setRenderer(new GLSurfaceView.Renderer() {
-            private float hue = 0f;
-
-            @Override
-            public void onSurfaceCreated(GL10 gl, EGLConfig config) {
-                GLAndroid.initContext(1280, 720);
-                String renderer = GLES30.glGetString(GLES30.GL_RENDERER);
-                String version = GLES30.glGetString(GLES30.GL_VERSION);
-                runOnUiThread(() -> glInfoView.setText("GLES3: " + version + " | " + renderer + " | GLAndroid OK"));
-            }
-
-            @Override
-            public void onSurfaceChanged(GL10 gl, int width, int height) {
-                GLAndroid.resize(width, height);
-                GLES30.glViewport(0, 0, width, height);
-            }
-
-            @Override
-            public void onDrawFrame(GL10 gl) {
-                hue += 0.008f;
-                float r = 0.07f + 0.05f * (float) Math.sin(hue);
-                float g = 0.14f + 0.08f * (float) Math.sin(hue + 2.0f);
-                float b = 0.24f + 0.10f * (float) Math.sin(hue + 4.0f);
-                GLES30.glClearColor(r, g, b, 1.0f);
-                GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT);
-            }
-        });
-        LinearLayout.LayoutParams glParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1.0f);
-        root.addView(glView, glParams);
-
-        setContentView(root);
+        setContentView(scroll);
         refreshAssetSummary();
+    }
+
+    private void launchGame() {
+        if (gameRunning) return;
+        boolean hostMode = hostRb.isChecked();
+        String targetIp = joinIpInput.getText().toString().trim();
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                .putString(KEY_MODE, hostMode ? "host" : "join")
+                .putString(KEY_JOIN_IP, targetIp)
+                .apply();
+        if (!hostMode && targetIp.isEmpty()) {
+            Toast.makeText(this, "Enter friend Tailscale/LAN IP first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        gameRunning = true;
+
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(Color.BLACK);
+
+        gameView = new GameSurfaceView(this);
+        frame.addView(gameView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        Button kbBtn = smallButton("KB", "#880B0F17", "#FACC15");
+        kbBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        FrameLayout.LayoutParams kbLp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.END);
+        kbLp.topMargin = dp(8);
+        kbLp.rightMargin = dp(8);
+        kbBtn.setOnClickListener(v -> showSoftKeyboard());
+        frame.addView(kbBtn, kbLp);
+
+        setContentView(frame);
+        applyImmersive();
+        gameView.requestFocus();
+
+        AndroidClient.launch(
+                getApplicationContext(),
+                gameView,
+                hostMode,
+                primaryIp,
+                targetIp,
+                () -> runOnUiThread(this::showSoftKeyboard),
+                () -> runOnUiThread(this::hideSoftKeyboard)
+        );
+    }
+
+    private void showSoftKeyboard() {
+        if (gameView == null) return;
+        gameView.requestFocus();
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) imm.showSoftInput(gameView, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    private void hideSoftKeyboard() {
+        if (gameView == null) return;
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(gameView.getWindowToken(), 0);
+    }
+
+    private static final class GameSurfaceView extends SurfaceView {
+        GameSurfaceView(Context ctx) {
+            super(ctx);
+            setFocusable(true);
+            setFocusableInTouchMode(true);
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            AndroidConsole cons = AndroidClient.getAndroidConsole();
+            if (cons != null) cons.onTouch(event);
+            return true;
+        }
+
+        @Override
+        public boolean onKeyDown(int keyCode, KeyEvent event) {
+            AndroidConsole cons = AndroidClient.getAndroidConsole();
+            if (cons != null) {
+                int vk = AndroidConsole.mapAndroidKeyToVk(keyCode);
+                int ch = event.getUnicodeChar();
+                cons.injectKey(vk, ch > 0 ? (char) ch : 0, true);
+                return true;
+            }
+            return super.onKeyDown(keyCode, event);
+        }
+
+        @Override
+        public boolean onKeyUp(int keyCode, KeyEvent event) {
+            AndroidConsole cons = AndroidClient.getAndroidConsole();
+            if (cons != null) {
+                int vk = AndroidConsole.mapAndroidKeyToVk(keyCode);
+                cons.injectKey(vk, (char) 0, false);
+                return true;
+            }
+            return super.onKeyUp(keyCode, event);
+        }
+
+        @Override
+        public boolean onCheckIsTextEditor() {
+            return true;
+        }
+
+        @Override
+        public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
+            outAttrs.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
+            outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_DONE;
+            return new BaseInputConnection(this, false) {
+                @Override
+                public boolean commitText(CharSequence text, int newCursorPosition) {
+                    AndroidConsole cons = AndroidClient.getAndroidConsole();
+                    if (cons != null && text != null) cons.injectText(text.toString());
+                    return true;
+                }
+
+                @Override
+                public boolean deleteSurroundingText(int beforeLength, int afterLength) {
+                    AndroidConsole cons = AndroidClient.getAndroidConsole();
+                    if (cons != null) {
+                        for (int i = 0; i < beforeLength; i++) {
+                            cons.injectKey(8, '\b', true);
+                            cons.injectKey(8, '\b', false);
+                        }
+                    }
+                    return true;
+                }
+
+                @Override
+                public boolean sendKeyEvent(KeyEvent event) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN) return onKeyDown(event.getKeyCode(), event);
+                    if (event.getAction() == KeyEvent.ACTION_UP) return onKeyUp(event.getKeyCode(), event);
+                    return true;
+                }
+            };
+        }
     }
 
     private void refreshAssetSummary() {
@@ -260,11 +342,15 @@ public final class MainActivity extends Activity {
                 List<R2AssetDownloader.Entry> entries = downloader.loadManifest();
                 long[] st = downloader.checkLocalStatus(entries);
                 int pct = st[3] > 0 ? (int) (st[2] * 1000L / st[3]) : 0;
-                String msg = String.format(Locale.US, "Packs: %d / %d files (%.2f / %.2f GB)",
-                        st[0], st[1], st[2] / 1073741824.0, st[3] / 1073741824.0);
+                boolean ready = st[1] > 0 && st[0] == st[1];
+                packsReady = ready;
+                String msg = String.format(Locale.US, "Packs: %d / %d files (%.2f / %.2f GB)%s",
+                        st[0], st[1], st[2] / 1073741824.0, st[3] / 1073741824.0,
+                        ready ? " · READY" : "");
                 runOnUiThread(() -> {
                     assetStatusView.setText(msg);
                     progressBar.setProgress(pct);
+                    playBtn.setEnabled(ready);
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> assetStatusView.setText("Manifest error: " + e.getMessage()));
@@ -296,11 +382,13 @@ public final class MainActivity extends Activity {
             @Override
             public void onDone(int totalFiles, long totalBytes, File rootDir) {
                 downloading = false;
+                packsReady = true;
                 runOnUiThread(() -> {
                     progressBar.setProgress(1000);
                     assetStatusView.setText(String.format(Locale.US, "Ready: %d files (%.2f GB) in %s",
                             totalFiles, totalBytes / 1073741824.0, rootDir.getName()));
                     downloadBtn.setText("Verify Packs Again");
+                    playBtn.setEnabled(true);
                 });
             }
 
@@ -319,11 +407,11 @@ public final class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackgroundColor(Color.parseColor("#131B2A"));
-        int p = dp(10);
+        int p = dp(12);
         box.setPadding(p, p, p, p);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(8);
+        lp.bottomMargin = dp(10);
         box.setLayoutParams(lp);
         return box;
     }
@@ -335,7 +423,7 @@ public final class MainActivity extends Activity {
         b.setTextSize(12);
         b.setBackgroundColor(Color.parseColor(bgHex));
         b.setTextColor(Color.parseColor(fgHex));
-        b.setPadding(dp(10), dp(6), dp(10), dp(6));
+        b.setPadding(dp(12), dp(8), dp(12), dp(8));
         return b;
     }
 
@@ -365,13 +453,6 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         applyImmersive();
-        if (glView != null) glView.onResume();
-    }
-
-    @Override
-    protected void onPause() {
-        if (glView != null) glView.onPause();
-        super.onPause();
     }
 
     @Override
