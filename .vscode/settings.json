@@ -6,6 +6,7 @@
     ".build/android/generated"
   ],
   "java.project.referencedLibraries": [
+    "C:/Users/ZirconX/AppData/Local/Android/Sdk/platforms/android-34/android.jar",
     ".build/android/classes_getflix2_android.jar",
     "extract/GetFlix2/app/LZMA.jar",
     "extract/GetFlix2/app/tomlj-1.1.1.jar",
