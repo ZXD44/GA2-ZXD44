@@ -1,0 +1,24 @@
+# Build outputs, test profiles, and caches
+.build/
+node_modules/
+
+# Large read-only game archives & built binary packs (host web/game/ on Cloudflare R2)
+extract/
+sources/
+web/game/
+
+# Bundled JDK6 (keep only javassist.jar used by build.ps1)
+tools/jdk6/*
+!tools/jdk6/lib/
+tools/jdk6/lib/*
+!tools/jdk6/lib/javassist.jar
+
+# Secrets, local configs, logs, and player saves
+.env
+.env.*
+local/
+server/data/
+*.dat
+*.bak
+*.log
+*.tmp

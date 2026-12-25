@@ -1,0 +1,251 @@
+@font-face { font-family: Bogle; src: local("Impact"), local("Arial Black"), local("Arial Bold") }
+:root { --ink: #101115; --gold: #ffcc14; --paper: #fffbef; --edge: clamp(20px,4vw,90px); color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; color: var(--paper); background: var(--ink); font: 16px/1.55 "Leelawadee UI",Tahoma,system-ui,sans-serif }
+[hidden] { display: none !important }
+#bar, .row, .brand, button, .clock { display: flex; align-items: center }
+#bar { position: absolute; z-index: 2; inset: 0 0 auto; gap: 12px; padding: max(22px,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left)); color: var(--ink) }
+.brand { margin-right: auto; gap: 9px; font: 400 26px/1 Bogle, Impact, sans-serif; letter-spacing: 1px; transform: skew(-9deg) }
+.brand svg { width: 43px }
+button { justify-content: center; min-width: 46px; min-height: 44px; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); border-radius: 5px; box-shadow: 0 3px 0 #0c0d10; cursor: pointer; font: inherit; touch-action: manipulation }
+button svg, .clock svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square }
+#install { gap: 7px; padding: 0 13px; font-size: 15px; font-weight: 700 }
+#install svg { width: 18px }
+#language { font-weight: bold; font-size: 16px }
+#fps { font: 700 13px/1 system-ui,sans-serif; font-variant-numeric: tabular-nums; color: var(--gold); white-space: nowrap }
+body:not(.playing) #fps, body:not(.playing) #roomPill, body:not(.playing) #hudActions { display:none }
+#roomPill { display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 6px; background: #171b26; border: 1px solid #2a3042; font: 600 12.5px/1 "Leelawadee UI",system-ui,sans-serif; color: #e2e6f2; white-space: nowrap }
+#roomPill .dot { width: 7px; height: 7px; border-radius: 50%; background: #22d37a; box-shadow: 0 0 8px #22d37a99 }
+#roomPill .sep { color: #525a70 }
+#hudActions { display: flex; align-items: center; gap: 4px; margin-inline: auto; padding: 3px 5px; border-radius: 8px; background: #141822; border: 1px solid #262c3d }
+.hud-div { width: 1px; height: 22px; background: #2d3448; margin-inline: 3px }
+.hud-tab, .hud-btn { position: relative; min-width: 0; min-height: 32px; padding: 0 11px; gap: 6px; border-radius: 6px; background: transparent; border: 1px solid transparent; color: #cdd3e4; font: 600 13.5px/1 "Leelawadee UI",system-ui,sans-serif; white-space: nowrap; transition: background .15s, color .15s, border-color .15s }
+.hud-tab svg, .hud-btn svg { width: 15px; height: 15px; stroke-width: 2.1 }
+.hud-tab:hover, .hud-btn:hover { background: #222838; border-color: #363f57; color: #fff }
+.hud-tab.active { background: linear-gradient(180deg,#252b3b,#1c2130); border-color: #ffcc1455; color: var(--gold) }
+.hud-tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -4px; height: 2.5px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 8px #ffcc1499 }
+.bar-right { display: flex; align-items: center; gap: 8px; margin-left: auto }
+.playing .bar-right { margin-left: 0 }
+#invite { padding: 0 14px; font-weight: 700; background: var(--gold); color: var(--ink); border: 1px solid var(--gold); border-radius: 7px; min-height: 36px; font-size: 13.5px; white-space: nowrap; letter-spacing: .2px }
+#invite:hover { background: #ffe05a; border-color: #ffe05a }
+#menuToggle { min-width: 38px; min-height: 36px; padding: 0; border-radius: 7px }
+#moreMenu { position: fixed; z-index: 6; top: calc(max(6px,env(safe-area-inset-top)) + 54px); right: max(14px,env(safe-area-inset-right)); width: min(272px,calc(100vw - 24px)); background: #12151ef5; border: 1px solid #2b3245; border-top: 3px solid var(--gold); border-radius: 10px; padding: 10px; box-shadow: 0 14px 40px #000c; backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 8px }
+.menu-group { display: flex; flex-direction: column; gap: 5px; padding-bottom: 8px; border-bottom: 1px solid #232838 }
+.menu-group:last-of-type { border-bottom: 0; padding-bottom: 0 }
+.menu-label { font: 700 11px/1.2 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .8px; color: #8a93ab; padding: 2px 6px }
+.menu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.menu-chip { min-width: 0; min-height: 34px; padding: 0 10px; border-radius: 7px; background: #1b202e; border: 1px solid #2e364a; color: #e8ecf8; font-size: 13.5px; font-weight: 600; box-shadow: none }
+.menu-chip:hover { background: var(--gold); border-color: var(--gold); color: var(--ink) }
+.menu-item { width: 100%; justify-content: flex-start; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: 7px; background: transparent; border: 1px solid transparent; color: #e8ecf8; font-size: 14px; font-weight: 600; box-shadow: none }
+.menu-item svg { width: 17px; height: 17px; stroke-width: 2; flex: none }
+.menu-item:hover { background: #202636; border-color: #343d54; color: var(--gold) }
+.menu-item.danger { color: #ff8c7a; border-top: 1px solid #2a2430; border-radius: 7px; margin-top: 2px }
+.menu-item.danger:hover { background: #3b171b; border-color: #ed2119; color: #fff }
+#destinations { width: 100%; background: #1b202e; border: 1px solid #2e364a; color: #f4f6fb; font: 600 13.5px/1 "Leelawadee UI",system-ui,sans-serif; border-radius: 7px; min-height: 36px; padding: 0 10px; max-width: none }
+#toast { position: fixed; z-index: 8; top: calc(max(6px,env(safe-area-inset-top)) + 58px); right: max(16px,env(safe-area-inset-right)); padding: 10px 16px; border-radius: 10px; background: #121620f2; border: 1px solid #2e364c; border-left: 3px solid var(--gold); color: #f6f8ff; font: 600 13.5px/1.4 "Leelawadee UI",system-ui,sans-serif; box-shadow: 0 10px 30px #000b; white-space: nowrap; backdrop-filter: blur(12px) }
+body:not(.playing) #roomBadge { display:none }
+#roomBadge { position: fixed; z-index: 4; top: calc(max(6px,env(safe-area-inset-top)) + 58px); left: max(14px,env(safe-area-inset-left)); min-width: 196px; max-width: min(260px,calc(100vw - 28px)); padding: 9px 11px; border-radius: 10px; background: #12151ee6; border: 1px solid #2a3144; border-left: 3px solid var(--gold); box-shadow: 0 10px 28px #0009; backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 7px }
+.rb-head { display: flex; align-items: center; gap: 7px }
+.rb-dot { width: 8px; height: 8px; border-radius: 50%; background: #22d37a; box-shadow: 0 0 8px #22d37a99; flex: none }
+#rbTitle { font: 700 13.5px/1.2 "Leelawadee UI",system-ui,sans-serif; color: #f5f7ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 }
+#rbCollapse { min-width: 22px; min-height: 22px; padding: 0; border-radius: 5px; background: #1c2130; border: 1px solid #2f374d; color: #b8c0d6; font: 700 14px/1 system-ui,sans-serif; box-shadow: none }
+#rbCollapse:hover { background: var(--gold); border-color: var(--gold); color: var(--ink) }
+.rb-body { display: flex; flex-direction: column; gap: 7px }
+.rb-meta { display: flex; align-items: center; gap: 6px; font: 600 12px/1 "Leelawadee UI",system-ui,sans-serif; color: #a7b0c8 }
+.rb-sep { color: #525a70 }
+.rb-btn { min-width: 0; min-height: 28px; padding: 0 10px; border-radius: 6px; background: #1c2232; border: 1px solid #323b52; color: var(--gold); font: 600 12.5px/1 "Leelawadee UI",system-ui,sans-serif; box-shadow: none; white-space: nowrap }
+.rb-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink) }
+#roomBadge.collapsed { min-width: 0; padding: 6px 10px }
+#roomBadge.collapsed .rb-body { display: none }
+body:not(.playing) #chatDock { display:none }
+#chatDock { position: fixed; z-index: 4; left: max(14px,env(safe-area-inset-left)); bottom: max(14px,env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: min(360px,calc(100vw - 28px)); pointer-events: none }
+#chatFeed { display: flex; flex-direction: column; gap: 4px; width: 100%; pointer-events: none }
+.chat-msg { align-self: flex-start; max-width: 100%; padding: 5px 10px; border-radius: 7px; background: #10131cd9; border-left: 2.5px solid var(--gold); color: #f3f5fc; font: 500 13px/1.35 "Leelawadee UI",system-ui,sans-serif; word-break: break-word; backdrop-filter: blur(6px); transition: opacity .4s }
+.chat-msg b { color: var(--gold); margin-right: 6px }
+.chat-msg.faded { opacity: 0 }
+#emoteMenu { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; padding: 6px; border-radius: 9px; background: #12151ef2; border: 1px solid #2b3245; border-top: 2px solid var(--gold); box-shadow: 0 10px 28px #000b; backdrop-filter: blur(10px); pointer-events: auto }
+#emoteMenu button { min-width: 0; min-height: 30px; padding: 0 8px; border-radius: 6px; background: #1b202e; border: 1px solid #2e364a; color: #e8ecf8; font-size: 12.5px; font-weight: 600; box-shadow: none; white-space: nowrap }
+#emoteMenu button:hover { background: var(--gold); border-color: var(--gold); color: var(--ink) }
+.chat-bar { display: flex; align-items: center; gap: 5px; padding: 4px 5px; border-radius: 9px; background: #12151ee6; border: 1px solid #2a3144; box-shadow: 0 8px 24px #0009; backdrop-filter: blur(10px); pointer-events: auto }
+.chat-bar button { min-width: 32px; min-height: 32px; padding: 0; border-radius: 6px; background: #1a1f2c; border: 1px solid #2d3448; color: #dce1f0; box-shadow: none }
+.chat-bar button svg { width: 16px; height: 16px; stroke-width: 2 }
+.chat-bar button:hover, .chat-bar button[aria-expanded=true], .chat-bar button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); color: var(--ink) }
+#chatForm { display: flex; flex: 1; min-width: 0 }
+#chatInput { width: 205px; min-width: 0; height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid #2c3347; background: #0c0f16; color: #fff; font: 500 13.5px/1 "Leelawadee UI",system-ui,sans-serif; outline: none; user-select: text; -webkit-user-select: text }
+#chatInput:focus { border-color: var(--gold) }
+#chatDock.collapsed #chatForm, #chatDock.collapsed #btnEmote, #chatDock.collapsed #emoteMenu { display: none }
+@media (max-width:600px) { #chatInput { width: 150px } }
+@media (max-width:1080px) { .hud-tab span, .hud-btn span { display:none } .hud-tab, .hud-btn { padding: 0 9px } }
+@media (max-width:740px) { #roomPill, .playing .brand span { display:none } }
+@media (max-width:520px) { .playing .brand { display:none } #hudActions { gap: 2px; padding: 2px 3px } }
+#character { position: absolute; z-index: 1; left: max(4vw, (100% - 145vh) / 2); top: 50%; transform: translateY(-50%); width: clamp(300px, 33vw, 420px); max-width: 94%; max-height: 94%; overflow: auto; background: #11141ef0; border: 1px solid #2b3246; border-top: 4px solid var(--gold); border-radius: 14px; padding: 22px 24px 20px; display: grid; gap: 13px; text-align: left; box-shadow: 0 20px 55px #000b, 0 0 0 1px #ffffff08 inset; backdrop-filter: blur(14px) }
+.auth-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px }
+#character strong { font: italic 900 clamp(30px,4vw,44px)/1 Bogle,Impact,sans-serif; letter-spacing: 1px; color: var(--gold); text-shadow: 0 3px 0 #0008 }
+#authBadge { font: 700 11px/1 system-ui,sans-serif; letter-spacing: 1px; color: #b8c2da; background: #1c2232; border: 1px solid #303952; padding: 4px 8px; border-radius: 999px }
+.auth-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; padding: 4px; border-radius: 9px; background: #0b0d14; border: 1px solid #23293a }
+.auth-tab { min-width: 0; min-height: 34px; padding: 0 6px; border-radius: 6px; background: transparent; border: 1px solid transparent; color: #9ea8c2; font: 600 13px/1 "Leelawadee UI",system-ui,sans-serif; box-shadow: none; white-space: nowrap }
+.auth-tab:hover:not(:disabled) { background: #191f2e; border-color: #2d354c; color: #fff }
+.auth-tab.active { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 700 }
+.auth-tab:disabled { opacity: .4; cursor: not-allowed }
+.field { display: grid; gap: 6px }
+#character label, .field-lbl { font: 600 13px/1.2 "Leelawadee UI",system-ui,sans-serif; color: #cdd4e6 }
+.input-wrap { position: relative; display: flex; align-items: center }
+.input-wrap > svg { position: absolute; left: 11px; width: 16px; height: 16px; fill: none; stroke: #7f8aa6; stroke-width: 2; pointer-events: none }
+#character input { width: 100%; font: 500 15px/1.3 "Leelawadee UI",system-ui,sans-serif; padding: 10px 12px 10px 36px; color: #fff; background: #181c28; border: 1px solid #30384e; border-radius: 8px; outline: none; transition: border-color .15s, background .15s }
+#character input:focus { border-color: var(--gold); background: #1c2130 }
+#secret { padding-right: 40px }
+.eye-btn { position: absolute; right: 4px; min-width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8c96b2; box-shadow: none }
+.eye-btn:hover { background: #262d40; color: var(--gold) }
+.eye-btn svg { width: 17px; height: 17px; stroke-width: 2 }
+.gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.gender-card { min-width: 0; min-height: 40px; gap: 7px; padding: 0 12px; border-radius: 8px; background: #181c28; border: 1px solid #30384e; color: #cbd2e4; font: 600 14px/1 "Leelawadee UI",system-ui,sans-serif; box-shadow: none }
+.gender-card svg { width: 16px; height: 16px; stroke-width: 2.2 }
+.gender-card:hover { background: #212738; border-color: #4a5574; color: #fff }
+.gender-card.active { background: #232014; border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset }
+.auth-actions { gap: 10px; margin-top: 2px }
+.auth-actions button { flex: 1; min-height: 42px; border-radius: 9px; font-weight: 700; font-size: 15px; box-shadow: none }
+#startGame { background: var(--gold); color: var(--ink); border: 1px solid var(--gold) }
+#startGame:hover { background: #ffe05a; border-color: #ffe05a }
+#joinGame { background: #1a202e; color: #f2f5ff; border: 1px solid #37415a }
+#joinGame:hover { background: #262f44; border-color: var(--gold); color: var(--gold) }
+#character small { color: #9aa4be; font-size: 12.5px; line-height: 1.45 }
+#authError { color: #ffb3a1; background: #3a161a; border: 1px solid #ed211988; border-radius: 7px; padding: 7px 10px; font-size: 13px; font-weight: 600 }
+@media (max-height:500px) {
+  #character { width: min(440px,76vw); padding: 14px 18px; gap: 8px }
+  #character strong { font-size: 26px }
+  #character small { display: none }
+}
+@media(max-width:540px) and (orientation:portrait) { #character { left: 50%; top: 62%; transform:translate(-50%,-50%); width: min(360px,92vw); max-height:72% } }
+#roomDialog { width: min(440px,94vw); color: var(--paper); background: var(--ink); border: 0; border-top: 5px solid var(--gold); border-radius: 5px; padding: 18px 24px 24px; font-size: 17px; line-height: 1.65 }
+#roomDialog::backdrop { background: #030408b8 }
+#roomDialog h2 { margin: 0; font-size: 24px; color: var(--gold) }
+#roomDialog p { margin: 10px 0 18px }
+#roomDialog .row { justify-content: end }
+#roomDialog button { min-width: 88px; padding-inline: 16px }
+#roomYes { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: bold }
+#roomCode, #channels { width: 100%; padding: 10px; font: bold 20px Consolas,monospace; letter-spacing: 1px; text-align: center; border: 1px solid #666; color: white; background: #272931; margin-bottom: 14px }
+#channels { font: inherit; letter-spacing: normal }
+@media (max-width: 640px) { #bar:has(#invite:not([hidden])) .brand, #bar:has(#invite:not([hidden])) #install { display:none } #invite { margin-right:auto } }
+#joining { position: fixed; z-index: 8; top: calc(max(6px,env(safe-area-inset-top)) + 58px); right: max(16px,env(safe-area-inset-right)); display: flex; align-items: center; gap: 10px; background: #121620f2; border: 1px solid #2e364c; border-left: 3px solid var(--gold); border-radius: 10px; padding: 10px 16px; color: #f6f8ff; font: 600 13.5px/1.4 "Leelawadee UI",system-ui,sans-serif; white-space: nowrap; box-shadow: 0 10px 30px #000b; backdrop-filter: blur(12px) }
+#joining::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #ffcc1438; border-top-color: var(--gold); animation: spin .75s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+#installHelp { width: min(400px,92vw); background: var(--ink); color: var(--paper); border: 0; border-top: 5px solid var(--gold); padding: 20px 24px; border-radius: 5px }
+#installHelp::backdrop { background: #050509b8 }
+#installHelp h2 { margin: 0; font-size: 22px }
+#installHelp small { display: block; color: #cccdd3; font-size: 14px }
+#installHelp button { margin: 18px 0 0 auto; background: var(--gold); border-color: var(--gold); color: var(--ink); padding-inline: 24px; font-weight: bold }
+button:hover, button[aria-expanded=true], button[aria-pressed=true], #retry { background: var(--gold); border-color: var(--ink); color: var(--ink) }
+button:active { transform: translateY(2px); box-shadow: none }
+:focus-visible { outline: 3px solid #459aff; outline-offset: 3px }
+#stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: repeating-linear-gradient(-55deg,#121317 0 12px,#16171b 12px 14px) }
+#stage canvas { display: block; image-rendering: pixelated; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+#stage canvas:focus { outline: none }
+#loading { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; background: var(--gold) }
+.poster { position: relative; overflow: hidden }
+.poster img { width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: 50% 28% }
+h1 { margin: 0; position: absolute; width: min(43%,79vh); left: 2.7%; top: 52%; transform: translateY(-50%) }
+h1 svg { width: 100%; display: block; overflow: visible }
+.deck { position: relative; padding: clamp(16px,3.2vh,40px) max(var(--edge),env(safe-area-inset-right)) max(2.6vh,16px,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left)); background: var(--ink) }
+.deck::before { content: ""; position: absolute; inset: -11px 0 auto; background: var(--ink); height: 12px; clip-path: polygon(0 0,27% 0,calc(27% + 14px) 88%,68% 88%,calc(68% + 18px) 0,100% 0,100% 100%,0 100%) }
+.row { gap: 14px }
+#loadTitle, #loadPct, .tip { font: 400 clamp(32px,4.8vh,58px)/1 Bogle,Impact,sans-serif; letter-spacing: 1px; transform: skew(-12deg) }
+.slashes { width: .86em; height: .64em; font-size: clamp(32px,4.8vh,58px); transform: skew(-16deg); background: linear-gradient(90deg,#ffcb12 22%,transparent 22% 38%,#ffcb12 38% 60%,transparent 60% 76%,#ffcb12 76%); }
+#loadDetail { color: #f4f3ec; font-size: clamp(16px,1.25vw,21px) }
+#loadPct { margin-left: auto; color: var(--gold); font-size: clamp(38px,5.5vh,68px); letter-spacing: 0 }
+.track { margin: clamp(10px,1.6vh,22px) 2px clamp(12px,1.9vh,22px); height: clamp(14px,2vh,26px); transform: skew(-16deg); background: #38393e; mask-image: repeating-linear-gradient(90deg,#000 0 calc(2% - 3px),transparent calc(2% - 3px) 2%) }
+#loadBar { width: 0; height: 100%; background: var(--gold); transition: width .32s ease-out }
+.small { gap: 10px; color: #c6c6cc; font-size: clamp(14px,1.1vw,18px) }
+.tip { font-size: 16px; color: var(--ink); padding: 3px 7px 2px; background: var(--gold) }
+.clock { margin-left: auto; font: 600 15px/1.5 Consolas,monospace; gap: 7px; color: #dddde1 }
+.clock svg { width: 18px; stroke-width: 1.8 }
+#retry { margin-left: auto; padding: 6px 18px; font: inherit; font-weight: bold; white-space: nowrap }
+#retry:hover { background: var(--paper) }
+.stopped .track, .stopped .slashes, .stopped #loadPct, .stopped .tip { display: none }
+.stopped .small { margin-top: 12px }
+.stopped #loadTitle { color: #ff694e }
+#logPanel { position: absolute; z-index: 3; top: max(16px,env(safe-area-inset-top)); right: max(16px,env(safe-area-inset-right)); width: min(680px,calc(100% - 32px)); max-height: calc(100% - 32px - env(safe-area-inset-top)); background: #141519; border: 2px solid #33353b; border-top: 4px solid var(--gold); box-shadow: 0 8px 40px #0008; display: flex; flex-direction: column }
+#logPanel .row { padding: 6px 10px 6px 18px; justify-content: space-between }
+#closeLog { border: 0; box-shadow: none }
+#log { height: 48vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; color: #e0e1e7; background: #0b0c0f; font: 13px/1.6 Consolas,"Leelawadee UI",monospace; overscroll-behavior: contain }
+#awt { position: fixed; left: -10px; top: -10px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none }
+.playing #bar { position: relative; gap: 10px; background: linear-gradient(180deg,#151822,#0e1017); border-bottom: 1px solid #252b3b; color: white; padding: max(5px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left)) }
+.playing #bar button { box-shadow: none }
+.playing #bar #menuToggle { background: #191d29; border: 1px solid #2e3548; color: #e8ecf8 }
+.playing #bar #menuToggle:hover, .playing #bar #menuToggle[aria-expanded=true] { background: var(--gold); border-color: var(--gold); color: var(--ink) }
+.playing #bar .brand { margin-right: 2px; font-size: 20px }
+.playing #bar .brand svg { width: 30px }
+.playing #stage { top: calc(max(5px,env(safe-area-inset-top)) + 49px); bottom: env(safe-area-inset-bottom) }
+@media (max-aspect-ratio: 7/5) {
+  .poster img { object-position: 45% 50% }
+  h1 { left: 1.5%; width: 46% }
+}
+@media (max-aspect-ratio: 1/1) {
+  .poster img { object-position: 77% center }
+  h1 { top: auto; transform: none; bottom: 5%; width: min(79%,60vh); left: 4%; filter: drop-shadow(0 4px 0 #0009) }
+  .brand { background: var(--gold); padding: 3px 10px 3px 3px; color: var(--ink) }
+}
+@media (max-aspect-ratio: 4/5) and (max-width: 960px) {
+  .playing #stage::after { content: "หมุนจอเป็นแนวนอนเพื่อขยายภาพเกม"; position: absolute; bottom: 6%; color: var(--gold); font-size: 15px }
+}
+@media (max-width: 660px) {
+  #bar { gap: 9px; padding-top: max(14px,env(safe-area-inset-top)) }
+  .brand { font-size: 21px; gap: 4px }
+  .brand svg { width: 36px }
+  .row { gap: 9px; flex-wrap: wrap }
+  #loadDetail { order: 1; flex-basis: 100%; font-size: 16px }
+  .track { mask-image: repeating-linear-gradient(90deg,#000 0 calc(4% - 2px),transparent calc(4% - 2px) 4%) }
+  .small { flex-wrap: nowrap; gap: 8px }
+  .clock { font-size: 13px; gap: 3px }
+}
+@media (max-width: 430px) {
+  #bar { gap: 6px; padding-inline: 12px }
+  #install { gap: 5px; padding-inline: 8px; font-size: 14px }
+  .brand { font-size: 18px; gap: 2px; padding-right: 6px }
+  .brand svg { width: 29px }
+}
+@media (max-width: 415px) { .brand span { display: none } }
+@media (max-width: 360px) { #install svg { display: none } #bar { gap: 4px; padding-inline: 7px } }
+html[lang=en] .playing #stage::after { content: "Rotate your device for a wider view" }
+@media (min-aspect-ratio: 4/5), (min-width: 961px) { html[lang=en] .playing #stage::after { content: none } }
+@media (max-height: 510px) and (orientation: landscape) {
+  #bar { padding-top: max(8px,env(safe-area-inset-top)) }
+  .brand { font-size: 20px }
+  .brand svg { width: 32px }
+  h1 { width: min(44%,77vh); top: 55% }
+  .deck { padding-block: 8px max(10px,env(safe-area-inset-bottom)) }
+  .deck::before, #loading:not(.stopped) .small { display: none }
+  .row { flex-wrap: nowrap }
+  #loadTitle, #loadPct { font-size: 27px }
+  #loadDetail { order: 0; flex-basis: auto; font-size: 14px }
+  .track { height: 10px; margin: 7px 2px 0 }
+}
+@media (max-height: 360px) {
+  .stopped .small, .slashes { display: none }
+}
+@media (prefers-reduced-motion: reduce) { #loadBar { transition: none } }
+
+/* ---- Gesture guard (no page pan / select / drag outside text fields) ---- */
+html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+img, svg, canvas { -webkit-user-drag: none; user-drag: none; }
+#stage, #loading { touch-action: none; }
+#controls { display: none; }
+@media (any-pointer: coarse) {
+  #controls:not([hidden]) {
+    position: fixed; inset: auto max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+    display: flex; justify-content: space-between; pointer-events: none;
+  }
+  #controls .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  #controls button {
+    pointer-events: auto; touch-action: none; background: #11151bc7; border: 2px solid #fff9; color: white;
+    border-radius: 50%; padding: 0; width: clamp(48px, 7vw, 72px); height: clamp(48px, 7vw, 72px); font-size: 22px;
+  }
+  #controls button:first-child { grid-column: 2; }
+  #controls button:nth-child(2) { grid-column: 1; }
+  #controls button:active { background: #ffce16; color: #101115; }
+  #bar:has(#destinations:not([hidden])) :is(.brand,#install,#fps) { display:none; }
+  #bar:has(#destinations:not([hidden])) { justify-content: center; }
+}
+input, textarea, select, option, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"], [data-allow-touch] {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; touch-action: auto;
+}
