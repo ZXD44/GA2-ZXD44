@@ -1,0 +1,17 @@
+{
+  "java.project.sourcePaths": [
+    "patch/src",
+    ".build/gf2/generated"
+  ],
+  "java.project.referencedLibraries": [
+    "web/game/classes_getflix2_17.jar",
+    "web/game/ffdec_lib.jar",
+    "web/game/LZMA.jar",
+    "web/game/antlr-runtime-4.11.1.jar",
+    "web/game/tomlj-1.1.1.jar",
+    "web/game/jackson-core-asl-1.9.13.jar",
+    "web/game/jackson-mapper-asl-1.9.13.jar",
+    "tools/jdk6/lib/javassist.jar"
+  ],
+  "java.project.outputPath": ".build/gf2/vscode-bin"
+}
