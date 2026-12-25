@@ -65,7 +65,6 @@ public final class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         CompatBridge.setContext(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        applyImmersive();
 
         downloader = new R2AssetDownloader(this);
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
@@ -198,6 +197,7 @@ public final class MainActivity extends Activity {
         left.addView(assetCard);
 
         setContentView(scroll);
+        applyImmersive();
         refreshAssetSummary();
     }
 
@@ -422,14 +422,17 @@ public final class MainActivity extends Activity {
     }
 
     private void applyImmersive() {
+        View decor = getWindow().getDecorView();
+        if (decor == null) return;
         if (Build.VERSION.SDK_INT >= 30) {
-            WindowInsetsController ctrl = getWindow().getInsetsController();
+            WindowInsetsController ctrl = decor.getWindowInsetsController();
+            if (ctrl == null) ctrl = getWindow().getInsetsController();
             if (ctrl != null) {
                 ctrl.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
                 ctrl.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            getWindow().getDecorView().setSystemUiVisibility(
+            decor.setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
