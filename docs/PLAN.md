@@ -1,48 +1,62 @@
 # สถานะพอร์ต GetFlix2 · 25 ธันวาคม 2026
 
-## รอบล็อกอินและเล่นกับเพื่อน 25 ธันวาคม 2569
+## สรุปสถานะล่าสุด
 
-- บัญชีท้องถิ่นใช้ Web Crypto ใน secure context ตรวจรหัสผ่านในเบราว์เซอร์ ช่องเซฟใหม่แยกจากเซฟเดิม ผู้ร่วมเล่นใช้ตัวละครชั่วคราวบนโฮสต์ ไม่ส่งรหัสผ่านไปห้อง ไม่มีการเข้ารหัสไฟล์เซฟ
-- ปรับ HUD ที่ 1088 × 612 และปุ่มสัมผัส ใช้ WebGL framebuffer วาดแยกแล้วคัดลอกเมื่อ swapBuffers ตรวจสีเฟรมก่อนและหลังส่งภาพผ่าน รวมทั้งการแตะเดินบน Chrome จำลอง 844 × 390 ใน `.build/gf2/room17.log`
-- สองโปรไฟล์ทดสอบเข้า My Room → Street Fight → Market ผ่าน ดู `.build/gf2/pair16.log` บน AMD วัดช่วงต่อสู้ได้ 45 และ 47 FPS ในรอบนั้น ผลขึ้นกับฮาร์ดแวร์และฉาก ยังไม่ได้ทดสอบเครื่องเพื่อนจริง
-- ปิดทางเข้า Endless เพราะพบข้อผิดพลาดวนซ้ำใน GuardianRoomStagePanel.processMatchingEvent ระหว่างทดสอบ พักเควสต์ตามคำขอล่าสุด
+โปรเจกต์ใช้ **GetFlix2 รุ่น 66334** ร่วมกับ **CheerpJ 4.3, Java 17 และ WebGL2** โดยตัดระบบห้อง 1.1 ออกจากบิลด์และ `sources/` ทั้งหมดแล้ว (เหลือเฉพาะไฟล์อ้างอิงอ่านอย่างเดียวใน `extract/` ตามข้อกำหนด)
 
-## ชุดที่ใช้งาน
+### งานที่เสร็จและผ่านการตรวจสอบแล้ว
 
-`build.ps1` ผลิตไฟล์ใต้ `web/game` เพียงชุดเดียว ใช้ Java 17 ใน CheerpJ 4.3 กับ WebGL2 ไม่ต้องเปิดตัวเกมเดสก์ท็อป ไคลเอนต์เลือกตัวละครผ่าน WebLobby และแบบฟอร์มบนหน้าเว็บ ข้อความในเกมใช้ภาษา tw ตามแพ็ก มีข้อความบางส่วนเป็นอังกฤษหรือโปรตุเกสตามต้นทาง
+- **ระบบห้อง GetFlix2 + Tournament สู้จริง**:
+  - แก้ชนิดฟิลด์ `ChannelServerEntry.randomEquipSet` เป็น `java.util.Set<Integer>` ให้ตรงกับ `TournamentStageTask`
+  - ปิด `ga2.hangwatch=off` ใน `WebClient.java` เพื่อกัน `ThreadMXBean` ที่ CheerpJ ไม่รองรับ
+  - ทดสอบ 2 โปรไฟล์จริง (`My Room` → ห้องรอ `Tournament` แสดง MASTER/สมาชิกครบ 2 คน → กด `READY` → ลงสนามสู้จริง `mode=1` → `Street Fight` `mode=4`, 60 FPS, `GL 0`, ไม่มี error)
+- **ระบบแต่งตัว + ปลดล็อกทั้งหมด + เซฟจริง**:
+  - `ChannelServer.unlockWardrobe()` ปลดล็อกไอเทมสาธารณะครบ (`style`, `head`, `face`, `body`, `deco`, `accs`, `weapon`, `emo`) และขยาย `PRM_SKINSTOCK` เป็น 50 ช่อง
+  - เพิ่ม `write_mydata` (cmd `21`) ตรวจสิทธิ์ด้วย `UserInfo.checkValidUpdate` กันปลอม `name`/`adminflag` และบันทึกเซฟเจ้าห้องพร้อม rollback
+  - ทดสอบเปิด `Player Equipment`, เปลี่ยนคลาสเป็น `Spy` และซิงก์สถานะทั้งสองฝั่ง
+- **ระบบนำเข้า Custom Skin `.skin2`**:
+  - รองรับอัปโหลดไฟล์ `.skin2` (≤ 512 KB) ผ่าน `write_mydata`, ถอด/ตรวจ `PlayerSkinCipherData`, บันทึกถาวรลง `skins/<id>.bin` สำหรับเจ้าห้อง และซิงก์ผ่าน `get_skin` (cmd `13`) + `BasicAmpedEvent(110)`
+  - ทดสอบจริงด้วยไฟล์ `Tom_Cat.skin2` บน Chrome 2 โปรไฟล์: แสดงผล 3D ทั้งเจ้าห้องและเพื่อน และโหลดกลับจากเซฟอัตโนมัติหลังปิด-เปิดเบราว์เซอร์ใหม่
+- **UI/UX ใหม่ทั้งชุด (Arcade Tactical Theme)**:
+  - คืนความละเอียดต้นฉบับ **`1280×720`** (เอาแพตช์บีบ `1088×612` ออก) และขยายแคนวาสเต็มขอบจอแนวนอน
+  - ซ่อนแถบส้ม KWT เดิม (`menucnt`, `intro`, `topmenu`, `mailmenu`) ใน `MyRoomStagePanel` และแถบขาวแชตเดิม (`chatboard`, `helpmenu`, `chatpop`) ใน `TopPanel.updateFrame()`
+  - แถบเมนูเกมบน: สถานะห้อง (`● 2 คน · 60 FPS`), โหมดเกมหลัก, ปุ่มลัด `แต่งตัว | สกิน | ร้านค้า`, ปุ่มสีทอง `สร้างห้อง/ห้องของฉัน`, เมนูแฮมเบอร์เกอร์ `☰` รวม `Market`, `Quests`, `Gacha 14 ตู้`, ภาษา, เต็มจอ, ติดตั้งแอป, บันทึกระบบ และออกจากเกม
+  - **Floating Room Badge** มุมซ้ายบน (เฉพาะ My Room, ย่อ/ขยายได้ + ปุ่มคัดลอกรหัส) และแจ้งเตือน `#joining` / `#toast` มุมขวาบนแบบ Dark Glass
+  - **Floating Chat & Emote Dock** มุมล่างซ้าย: พิมพ์แชตภาษาไทย/อังกฤษกด `Enter` ขึ้นฟองคำพูดบนหัวตัวละคร 2 ฝั่ง, ท่าทาง 8 ท่า, ปุ่มปิด/เปิดเสียง และยุบอัตโนมัติในโหมดต่อสู้
+  - การ์ดล็อกอิน Dark Glass พร้อมแท็บ `เล่นทันที | เข้าสู่ระบบ | สมัครใหม่`, การ์ดเลือกชาย/หญิง, ปุ่มแสดง/ซ่อนรหัสผ่าน และภาพพื้นหลังนักสู้หญิงใหม่ใน `web/fighter.png`
+- **GitHub ส่วนตัว + Cloudflare R2**:
+  - สร้าง private repo [`ZXD44/GA2-ZXD44`](https://github.com/ZXD44/GA2-ZXD44) พร้อม `.gitignore` กันไฟล์ใหญ่/คีย์ลับ/เซฟ (60 ไฟล์, ใหญ่สุด 1.79 MB)
+  - เพิ่ม `tools/r2_upload.py` (Python stdlib, multipart 32 MB) อัปโหลด `web/game/` ครบ **83 ไฟล์ (1,426.8 MB)** ขึ้น `mor2-updates/ga2/` แล้ว
+  - ทดสอบ public GET ผ่าน (`build-manifest.json` HTTP 200, `bin/1.ga2` `Range: bytes=0-63` HTTP 206)
+  - เพิ่ม `web/config.js` สลับใช้ `./game/` บน `localhost`/`127.0.0.1` และ R2 URL บนโดเมนจริง โดย rewrite `/game/*` ใน `web/assets.js` พร้อมใส่ `SUPABASE_KEY` (publishable key)
 
-- ทดสอบ class major 52, 55 และ 61 ใน Chrome ด้วย CheerpJ 4.3 สำเร็จทั้งสามรุ่น ดู `.build/probe-{8,11,17}/events.log` เลือก 61 เพื่อคง switch รูปแบบใหม่
-- JDK 25 ใช้ `--release 8` ได้ แต่การคอมไพล์ผล CFR ด้วยเป้าหมาย 17 รายงาน 67 ข้อผิดพลาด ดู `.build/gf2/cfr.log` จึงไม่ได้ซ่อมซอร์ส CFR ทั้งชุดด้วยมือ `tools/GetFlixBuild.java` ใช้ Class-File API รักษาเมธอดต้นฉบับของ 3,103 คลาสใน `classes_getflix2.jar` ปรับ major 69 เป็น 61 และแก้ 7 พาธโหลดแพ็ก การเปลี่ยน major ไม่แปลง API ใหม่ทั้งหมดให้ใช้ได้กับ Java 17
-- อ่าน 79 ทรัพยากรที่ไม่ใช่คลาสจาก `classes.ga2` ด้วย KxrFile เดิม รักษาโครงสร้างไดเรกทอรีใน JAR มี JDK 6 และ Javassist ที่เก็บไว้ใน `tools/jdk6` บิลด์ปัจจุบันใช้ Javassist กับ Java 17
-- ระหว่างทำงานข้อมูล 8 แพ็กใน `extract/GetFlix2/bin` เปลี่ยนเป็นอีกชุดที่อ่าน TournamentData ด้วย JAR ที่ให้มาไม่ผ่าน จึงตรึงชุดที่เข้ากันได้จากสำเนาต้นทางไว้ใน `sources/GetFlix2-66334/bin` ตรวจด้วย `SHA256SUMS` ทุกครั้งที่บิลด์เต็ม ไม่เขียนทับข้อมูลที่เปลี่ยนไปหรือแก้คลังต้นทาง
-- เผยแพร่แค่ 1–5, gs, fs ในรูป .ga2 ทั้ง 7 ไฟล์ผ่าน HTTP Range ฟอนต์ 3 ไฟล์ ไอคอน 1 รูป เพลง 62 ไฟล์ และ lang/tw.txt อ่านได้ 2,252 ข้อความแทนที่ ข้าม 17 ข้อความ ไม่ส่งตัวติดตั้ง DLL หรือฐานข้อมูลผู้เล่นไปกับเว็บ
-- `tools/gen_glweb.py` สร้าง 55 bindings จาก GLGraphics ของ GetFlix2 WebGL ใช้เมทริกซ์กระดูก 32 ช่องกับน้ำหนักสูงสุด 4 ค่าต่อจุด อาร์เรย์ดัชนีเริ่มที่ตำแหน่งจริงของบัฟเฟอร์ JPEG ใช้ตัวถอดรหัสของเบราว์เซอร์ ฟอนต์ใช้ Canvas2D เพลงใช้ HTML Audio เสียงพูดในแพ็กใช้ Web Audio
-- `patch/src/ga2/server` สร้าง ChannelServer ขึ้นใหม่ ใช้ StageServerRunner และ StageServer ของ GetFlix2 ที่มีอยู่แล้ว NetCrypto และการประกอบเฟรมใช้โค้ดเดิม LocalTransport ต่อผู้เล่นโฮสต์ใน JVM และส่งข้อมูลแขกผ่าน `server/rooms.mjs` โค้ดฝั่งห้องจำกัดเครือข่ายและตรวจรหัสห้อง แต่ใช้ได้เฉพาะเพื่อนที่ไว้ใจ
+## ชุดที่ใช้งานทางเทคนิค
 
-## หลักฐาน
+- `build.ps1` ผลิตไฟล์ใต้ `web/game` เพียงชุดเดียว ใช้ Java 17 ใน CheerpJ 4.3 กับ WebGL2
+- `tools/GetFlixBuild.java` ใช้ Class-File API รักษาเมธอดต้นฉบับของ 3,103 คลาส ปรับ major `69 → 61` และแก้ 7 พาธโหลดแพ็ก (อ่าน 79 ทรัพยากรจาก `classes.ga2` ด้วย `KxrFile`)
+- ตรึงแพ็กข้อมูลรุ่น 66334 ไว้ใน `sources/GetFlix2-66334/bin` และตรวจด้วย `SHA256SUMS` ทุกครั้งที่บิลด์เต็ม
+- `tools/gen_glweb.py` สร้าง 55 GLWeb bindings (32 bone matrices, max 4 weights, JPEG decode ฝั่งเบราว์เซอร์, Canvas2D font, HTML Audio BGM, Web Audio voices)
+- เผยแพร่ `.ga2` 7 ไฟล์ (`1–5`, `gs`, `fs`) ผ่าน HTTP Range, ฟอนต์ 3 ไฟล์, ไอคอน 1 รูป, เพลง 62 ไฟล์ และ `lang/tw.txt` (2,252 ข้อความแทนที่)
+- `patch/src/ga2/server` มี `ChannelServer` สำหรับเว็บ ใช้ `StageServerRunner` และ `StageServer` ของ GetFlix2 เดิม ร่วมกับ `LocalTransport` และ `server/rooms.mjs`
+
+## หลักฐานการตรวจสอบล่าสุด
 
 | การตรวจ | ผลและตำแหน่ง |
 | --- | --- |
-| ก่อนนำชุดเก่าออก | Chrome สองโปรไฟล์ผ่าน `.build/gf2/pair8.log` และจอสัมผัสจำลองผ่าน `.build/gf2/room8/events.log` เทียบ SHA-256 ต้นฉบับเดิม 2,123 ไฟล์ตรงสำเนาสำรองทุกไฟล์ |
-| บิลด์เต็มหลังนำออก | `.build/gf2/build9.log` ผ่าน JVM 17 พร้อม -Xverify:all โหลด 3,054 คลาสจากชุดเว็บ ข้าม 49 คลาสไดรเวอร์เดสก์ท็อป ตรวจ Chat, Nameplate, Endless starter picks, UiScale และ GameOption |
-| คลาสต้นฉบับ | `.build/gf2/desktop-test.log` เพิ่ม JAR จาก app เฉพาะการตรวจ JVM โหลด 3,103/3,103 คลาสแบบไม่เรียก static initializer ไม่ได้รันไดรเวอร์เดสก์ท็อปในเว็บ |
-| ข้อมูลและคำสั่ง | ร้าน 5,716 รายการ กาชา 14 ชุด เควสต์ 799 รายการ JVM ทดสอบซื้อสินค้า 1117 ตะกร้าผิดต้องไม่ตัดเงิน ปฏิเสธเงินไม่พอ สุ่มด้วยเงินในเกมที่เติมให้แขกทดสอบเท่านั้น และตรวจสถานะเควสต์ 2 |
-| เล่นสองคน | `.build/gf2/pair9.log` กับรูปใน `.build/gf2/pair9/` ผ่าน mode 14, 4, 11 เห็นผู้เล่นลงสนาม 2 คน รวมการเคลื่อนที่และท่าโจมตี เปิด Shop, Gacha และ Quests ได้ รอบ 9 พบ 404 ฟอนต์เสริมสองชื่อ แก้ให้ใช้ฟอนต์ที่มีในแพ็กแล้วทดสอบซ้ำ `.build/gf2/pair10.log` ผ่านโดยไม่มีข้อผิดพลาดโหลดไฟล์ |
-| เซฟ | `.build/gf2/save-test.log` ทดลองซื้อด้วยผู้เล่นโฮสต์ เปิดไฟล์ใหม่ ตรวจพบไอเทมและยอดคงเหลือ 12,800 GM พร้อมสำเนาก่อนบันทึก ผู้เข้าร่วมไม่มีไฟล์เซฟ |
-| ภาพหลังย้ายฉาก | รอบ 10 จับภาพโฮสต์ขณะเปลี่ยนฉากเป็นสีดำชั่วคราว เพิ่มการตรวจพิกเซลในกรอบเกมก่อนเก็บรูป ทดสอบใหม่ `.build/gf2/pair11.log` ผ่านทั้งสองโปรไฟล์ ดูรูปใน `.build/gf2/pair11/` |
-| เพลง | host.log และ guest.log มี playing สำหรับ myroom.ogg, downtown.ogg และ market.ogg ตรวจเหตุการณ์ ไม่ได้ฟังเสียงลำโพง |
-| มือถือ | `.build/gf2/room9/events.log` และ shot.png ผ่าน Chrome จำลอง 844×390 แตะเริ่มเกมและเดินขวา ยังไม่ได้วัดบนมือถือจริง |
-| เครือข่าย | ทดสอบห้องบน loopback 2 โปรไฟล์ในเครื่องเดียว ตรวจพอร์ตและการแยกแขกด้วย room_check ตรวจ byte range 19–63 เทียบต้นทางทั้ง 7 แพ็กผ่าน |
+| บิลด์เต็ม / JVM 17 | `build.ps1 -SkipData` ผ่าน `-Xverify:all`, โหลด 3,054/3,103 คลาส (desktop-only=49), ร้าน 5,716, กาชา 14 ตู้, เควสต์ 799 |
+| `ChannelCheck` | ผ่าน wardrobe unlock, `write_mydata`, `.skin2` + `get_skin`, shop 1 รายการ + rollback, gacha 14 ตู้, quest 2, My Room 2 คน, Tournament 2 คน, แยกโปรไฟล์ |
+| Tournament + Street Fight 2 คน | `.build/gf2/pair-20261225-090029` ผ่าน `mode 14 → 2 → READY → 1 → 4` (60 FPS, `GL 0`, ไม่มี error) |
+| หน้าแต่งตัว `1280×720` | `.build/gf2/hud1280-20261225-092042`, `.build/gf2/equipsync-20261225-092451` เห็นปุ่มครบ เลือกคลาส `Spy` และปิดซิงก์ 2 ฝั่ง |
+| `.skin2` + HUD + แชต + 8 ท่าทาง + ปิดเสียง | `.build/gf2/skin-hud-20261225-095841` ยืนยัน `Tom_Cat.skin2` ซิงก์ 2 ฝั่งและโหลดจากเซฟซ้ำได้, แชตไทย `สวัสดีเพื่อน!`, ท่าทาง 1–8, `bgm.muted`/`masterGain`, Room Badge และภาพ `title.png` ใหม่ |
+| สคริปต์เว็บและเครือข่าย | `js_check.mjs`, `room_check.mjs`, `profile_check.mjs` ผ่านทั้งหมด (exit 0) |
+| Cloudflare R2 | `build-manifest.json` HTTP 200 (`477` bytes), `bin/1.ga2` `Range: bytes=0-63` HTTP 206 (`Accept-Ranges: bytes`) |
 
 ## ข้อจำกัด
 
-ห้องรองรับคำสั่งที่ระบุใน ChannelServer เท่านั้น ไม่ใช่เซิร์ฟเวอร์ออนไลน์ครบทุกระบบ การเปิดหน้าเควสต์ไม่ได้ยืนยันการรับ ส่ง และรับรางวัลครบ การอ่าน EndlessSetting ไม่ได้ยืนยันการเล่นดันเจียนจริง คำสั่งซื้อรองรับเฉพาะสินค้าปกติที่เข้าเงื่อนไข กาชาผ่านการสุ่มเดี่ยวครบ 14 ตู้ใน JVM ไม่มีระบบเติมเงินจริง บัญชีใช้เฉพาะเบราว์เซอร์และ URL เดิม
+- S3 token ของ R2 ไม่มีสิทธิ์แก้ CORS (`HTTP 403`) ต้องตั้ง CORS Policy ใน Cloudflare Dashboard ก่อนเปิดเล่นผ่าน Cloudflare Pages/โดเมนจริง
+- ยังไม่ได้ตั้งค่า `SUPABASE_URL` และ `CHANNEL_URL` (Cloudflare Worker + Durable Object) ใน `web/config.js`
+- ระบบห้อง Tournament จำกัด 1 ห้องต่อช่อง LAN; แชตใหม่รองรับเฉพาะ Area Chat; สกินแขกไม่ถูกเซฟลงเครื่องเจ้าห้อง
+- ยังไม่ได้ทดสอบข้ามเครื่องจริงใน LAN, โทรศัพท์จริง, การฟังเสียงลำโพงจริงหลังกดปิดเสียง และหน้าจอ Ultrawide 21:9
+- ไฟล์ประวัติอ้างอิงนอกบิลด์ 4 ไฟล์ใน `extract/` ยังคงอยู่ตามข้อกำหนดห้ามแก้ต้นทาง
 
-ลบชุดเก่าออกจากโปรเจกต์แล้ว เก็บสำเนาสำรองไว้ข้างโปรเจกต์ การค้นชื่อเดิมใน build.ps1, README, patch, tools, web, server, sources และ docs ไม่พบรายการ ส่วนไฟล์ประวัตินอกบิลด์ 4 ไฟล์ยังคงอยู่ตามข้อกำหนดห้ามแก้ต้นทาง
-
-- `extract/analysis_meta/archive_inventory.json`
-- `extract/analysis_meta/coverage_ledger.json`
-- `extract/decompiled_ga2/summary.txt`
-- `extract/decompiled_ga2_loose/ga2/client/ui/LanPlayWindow.java`
-
-ดู [วิธีทดสอบและงานต่อ](HANDOFF_PROMPT.md)
+ดูขั้นตอนทดสอบและงานต่อได้ที่ [HANDOFF_PROMPT.md](HANDOFF_PROMPT.md)
