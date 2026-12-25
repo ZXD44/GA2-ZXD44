@@ -79,13 +79,15 @@
     <div class="menu-label" id="lblGear">ตัวละคร &amp; ร้านค้า</div>
     <div class="menu-row">
       <button id="btnEquip" type="button" data-dest="100" class="menu-chip">แต่งตัว</button>
-      <button id="btnSkin" type="button" class="menu-chip">นำเข้าสกิน .skin2</button>
       <button id="btnShop" type="button" data-dest="101" class="menu-chip">ร้านค้า</button>
       <button id="btnMarket" type="button" data-dest="11" class="menu-chip">ตลาด (Market)</button>
     </div>
   </div>
+</div>
+<aside id="moreMenu" hidden aria-label="เมนูเพิ่มเติม">
   <div id="menuAreas" class="menu-group" hidden>
     <div class="menu-label" id="lblAreas">กาชา &amp; พื้นที่ทั้งหมด</div>
+    <button id="btnSkin" type="button" class="menu-chip">นำเข้าสกิน .skin2</button>
     <select id="destinations" hidden aria-label="ไปยัง / Go to">
       <option value="" disabled selected>ไปยัง…</option>
       <option value="14">My Room</option>
@@ -105,8 +107,6 @@
       <optgroup id="machines" label="Gacha"></optgroup>
     </select>
   </div>
-</div>
-<aside id="moreMenu" hidden aria-label="เมนูเพิ่มเติม">
   <div class="menu-group">
     <div class="menu-label" id="lblSystem">ตั้งค่าระบบ</div>
     <button id="language" class="menu-item" aria-label="เปลี่ยนภาษาเป็นอังกฤษ">

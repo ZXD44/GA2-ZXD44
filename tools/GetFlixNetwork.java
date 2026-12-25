@@ -21,34 +21,7 @@ public class GetFlixNetwork {
             { return new kotori.io.JarSource(new java.io.File("/app/game/classes_getflix2_17.jar")).getRoot().getResource($2); }
             """);
         emit(resource, args[1]);
-        // Hide legacy My Room orange top bar; replaced by the modern Web HUD bar.
-        CtClass myroom = pool.get("ga2.stage.ui.MyRoomStagePanel");
-        String hideMyRoomBar = """
-            {
-                if (this.menucnt != null && this.menucnt.isVisible()) this.menucnt.setVisible(false);
-                kotori.kwt.Component intro = ga2.stage.ui.MyRoomStagePanel.findNamedComponent("intro", this);
-                if (intro != null && intro.isVisible()) intro.setVisible(false);
-                if (this.toppanel != null) {
-                    kotori.kwt.Component tm = ga2.client.ui.TopPanel.findNamedComponent("topmenu", this.toppanel);
-                    if (tm != null && tm.isVisible()) tm.setVisible(false);
-                    kotori.kwt.Component mm = ga2.client.ui.TopPanel.findNamedComponent("mailmenu", this.toppanel);
-                    if (mm != null && mm.isVisible()) mm.setVisible(false);
-                }
-            }""";
-        myroom.getConstructors()[0].insertAfter(hideMyRoomBar);
-        myroom.getDeclaredMethod("updateFrame").insertAfter(hideMyRoomBar);
-        emit(myroom, args[1]);
-        // Hide legacy bottom white chat bar; replaced by Floating Chat & Emote Dock.
-        CtClass top = pool.get("ga2.client.ui.TopPanel");
-        top.getDeclaredMethod("updateFrame").insertAfter("""
-            {
-                kotori.kwt.Component cb = ga2.client.ui.TopPanel.findNamedComponent("chatboard", this);
-                if (cb != null && cb.isVisible()) cb.setVisible(false);
-                if (this.helpmenu != null && this.helpmenu.isVisible()) this.helpmenu.setVisible(false);
-                kotori.kwt.Component cp = ga2.client.ui.TopPanel.findNamedComponent("chatpop", this);
-                if (cp != null && cp.isVisible()) cp.setVisible(false);
-            }""");
-        emit(top, args[1]);
+        // Keep authentic 2008 KWT My Room top bar & bottom chat bar visible; mirror incoming chat to web.
         CtClass chat = pool.get("ga2.client.ui.TopPanel$ChatHandler");
         chat.getDeclaredMethod("receiveChat", new CtClass[]{pool.get("ga2.data.net.ChatMessage"), CtClass.booleanType}).insertBefore("""
             {

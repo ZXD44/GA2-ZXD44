@@ -268,6 +268,7 @@ export function createRuntime(container, statusEl) {
       const menu = document.getElementById('destinations');
       menu.hidden = false;
       menu.dataset.mode = mode;
+      document.body.dataset.mode = String(mode);
       menu.dataset.players = players;
       menu.dataset.alive = alive;
       document.getElementById('roomPill').hidden = false;
