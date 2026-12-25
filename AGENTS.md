@@ -13,6 +13,11 @@
 5. **แยกไฟล์ทดสอบให้เป็นระเบียบ** — เก็บภาพหน้าจอหรือไฟล์ทดสอบชั่วคราวทั้งหมดไว้ใน `.build/android/testing/` (เช่น `testing/iqoo12/`, `testing/emulator/`) ห้ามวางปะปนใน `.build/android/` ระดับบน
 6. **ตรวจสอบทุกครั้งหลังแก้โค้ด**:
    - แก้ `android/`, `tools/Android*.java`, หรือ `build-apk.ps1` → รัน `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-apk.ps1 -SkipData`
+7. **แดงใน Problems ของ VS Code ≠ บิลด์พัง** — ถ้าบิลด์ผ่านแต่ Problems ขึ้นแดงเป็นร้อย (เช่น `MainActivity.java`, `compat-src/ga2/compat/awt/*`) ให้เช็ค `.vscode/settings.json` ก่อน:
+   - `java.project.referencedLibraries` ต้องมี `android.jar` (`.../Android/Sdk/platforms/android-34/android.jar`) — ถ้าย้ายเครื่องให้แก้ path นี้
+   - แล้วสั่ง `Java: Clean Java Language Server Workspace` → `Restart and delete`
+   - ห้ามแก้โค้ดที่บิลด์ผ่านเพียงเพื่อกำจัด error ที่เกิดจาก classpath ของ IDE
+8. **เอกสารและ GitHub ต้องตรงกับโค้ด** — เมื่อเปลี่ยนสถาปัตยกรรม/ผลทดสอบ/วิธีเล่น ให้อัปเดต `README.md`, `docs/` และ GitHub About (`gh repo edit`) ทุกครั้ง ภาพประกอบเก็บที่ `docs/media/` เท่านั้น
 
 ## โครงสร้างหลัก
 
