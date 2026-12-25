@@ -74,6 +74,8 @@ public final class AndroidFont {
         p.setTypeface(resolveTypeface(name, bold));
         p.setTextSize(Math.max(1f, size));
         p.setAntiAlias(aa);
+        p.setSubpixelText(true);
+        p.setTextScaleX(0.90f);
         p.setColor(Color.WHITE);
         p.setFilterBitmap(true);
         if (bold && !p.getTypeface().isBold()) p.setFakeBoldText(true);
@@ -128,9 +130,9 @@ public final class AndroidFont {
         int cy = bounds.top - 1;
         out[0] = w;
         out[1] = h;
-        out[2] = fe.ascent;
-        out[3] = fe.descent;
-        out[4] = Math.max(adv, w);
+        out[2] = Math.max(0f, -bounds.top);
+        out[3] = Math.max(0f, bounds.bottom);
+        out[4] = adv;
         out[5] = lsb;
         out[6] = cy;
         out[7] = useAlt ? 1f : 0f;

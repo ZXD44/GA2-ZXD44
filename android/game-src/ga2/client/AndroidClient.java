@@ -3,6 +3,7 @@ package ga2.client;
 import android.content.Context;
 import android.util.Log;
 import android.view.SurfaceView;
+import ga2.android.AndroidHudScaler;
 import ga2.android.AndroidPaths;
 import ga2.server.ChannelServer;
 import java.io.IOException;
@@ -96,5 +97,6 @@ public final class AndroidClient extends GetAmped2 {
             }
         }
         super.process();
+        AndroidHudScaler.apply(this);
     }
 }
