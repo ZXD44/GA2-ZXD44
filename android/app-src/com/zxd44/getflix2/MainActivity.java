@@ -27,6 +27,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import ga2.compat.CompatBridge;
+import kotori.gfx.GLAndroid;
+
 import java.io.File;
 import java.util.List;
 import java.util.Locale;
@@ -52,6 +55,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        CompatBridge.setContext(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applyImmersive();
 
@@ -190,7 +194,9 @@ public final class MainActivity extends Activity {
         String dexResult;
         try {
             Class.forName("ga2.client.GetAmped2", false, getClassLoader());
-            dexResult = "DEX check: PASS (ga2.client.GetAmped2 relocated & loaded)";
+            Class.forName("ga2.compat.awt.image.BufferedImage", false, getClassLoader());
+            Class.forName("kotori.gfx.GLAndroid", false, getClassLoader());
+            dexResult = "DEX check: PASS (GetAmped2 + ga2.compat + GLAndroid)";
         } catch (Throwable t) {
             dexResult = "DEX check: FAIL (" + t.getClass().getSimpleName() + ": " + t.getMessage() + ")";
         }
@@ -219,13 +225,15 @@ public final class MainActivity extends Activity {
 
             @Override
             public void onSurfaceCreated(GL10 gl, EGLConfig config) {
+                GLAndroid.initContext(1280, 720);
                 String renderer = GLES30.glGetString(GLES30.GL_RENDERER);
                 String version = GLES30.glGetString(GLES30.GL_VERSION);
-                runOnUiThread(() -> glInfoView.setText("GLES3: " + version + " | " + renderer));
+                runOnUiThread(() -> glInfoView.setText("GLES3: " + version + " | " + renderer + " | GLAndroid OK"));
             }
 
             @Override
             public void onSurfaceChanged(GL10 gl, int width, int height) {
+                GLAndroid.resize(width, height);
                 GLES30.glViewport(0, 0, width, height);
             }
 

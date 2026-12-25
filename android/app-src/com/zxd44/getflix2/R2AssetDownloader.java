@@ -5,6 +5,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -55,9 +56,14 @@ public final class R2AssetDownloader {
     }
 
     public List<Entry> loadManifest() throws IOException {
-        try (InputStream in = context.getAssets().open("r2-manifest.json")) {
-            byte[] data = in.readAllBytes();
-            String json = new String(data, StandardCharsets.UTF_8);
+        try (InputStream in = context.getAssets().open("r2-manifest.json");
+             ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) >= 0) {
+                bos.write(buf, 0, n);
+            }
+            String json = new String(bos.toByteArray(), StandardCharsets.UTF_8);
             JSONArray arr = new JSONArray(json);
             List<Entry> out = new ArrayList<>(arr.length());
             for (int i = 0; i < arr.length(); i++) {

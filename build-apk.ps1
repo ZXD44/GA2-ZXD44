@@ -9,6 +9,9 @@ try {
     $dexDir = "$work\dex"
     $genDir = "$work\gen"
     $appClasses = "$work\app-classes"
+    $compatClasses = "$work\compat-classes"
+    $gameClasses = "$work\game-classes"
+    $glGenDir = "$work\generated\kotori\gfx"
 
     $sdk = $env:ANDROID_HOME
     if (!$sdk) { $sdk = $env:ANDROID_SDK_ROOT }
@@ -38,12 +41,12 @@ try {
         }
     }
 
-    New-Item -ItemType Directory -Force -Path $work, $dexDir, $genDir, $appClasses | Out-Null
+    New-Item -ItemType Directory -Force -Path $work, $dexDir, $genDir, $appClasses, $compatClasses, $gameClasses, $glGenDir | Out-Null
 
     # 1. Downgrade GetFlix2 66334 classes (major 69 -> 61) & copy 79 resources from classes.ga2
     $classes17 = "$work\classes_getflix2_17.jar"
     if (!$SkipData -or !(Test-Path $classes17)) {
-        Write-Host '[1/7] Building classes_getflix2_17.jar (JDK 25)...'
+        Write-Host '[1/9] Building classes_getflix2_17.jar (JDK 25)...'
         $cp25 = "$work;$src\classes_getflix2.jar"
         & "$jdk25\bin\javac.exe" -cp $cp25 -d $work tools\AndroidGetFlixBuild.java
         if ($LASTEXITCODE) { throw 'AndroidGetFlixBuild compile failed' }
@@ -51,38 +54,81 @@ try {
         if ($LASTEXITCODE) { throw 'AndroidGetFlixBuild run failed' }
         Move-Item -LiteralPath "$classes17.tmp" -Destination $classes17 -Force
     } else {
-        Write-Host '[1/7] Reusing classes_getflix2_17.jar (-SkipData)'
+        Write-Host '[1/9] Reusing classes_getflix2_17.jar (-SkipData)'
     }
 
     # 2. Relocate desktop JDK packages (java.awt, javax.swing, javax.imageio, javax.sound, java.lang.management) -> ga2.compat.*
-    Write-Host '[2/7] Relocating bytecode references for Android ART...'
+    Write-Host '[2/9] Relocating bytecode references for Android ART...'
     $classesAndroid = "$work\classes_getflix2_android.jar"
     javac --release 17 -encoding UTF-8 -d $work tools\AndroidRelocate.java
     if ($LASTEXITCODE) { throw 'AndroidRelocate compile failed' }
     java -cp $work AndroidRelocate $classes17 $classesAndroid
     if ($LASTEXITCODE) { throw 'AndroidRelocate run failed' }
 
-    # 3. Compile Android resources & link base APK
-    Write-Host '[3/7] Running aapt2 compile & link...'
-    foreach ($d in @($genDir, $appClasses, $dexDir)) {
+    # 3. Generate Android GLGraphics delegating to kotori.gfx.GLAndroid
+    Write-Host '[3/9] Generating Android GLGraphics bridge...'
+    if (Test-Path "$work\generated") { Remove-Item -LiteralPath "$work\generated" -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $glGenDir | Out-Null
+    python tools\gen_glandroid.py "$src\decompiled_getflix2\kotori\gfx\GLGraphics.java" $glGenDir | Out-Null
+    if ($LASTEXITCODE) { throw 'gen_glandroid failed' }
+
+    # 4. Compile ga2.compat.* Android shims & game-src overrides
+    Write-Host '[4/9] Compiling ga2.compat shims and GLES3 game overrides...'
+    foreach ($d in @($compatClasses, $gameClasses, $genDir, $appClasses, $dexDir)) {
         if (Test-Path $d) { Remove-Item -LiteralPath $d -Recurse -Force }
         New-Item -ItemType Directory -Force -Path $d | Out-Null
     }
+    $compatFiles = (Get-ChildItem android\compat-src -Recurse -Filter *.java).FullName
+    javac --release 17 -encoding UTF-8 -cp $androidJar -d $compatClasses @compatFiles
+    if ($LASTEXITCODE) { throw 'compat javac failed' }
+    $compatJar = "$work\compat.jar"
+    jar cfM $compatJar -C $compatClasses .
+    if ($LASTEXITCODE) { throw 'compat.jar failed' }
+
+    $gameFiles = (Get-ChildItem android\game-src, "$work\generated" -Recurse -Filter *.java).FullName
+    javac --release 17 -encoding UTF-8 -cp "$androidJar;$compatJar;$classesAndroid" -d $gameClasses @gameFiles
+    if ($LASTEXITCODE) { throw 'game-src javac failed' }
+    $gameOverridesJar = "$work\game-overrides.jar"
+    jar cfM $gameOverridesJar -C $gameClasses .
+    if ($LASTEXITCODE) { throw 'game-overrides.jar failed' }
+
+    # Filter overridden classes out of classes_getflix2_android.jar to prevent d8 duplicate class errors
+    $classesMerged = "$work\classes_getflix2_merged.jar"
+    python -c @"
+import zipfile
+overrides = set()
+with zipfile.ZipFile(r'$gameOverridesJar', 'r') as zo:
+    for n in zo.namelist():
+        if n.endswith('.class'):
+            overrides.add(n)
+skipped = 0
+with zipfile.ZipFile(r'$classesAndroid', 'r') as zi, zipfile.ZipFile(r'$classesMerged', 'w', zipfile.ZIP_DEFLATED) as zout:
+    for info in zi.infolist():
+        if info.filename in overrides:
+            skipped += 1
+            continue
+        zout.writestr(info, zi.read(info.filename))
+print(f'    Filtered {skipped} overridden class(es) from classes_getflix2_android.jar')
+"@
+    if ($LASTEXITCODE) { throw 'Merge filter failed' }
+
+    # 5. Compile Android resources & link base APK
+    Write-Host '[5/9] Running aapt2 compile & link...'
     & $aapt2 compile --dir android\res -o "$work\res.zip"
     if ($LASTEXITCODE) { throw 'aapt2 compile failed' }
     & $aapt2 link -I $androidJar --manifest android\AndroidManifest.xml -A android\assets --java $genDir -o "$work\base.apk" "$work\res.zip"
     if ($LASTEXITCODE) { throw 'aapt2 link failed' }
 
-    # 4. Compile Android native Java app sources
-    Write-Host '[4/7] Compiling Android app sources...'
+    # 6. Compile Android native Java app sources
+    Write-Host '[6/9] Compiling Android app sources...'
     $appFiles = (Get-ChildItem android\app-src, $genDir -Recurse -Filter *.java).FullName
-    javac --release 17 -encoding UTF-8 -cp $androidJar -d $appClasses @appFiles
+    javac --release 17 -encoding UTF-8 -cp "$androidJar;$compatJar;$gameOverridesJar" -d $appClasses @appFiles
     if ($LASTEXITCODE) { throw 'App javac failed' }
     jar cfM "$work\app.jar" -C $appClasses .
     if ($LASTEXITCODE) { throw 'app.jar failed' }
 
-    # 5. Dex all JARs into multi-dex via d8
-    Write-Host '[5/7] Running d8 multi-dex...'
+    # 7. Dex all JARs into multi-dex via d8
+    Write-Host '[7/9] Running d8 multi-dex...'
     $libs = @(
         "$src\app\LZMA.jar",
         "$src\app\tomlj-1.1.1.jar",
@@ -90,14 +136,14 @@ try {
         "$src\app\jackson-core-asl-1.9.13.jar",
         "$src\app\jackson-mapper-asl-1.9.13.jar"
     )
-    $d8Args = @('--min-api', '26', '--lib', $androidJar, '--output', $dexDir, "$work\app.jar", $classesAndroid) + $libs
+    $d8Args = @('--min-api', '26', '--lib', $androidJar, '--output', $dexDir, "$work\app.jar", $compatJar, $gameOverridesJar, $classesMerged) + $libs
     & $d8 @d8Args
     if ($LASTEXITCODE) { throw 'd8 failed' }
     $dexFiles = Get-ChildItem $dexDir -Filter 'classes*.dex' | Sort-Object Name
     Write-Host ("    Generated {0} dex file(s)" -f $dexFiles.Count)
 
-    # 6. Assemble unaligned APK preserving ZIP_STORED for resources.arsc + add dex & resources
-    Write-Host '[6/7] Assembling APK...'
+    # 8. Assemble unaligned APK preserving ZIP_STORED for resources.arsc + add dex & resources
+    Write-Host '[8/9] Assembling APK...'
     $unaligned = "$work\unaligned.apk"
     python -c @"
 import os, zipfile, glob
@@ -133,8 +179,8 @@ print(f'    Assembled {len(seen)} entries ({added_res} game resources from class
 "@
     if ($LASTEXITCODE) { throw 'APK assembly failed' }
 
-    # 7. Align & sign debug APK
-    Write-Host '[7/7] Aligning & signing APK...'
+    # 9. Align & sign debug APK
+    Write-Host '[9/9] Aligning & signing APK...'
     $aligned = "$work\aligned.apk"
     $finalApk = "$work\GA2-ZXD44-debug.apk"
     & $zipalign -f -p 4 $unaligned $aligned
