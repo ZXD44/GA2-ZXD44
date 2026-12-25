@@ -327,13 +327,13 @@ body.touch-ui.playing:not(.controls-off) #chatDock {
 }
 #controls .pad.actions button b { font: 800 clamp(15px, 3.8vh, 19px)/1 system-ui, sans-serif; }
 #controls .pad.actions button small { font: 700 clamp(7.5px, 1.8vh, 9.5px)/1 system-ui, sans-serif; letter-spacing: .5px; opacity: .82; }
-#controls .act-v { grid-column: 2; grid-row: 1; }
-#controls .act-z { grid-column: 1; grid-row: 2; }
-#controls .act-x { grid-column: 3; grid-row: 2; border-color: #ed2119cc; background: #2a1114d6; }
-#controls .act-c { grid-column: 2; grid-row: 3; border-color: #ffcc14cc; background: #26210ed6; }
-#controls .act-sp {
-  grid-column: 3; grid-row: 1; width: 90%; height: 74%; border-radius: 14px;
-  border-color: #ffcc14aa; background: linear-gradient(135deg, #2b1416dd, #2c240cdd); color: var(--gold);
+#controls .pad.actions button.act-v { grid-column: 2; grid-row: 1; }
+#controls .pad.actions button.act-z { grid-column: 1; grid-row: 2; }
+#controls .pad.actions button.act-x { grid-column: 3; grid-row: 2; border-color: #ed2119e6; background: #2e1014dc; color: #ffdad8; }
+#controls .pad.actions button.act-c { grid-column: 2; grid-row: 3; border-color: #ffcc14e6; background: #2b240cdc; color: #fff3c4; }
+#controls .pad.actions button.act-sp {
+  grid-column: 3; grid-row: 1; width: 92%; height: 68%; border-radius: 14px;
+  border-color: #ffcc14cc; background: linear-gradient(135deg, #3a1216e6, #35290ae6); color: var(--gold);
 }
 #controls button.pressed, #controls button:active {
   background: var(--gold) !important; border-color: #fff !important; color: #0e1017 !important;
