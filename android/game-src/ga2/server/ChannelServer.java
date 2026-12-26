@@ -289,7 +289,7 @@ public final class ChannelServer extends AndroidStages {
         } catch (Exception e) {
             throw new AmpedException(AmpedException.ERR_INVALID_DATA);
         }
-        if (pscd == null || pscd.isPrivately()) throw new AmpedException(AmpedException.ERR_INVALID_DATA);
+        if (pscd == null) throw new AmpedException(AmpedException.ERR_INVALID_DATA);
         byte[] packed = kotori.util.KotoriUtil.compress(pscd);
         int sid = 100000 + (Arrays.hashCode(packed) & 0x0FFFFFFF);
         synchronized (skins) { skins.put(sid, packed); }

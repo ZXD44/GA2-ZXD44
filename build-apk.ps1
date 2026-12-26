@@ -1,4 +1,4 @@
-param([switch]$SkipData)
+param([switch]$SkipData, [switch]$Release)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 Push-Location $root
@@ -198,19 +198,33 @@ print(f'    Assembled {len(seen)} entries ({added_res} game resources, {len(adde
 "@
     if ($LASTEXITCODE) { throw 'APK assembly failed' }
 
-    # 9. Align & sign debug APK
+    # 9. Align & sign APK
     Write-Host '[9/9] Aligning & signing APK...'
     $aligned = "$work\aligned.apk"
-    $finalApk = "$work\GA2-ZXD44-debug.apk"
+    $finalApk = if ($Release) { "$work\GA2-ZXD44-release.apk" } else { "$work\GA2-ZXD44-debug.apk" }
     & $zipalign -f -p 4 $unaligned $aligned
     if ($LASTEXITCODE) { throw 'zipalign failed' }
 
-    $ks = "$work\debug.keystore"
-    if (!(Test-Path $ks)) {
-        keytool -genkeypair -keystore $ks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=GA2-ZXD44,O=Android,C=TH'
-        if ($LASTEXITCODE) { throw 'keytool failed' }
+    if ($Release) {
+        New-Item -ItemType Directory -Force -Path 'local' | Out-Null
+        $ks = 'local\release.keystore'
+        $passFile = 'local\release.keystore.pass'
+        if (!(Test-Path $ks)) {
+            $pass = -join ((48..57 + 65..90 + 97..122) | Get-Random -Count 24 | ForEach-Object { [char]$_ })
+            Set-Content -Path $passFile -Value $pass -NoNewline
+            keytool -genkeypair -keystore $ks -storepass $pass -keypass $pass -alias ga2release -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=GA2-ZXD44,O=Android,C=TH'
+            if ($LASTEXITCODE) { throw 'keytool failed' }
+        }
+        $ksPass = (Get-Content -Path $passFile -Raw).Trim()
+        & $apksigner sign --ks $ks --ks-key-alias ga2release --ks-pass "pass:$ksPass" --key-pass "pass:$ksPass" --out $finalApk $aligned
+    } else {
+        $ks = "$work\debug.keystore"
+        if (!(Test-Path $ks)) {
+            keytool -genkeypair -keystore $ks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=GA2-ZXD44,O=Android,C=TH'
+            if ($LASTEXITCODE) { throw 'keytool failed' }
+        }
+        & $apksigner sign --ks $ks --ks-pass pass:android --key-pass pass:android --out $finalApk $aligned
     }
-    & $apksigner sign --ks $ks --ks-pass pass:android --key-pass pass:android --out $finalApk $aligned
     if ($LASTEXITCODE) { throw 'apksigner sign failed' }
     & $apksigner verify --verbose $finalApk
     if ($LASTEXITCODE) { throw 'apksigner verify failed' }

@@ -11,6 +11,7 @@
 [![FPS](https://img.shields.io/badge/Performance-60--118%20FPS%20(Snapdragon%208%20Gen%203)-FACC15)](docs/ARCHITECTURE.md)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Tailscale%20%2F%20LAN%20TCP-4B5563?logo=tailscale&logoColor=white)](docs/MULTIPLAYER_GUIDE.md)
 [![Assets](https://img.shields.io/badge/Packs-Cloudflare%20R2%20(1.38%20GiB)-F38020?logo=cloudflare&logoColor=white)](android/assets/r2-manifest.json)
+[![Download APK](https://img.shields.io/badge/Download-GitHub%20Releases-22C55E?logo=github&logoColor=white)](https://github.com/ZXD44/GA2-ZXD44/releases/latest)
 
 <br />
 
@@ -30,7 +31,7 @@ Battle voices now decode on a worker thread. See [emulator measurements and limi
 
 ## เปลี่ยนสกินบน Android
 
-เปิดหน้าแก้ไขสกิน แล้วแตะ **โหลดชุด** เพื่อเลือกไฟล์ `.skin2` จากแอป Files เช่น โฟลเดอร์ดาวน์โหลด (สูงสุด 16 MiB) กดย้อนกลับเพื่อยกเลิก ไฟล์ต้นฉบับจะอยู่ที่เดิม เกมยังตรวจสิทธิ์เจ้าของชุดตามรุ่น 66334 ปุ่ม **บันทึก** ใช้หน้าบันทึกเดิมของเกม
+เปิดหน้าแก้ไขสกิน แล้วแตะ **โหลดชุด** เพื่อเลือกไฟล์ `.skin2` จากแอป Files เช่น โฟลเดอร์ดาวน์โหลด (สูงสุด 16 MiB) กดย้อนกลับเพื่อยกเลิก ไฟล์ต้นฉบับจะอยู่ที่เดิม ตัวแอปตรวจโครงสร้างไฟล์ `.skin2` และปลดล็อกสิทธิ์ผู้สร้างให้อัตโนมัติ พร้อมบันทึกเข้าคลังสกินและสวมใส่ถาวรเมื่อออกจากหน้าแก้ไขสกิน (ไม่หลุดเมื่อเปลี่ยนอุปกรณ์) ปุ่ม **บันทึก** ใช้ส่งออกไฟล์ `.skin2` ได้ทันที
 
 เครื่องมือเลือกพื้นที่และเทสีอยู่แถวบน ส่วนปรับสีอยู่แถวล่าง ภาพใหม่จะเริ่มที่ระดับซูมที่พอดีกรอบเท่าที่เกมรองรับ
 

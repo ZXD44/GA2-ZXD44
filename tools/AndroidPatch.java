@@ -221,6 +221,22 @@ public final class AndroidPatch {
                             "{ if (ga2.client.ui.SkinPicker.hasFile()) ga2.client.ui.SkinPicker.enter(skineditmenu); }");
                     hits[0]++;
                 }
+                if (clsName.equals("ga2.stage.ui.MyRoomStagePanel$ExitSkinEditListener")) {
+                    cc.getDeclaredMethod("actionPerformed").instrument(new ExprEditor() {
+                        public void edit(MethodCall call) throws CannotCompileException {
+                            if (call.getMethodName().equals("tryonSkin")) {
+                                call.replace("{ if (!ga2.client.ui.SkinPicker.equip(this.this$0.con, $1)) {"
+                                        + " $proceed($$); ga2.client.ui.SkinPicker.setTryon(this.this$0.con.getUserData().info, $1); }"
+                                        + " if (this.this$0.intro != null) this.this$0.intro.setPreview(this.this$0.con.getUserData().info); }");
+                            }
+                        }
+                    });
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.laf.amped2.CharaPreviewPanel")) {
+                    cc.getDeclaredMethod("setUserInfo").insertAfter("{ ga2.client.ui.SkinPicker.applyTryon(this, $1); }");
+                    hits[0]++;
+                }
                 if (clsName.equals("ga2.client.ui.SkinEditScene$TopMenu")) {
                     cc.getDeclaredMethod("saveSkin").setBody(
                             "{ ga2.client.ui.SkinPicker.save(buildPlayerSkinData(), this.this$0.extraskin); }");
@@ -241,6 +257,10 @@ public final class AndroidPatch {
                                 call.replace("{ try { $_ = $proceed(); } finally { $0.close(); } }");
                             else if (call.getMethodName().equals("uncompress"))
                                 call.replace("{ $_ = kotori.util.KotoriUtil.uncompressUntrusted($1); }");
+                            else if (call.getClassName().equals("ga2.data.PlayerSkinCipherData") && call.getMethodName().equals("createruid"))
+                                call.replace("{ $_ = this.this$0.ui.useridhash; }");
+                            else if (call.getClassName().equals("ga2.data.PlayerSkinCipherData") && call.getMethodName().equals("extraskin"))
+                                call.replace("{ $_ = false; }");
                         }
                     });
                     hits[0]++;

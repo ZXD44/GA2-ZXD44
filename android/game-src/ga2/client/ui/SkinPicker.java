@@ -13,6 +13,7 @@ import ga2.data.PlayerSkinCipherData;
 import kotori.kwt.Container;
 import kotori.kwt.KWTManager;
 import kotori.kwt.event.ActionEvent;
+import kotori.kwt.event.TimerEvent;
 
 public final class SkinPicker {
     private static final int REQUEST = 6633;
@@ -25,6 +26,8 @@ public final class SkinPicker {
     private static volatile Activity host;
     private static SkinEditScene.TopMenu pending;
     private static volatile Runnable result;
+    private static volatile int tryonUid;
+    private static volatile PlayerSkinCipherData tryonSkin;
 
     public static void attach(Activity a) { host = a; }
     public static void detach(Activity a) {
@@ -36,6 +39,7 @@ public final class SkinPicker {
             titleButton = null;
             export = null;
             result = null;
+            tryonSkin = null;
         }
     }
 
@@ -216,6 +220,44 @@ public final class SkinPicker {
         }
     }
 
+    public static boolean equip(ga2.stage.StageConnector con, PlayerSkinCipherData skin) {
+        if (con == null || skin == null) return false;
+        try {
+            ga2.client.GetAmped2 app = ga2.client.GetAmped2.getAmped2();
+            if (app == null) return false;
+            byte[] raw = ga2.client.SkinAutoSave.skinFileBytes(skin);
+            Object res = app.command("write_mydata", raw);
+            if (res == null) return false;
+            app.updateUserData(res);
+            if (con != app.getStageConnector()) con.updateUserData(res);
+            ga2.data.UserInfo ui = app.getUserInfo();
+            if (ui != null && con.getPlayer() != null) {
+                con.sendToServer(ga2.stage.event.BasicAmpedEvent.create(con.getPlayer().getID(), 110, ui));
+            }
+            tryonSkin = null;
+            return true;
+        } catch (Throwable t) {
+            android.util.Log.w("SkinPicker", "equip skin failed, falling back to tryon: " + t);
+            return false;
+        }
+    }
+
+    public static void setTryon(ga2.data.UserInfo ui, PlayerSkinCipherData skin) {
+        if (ui != null) { tryonUid = ui.useridhash; tryonSkin = skin; }
+    }
+
+    public static void applyTryon(ga2.laf.amped2.CharaPreviewPanel panel, ga2.data.UserInfo ui) {
+        PlayerSkinCipherData skin = tryonSkin;
+        if (panel == null || ui == null || skin == null || ui.skin != 0 || ui.useridhash != tryonUid) return;
+        ga2.data.UserInfo copy = panel.getUserInfo();
+        if (copy == null) return;
+        copy.body = (short) skin.bodyid();
+        copy.face = (short) skin.faceid();
+        copy.head = (short) skin.headid();
+        copy.deco = (short) skin.decoid();
+        panel.setSkin(skin);
+    }
+
     public static short equippedAccessory(SkinEditScene scene) {
         if (scene.set.skineditequipaccsenabled && scene.ui.accs != 0) {
             for (ga2.data.UserItems.Item item : scene.items.getEquipableListEditable(scene.ui, 5, true))
@@ -230,14 +272,15 @@ public final class SkinPicker {
             if (menu != null && menu.cnt.isVisible() && menu.cnt.getKWTManager() != null) {
                 if (!opening) {
                     opening = true;
-                    menu.openSkin();
+                    KWTManager.getEventQueue().postEvent(new TimerEvent(e -> menu.openSkin(), 0, null));
                 }
             } else enter(titleButton);
         } else opening = false;
         Runnable task = result;
         if (task != null) {
             result = null;
-            task.run();
+            // Run on KWT EventDispatchThread so modal dialogs inside loadSkinFile do not deadlock GA2-Main.
+            KWTManager.getEventQueue().postEvent(new TimerEvent(e -> task.run(), 0, null));
         }
     }
     private static boolean opening;
