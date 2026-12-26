@@ -829,6 +829,10 @@ public final class GLAndroid {
 
     public static void n_kglTextureStage(int s) {}
     public static int n_kglGetTextureStageState(int pname) {
+        if (pname == 4096 || pname == 4097) {
+            TexEntry t = textures.get(boundTex);
+            return t == null ? 0 : (pname == 4096 ? t.w : t.h);
+        }
         if (pname == 10241) return texMin;
         if (pname == 10240) return texMag;
         if (pname == 10242) return texWrapS;
@@ -885,6 +889,8 @@ public final class GLAndroid {
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR);
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR);
         t.w = w; t.h = h; t.loaded = true;
+        // AbstractTexture queries level zero and may upload subimages immediately.
+        boundTex = texid;
         GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, 0);
         gGlTex = -1;
     }

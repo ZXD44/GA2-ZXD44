@@ -8,6 +8,9 @@ import ga2.android.AndroidPaths;
 import java.io.File;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /** Native Android audio manager: MediaPlayer for OGG BGM, AudioTrack pool for PCM SFX. */
 public class AndroidAudioManager extends AudioManager implements AudioConstants {
@@ -16,7 +19,12 @@ public class AndroidAudioManager extends AudioManager implements AudioConstants 
 
     private final KDJAndroidContext kdj = new KDJAndroidContext();
     private final Sound kdjsound = new Sound(kdj, 0L);
-    private float masterVol = 1.0f;
+    private volatile float masterVol = 1.0f;
+    // AudioTrack construction, writes and release can block on the audio service.
+    // Keep the newest effects during bursts without ever blocking the game loop.
+    private final ThreadPoolExecutor effects = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
+            new ArrayBlockingQueue<>(MAX_TRACKS), r -> new Thread(r, "GA2-SFX"),
+            new ThreadPoolExecutor.DiscardOldestPolicy());
     private final ArrayDeque<AudioTrack> activeTracks = new ArrayDeque<>();
 
     @Override
@@ -169,7 +177,7 @@ public class AndroidAudioManager extends AudioManager implements AudioConstants 
         private final int sampleRate;
         private final int channelMask;
         private final int encoding;
-        private float voiceVol = 1.0f;
+        private volatile float voiceVol = 1.0f;
 
         ClipAndroidContext(SoundSource ss) {
             if (ss != null && ss.wave != null && ss.wave.limit() > 0) {
@@ -196,8 +204,15 @@ public class AndroidAudioManager extends AudioManager implements AudioConstants 
         @Override
         protected boolean play(Sound s, boolean loop) {
             if (pcm == null || pcm.length == 0) return false;
+            float gain = voiceVol * masterVol;
+            effects.execute(() -> playClip(loop, gain));
+            return true;
+        }
+
+        private void playClip(boolean loop, float gain) {
+            AudioTrack track = null;
             try {
-                AudioTrack track = new AudioTrack.Builder()
+                track = new AudioTrack.Builder()
                         .setAudioAttributes(new AudioAttributes.Builder()
                                 .setUsage(AudioAttributes.USAGE_GAME)
                                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -210,19 +225,21 @@ public class AndroidAudioManager extends AudioManager implements AudioConstants 
                         .setTransferMode(AudioTrack.MODE_STATIC)
                         .setBufferSizeInBytes(pcm.length)
                         .build();
-                track.write(pcm, 0, pcm.length);
-                float v = Math.max(0f, Math.min(1f, voiceVol * masterVol));
+                if (track.write(pcm, 0, pcm.length) != pcm.length) return;
+                float v = Math.max(0f, Math.min(1f, gain));
                 track.setVolume(v);
                 if (loop) {
                     int frameSize = (channelMask == AudioFormat.CHANNEL_OUT_STEREO ? 2 : 1)
                             * (encoding == AudioFormat.ENCODING_PCM_8BIT ? 1 : 2);
                     track.setLoopPoints(0, pcm.length / Math.max(1, frameSize), -1);
                 }
-                registerTrack(track);
                 track.play();
-                return true;
-            } catch (Throwable t) {
-                return false;
+                registerTrack(track);
+                track = null;
+            } catch (RuntimeException e) {
+                android.util.Log.w("GA2-SFX", "Could not play effect", e);
+            } finally {
+                if (track != null) track.release();
             }
         }
 

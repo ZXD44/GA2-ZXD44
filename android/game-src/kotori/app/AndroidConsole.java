@@ -14,7 +14,10 @@ import android.view.SurfaceView;
 
 import java.io.File;
 import java.util.ArrayDeque;
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import kotori.gfx.GLAndroid;
 import kotori.gfx.GLFunction;
@@ -53,13 +56,19 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
     private Controller[] ctrls = new Controller[0];
 
     private final ArrayDeque<int[]> mouseQueue = new ArrayDeque<>();
-    private final HashSet<Integer> keys = new HashSet<>();
+    private final Set<Integer> hwKeys = ConcurrentHashMap.newKeySet();
+    private final HashMap<Integer, Integer> vKeyCounts = new HashMap<>();
     private volatile int mouseX;
     private volatile int mouseY;
     private volatile int modifiers;
+    private int downX;
+    private int downY;
+    private volatile boolean keyboardRequested;
+    private volatile boolean pendingClearFocus;
+    private volatile int pendingBlurChatTicks;
     private long fpsWindowNs;
     private int fpsFrames;
-    private long profSwapNs;
+    private long profSwapNs, lastFrameNs, maxFrameNs;
 
     public void attachSurfaceView(SurfaceView sv, Runnable showKb, Runnable hideKb) {
         this.onShowKeyboard = showKb;
@@ -184,6 +193,13 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
 
     @Override
     public void update() {
+        if (pendingClearFocus) {
+            pendingClearFocus = false;
+            pendingBlurChatTicks = 0;
+            clearTextInputFocus(false);
+        } else if (pendingBlurChatTicks > 0 && --pendingBlurChatTicks == 0) {
+            clearTextInputFocus(true);
+        }
         int[] ev;
         synchronized (mouseQueue) {
             ev = mouseQueue.pollFirst();
@@ -192,7 +208,67 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
             mouseX = ev[0];
             mouseY = ev[1];
             modifiers = (modifiers & ~64) | (ev[2] != 0 ? 64 : 0);
+            if (ev[3] == 2) {
+                int dx = ev[0] - downX;
+                int dy = ev[1] - downY;
+                boolean isTap = (dx * dx + dy * dy) <= (24 * 24);
+                boolean hitText = isTap && isTextInputAt(ev[0], ev[1]);
+                if (hitText) {
+                    pendingBlurChatTicks = 0;
+                    keyboardRequested = true;
+                    if (onShowKeyboard != null) onShowKeyboard.run();
+                } else {
+                    // Blur any active TextInput (even if IME was already hidden) so caret stops blinking
+                    clearTextInputFocus(false);
+                    if (keyboardRequested) {
+                        keyboardRequested = false;
+                        if (onHideKeyboard != null) onHideKeyboard.run();
+                    }
+                }
+            }
         }
+    }
+
+    private void clearTextInputFocus(boolean chatOnly) {
+        try {
+            ga2.client.GetAmped2 app = ga2.client.GetAmped2.getAmped2();
+            if (app == null) return;
+            kotori.kwt.KWTManager kwt = app.getKWTManager();
+            if (kwt == null) return;
+            kotori.kwt.Component focused = kwt.getFocusedComponent();
+            if (!(focused instanceof kotori.kwt.TextInput)) return;
+            if (chatOnly) {
+                kotori.kwt.Container.Entry e = focused.getEntry();
+                if (e == null || !"chatinput".equals(e.getName())) return;
+            }
+            kotori.kwt.Container root = kwt.getRootContainer();
+            if (!kwt.isFrontEnabled() && root != null) {
+                root.requestFocus();
+            } else if (kwt.frontofdialog instanceof kotori.kwt.Container) {
+                ((kotori.kwt.Container) kwt.frontofdialog).requestFocus();
+            }
+            if (keyboardRequested) {
+                keyboardRequested = false;
+                if (onHideKeyboard != null) onHideKeyboard.run();
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private static boolean isTextInputAt(int gx, int gy) {
+        try {
+            ga2.client.GetAmped2 app = ga2.client.GetAmped2.getAmped2();
+            if (app == null) return false;
+            kotori.kwt.KWTManager kwt = app.getKWTManager();
+            if (kwt == null) return false;
+            kotori.kwt.Component hit = kwt.pickComponent(gx, gy);
+            return hit instanceof kotori.kwt.TextInput;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public void notifyKeyboardHidden() {
+        keyboardRequested = false;
     }
 
     public void onTouch(MotionEvent e) {
@@ -215,6 +291,8 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
         int action = e.getActionMasked();
         synchronized (mouseQueue) {
             if (action == MotionEvent.ACTION_DOWN) {
+                downX = gx;
+                downY = gy;
                 mouseQueue.addLast(new int[]{gx, gy, 1, 0});
             } else if (action == MotionEvent.ACTION_MOVE) {
                 // Coalesce consecutive ACTION_MOVE events to prevent input lag at 120-240Hz touch sampling
@@ -225,20 +303,65 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
                 } else {
                     mouseQueue.addLast(new int[]{gx, gy, 1, 1});
                 }
-            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            } else if (action == MotionEvent.ACTION_UP) {
                 mouseQueue.addLast(new int[]{gx, gy, 0, 2});
+            } else if (action == MotionEvent.ACTION_CANCEL) {
+                mouseQueue.addLast(new int[]{gx, gy, 0, 3});
             }
         }
     }
 
     public void injectKey(int vkCode, char ch, boolean down) {
         if (down) {
-            if (vkCode != 0) keys.add(vkCode);
+            if (vkCode != 0) hwKeys.add(vkCode);
             postEvent(new KeyEvent(401, modifiers, vkCode, ch));
             if (ch != 0) postEvent(new KeyEvent(400, modifiers, vkCode, ch));
         } else {
-            if (vkCode != 0) keys.remove(vkCode);
+            if (vkCode != 0) hwKeys.remove(vkCode);
             postEvent(new KeyEvent(402, modifiers, vkCode, ch));
+            // Wait a few ticks so KWT delivers Enter to chatinput before clearing its focus
+            if (vkCode == 10) pendingBlurChatTicks = 10;
+        }
+    }
+
+    public void setVirtualKey(int vkCode, boolean down) {
+        if (vkCode == 0) return;
+        if (down) pendingClearFocus = true;
+        boolean emit = false;
+        synchronized (vKeyCounts) {
+            int cur = vKeyCounts.getOrDefault(vkCode, 0);
+            if (down) {
+                vKeyCounts.put(vkCode, cur + 1);
+                emit = (cur == 0);
+            } else if (cur <= 1) {
+                if (cur > 0) {
+                    vKeyCounts.remove(vkCode);
+                    emit = true;
+                }
+            } else {
+                vKeyCounts.put(vkCode, cur - 1);
+            }
+        }
+        if (emit && !hwKeys.contains(vkCode)) {
+            postEvent(new KeyEvent(down ? 401 : 402, modifiers, vkCode, (char) 0));
+        }
+    }
+
+    public void clearVirtualKeys() {
+        int[] toRelease;
+        synchronized (vKeyCounts) {
+            if (vKeyCounts.isEmpty()) return;
+            toRelease = new int[vKeyCounts.size()];
+            int i = 0;
+            for (Map.Entry<Integer, Integer> e : vKeyCounts.entrySet()) {
+                toRelease[i++] = e.getKey();
+            }
+            vKeyCounts.clear();
+        }
+        for (int vk : toRelease) {
+            if (!hwKeys.contains(vk)) {
+                postEvent(new KeyEvent(402, modifiers, vk, (char) 0));
+            }
         }
     }
 
@@ -353,7 +476,10 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
 
     @Override
     public boolean isKeyPressed(int key) {
-        return keys.contains(key);
+        if (hwKeys.contains(key)) return true;
+        synchronized (vKeyCounts) {
+            return vKeyCounts.getOrDefault(key, 0) > 0;
+        }
     }
 
     @Override
@@ -369,8 +495,12 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
 
     @Override
     public void enableInputMethods(boolean b) {
-        Runnable r = b ? onShowKeyboard : onHideKeyboard;
-        if (r != null) r.run();
+        // Ignore programmatic enableInputMethods(true) (e.g. TitleScene/chat auto-focus);
+        // soft keyboard opens only when the user actually taps a KWT TextInput.
+        if (!b && keyboardRequested) {
+            keyboardRequested = false;
+            if (onHideKeyboard != null) onHideKeyboard.run();
+        }
     }
 
     @Override
@@ -506,11 +636,14 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
     @Override
     public void swapBuffers() {
         if (eglDisplay == EGL14.EGL_NO_DISPLAY || eglSurface == EGL14.EGL_NO_SURFACE) return;
+        ga2.client.ui.SkinPicker.dispatch();
         GLAndroid.present(surfaceW, surfaceH);
         long st0 = System.nanoTime();
         EGL14.eglSwapBuffers(eglDisplay, eglSurface);
         profSwapNs += (System.nanoTime() - st0);
         long now = System.nanoTime();
+        if (lastFrameNs != 0) maxFrameNs = Math.max(maxFrameNs, now - lastFrameNs);
+        lastFrameNs = now;
         if (fpsWindowNs == 0L) {
             fpsWindowNs = now;
             fpsFrames = 0;
@@ -520,9 +653,10 @@ public class AndroidConsole extends Console implements SurfaceHolder.Callback {
         if (elapsed >= 2_000_000_000L) {
             float fps = (fpsFrames * 1_000_000_000f) / elapsed;
             float invF = 1f / (fpsFrames * 1_000_000f);
-            Log.i(TAG, String.format("FPS=%.1f draws/f=%d draw=%.2fms pres=%.2fms swap=%.2fms",
+            Log.i(TAG, String.format("FPS=%.1f draws/f=%d draw=%.2fms pres=%.2fms swap=%.2fms maxFrame=%.1fms",
                     fps, GLAndroid.profDraws / fpsFrames,
-                    GLAndroid.profDrawNs * invF, GLAndroid.profPresentNs * invF, profSwapNs * invF));
+                    GLAndroid.profDrawNs * invF, GLAndroid.profPresentNs * invF, profSwapNs * invF, maxFrameNs / 1e6));
+            maxFrameNs = 0;
             GLAndroid.profDraws = 0;
             GLAndroid.profDrawNs = 0;
             GLAndroid.profPresentNs = 0;

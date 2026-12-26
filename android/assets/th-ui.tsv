@@ -1,0 +1,2155 @@
+$alchemy.label.charge	เติมพลัง
+$alchemy.label.core	แกนเครื่องประดับ
+$alchemy.label.force	พลังสังเคราะห์ที่ใช้
+$alchemy.label.items	วัสดุที่มี
+$alchemy.label.notice	เลือกแกนเครื่องประดับ
+$alchemy.label.rate	โอกาสสำเร็จ
+$alchemy.label.reset	ทำใหม่
+$alchemy.skillcard.samelevel.card	เลือกการ์ดสกิลระดับเดียวกัน 2 ใบแล้ว
+$alchemy.skillcard.samelevel.material	นำวัสดุมอบสกิลระดับเดียวกันออกแล้ว
+$alchemy.title	สังเคราะห์เครื่องประดับ
+$alchemy.title.result	ผลการสังเคราะห์
+$arcade.equip.label.accs	เครื่องประดับ
+$arcade.result.label.bonus	โบนัส
+$arcade.result.label.clearbonus	โบนัสผ่านด่าน
+$arcade.result.label.combo	คอมโบ
+$arcade.result.label.combobonus	โบนัสคอมโบ
+$arcade.result.label.continue	เล่นต่อ
+$arcade.result.label.continuebonus	โบนัสเล่นต่อ
+$arcade.result.label.destructionbonus	โบนัสทำลาย
+$arcade.result.label.destructionrate	อัตราทำลาย
+$arcade.result.label.miss	พลาด
+$arcade.result.label.num	จำนวน
+$arcade.result.label.perfectbonus	โบนัสสมบูรณ์แบบ
+$arcade.result.label.score	คะแนน
+$arcade.result.label.stage	ด่าน
+$arcade.result.label.time	เวลา
+$arcade.result.label.timebonus	โบนัสเวลา
+$arcade.result.label.total	รวม
+$arcade.result.label.totalscore	คะแนนรวม
+$arcade.result.label.version	รุ่น 1.0
+$arcadeselect.guard0.desc	กดปุ่มเดียวกับที่คู่ต่อสู้ใช้โจมตีเพื่อป้องกัน
+$arcadeselect.guard0.name	ป้องกันอัตโนมัติ
+$arcadeselect.guard1.desc	กด X+C เพื่อป้องกัน
+$arcadeselect.guard1.name	ป้องกันเอง
+$arcadeselect.mode0.desc	กลุ่มลึกลับ [วาลชาร์ก] วางแผน#/ทำลายนครลอยฟ้าวิงดอม! เหล่าผู้พิทักษ์#/ต้องหยุดพวกมันด้วยความช่วยเหลือ#/จากนักวิทยาศาสตร์อัจฉริยะ ดร.ไดเปอร์
+$arcadeselect.mode0.name	ง่าย
+$arcadeselect.mode1.desc	กองกำลัง [เมกะฟอร์ซ] แห่งวิงดอม#/กำลังต่อสู้กับกลุ่มลึกลับ [วาลชาร์ก]#/ที่อยู่เบื้องหลังการโจมตีและอาชญากรรม#/ที่ทวีความรุนแรงทั่วเมือง
+$arcadeselect.mode1.name	ปกติ
+$arcadeselect.mode2.desc	สัตว์ประหลาดบุกโจมตี#/ชานเมืองวิงดอม! ชาวเมืองแตกตื่น#/ช่วย [เมกะฟอร์ซ] ปกป้องทุกคน#/และขับไล่พวกมันออกไป!
+$arcadeselect.mode2.name	ยาก
+$arcadeselect.title1	เลือกระดับความยาก
+$arcadeselect.title2	เลือกตัวละคร
+$automatch.confirm.disable	การจับคู่อัตโนมัติถูกยกเลิก
+$automatch.confirm.matching	การจับคู่อัตโนมัติประสบความสำเร็จคุณไม่สามารถย้ายได้
+$automatch.confirm.movelobby	ผู้เข้าแข่งขันจะถูกยกเลิกเนื่องจากไม่มีผู้เข้าร่วมที่เข้าคู่กันทั้งหมด
+$automatch.confirm.rndstage	การเลือกเวทีอื่นจะเป็นการยกเลิกการกระทำนี้ดำเนินการหรือไม่?
+$automatch.entry.button.hero	ก่อน
+$automatch.entry.confirm	การลงทะเบียนของคุณจะถูกยกเลิก
+$automatch.entry.label.battle	ชก
+$automatch.entry.label.beginner	จับคู่ให้ตรงกัน
+$automatch.entry.label.entry	กางเกงขาสั้น:
+$automatch.entry.label.hero	จับคู่แบบเฮโร
+$automatch.entry.label.stage	การเลือกบนเวที
+$automatch.entry.title	รายการทัวร์นาเมนต์อัตโนมัติ
+$autosetitem.bonus.confirm.add	เพิ่มโบนัส [%s] ไหม?
+$autosetitem.bonus.confirm.remove	นำ [%s] ออกจากโบนัสไหม?
+$autosetitem.bonus.desc	เลือกไอเทมโบนัสที่ต้องการ
+$autosetitem.bonus.desc.ok	รับโบนัสที่เลือกได้แล้ว
+$autosetitem.bonus.desc.select	เลือกได้อีก %d ชิ้น
+$autosetitem.confirm.add	เพิ่ม [%s] เข้าชุดไหม?
+$autosetitem.confirm.remove	นำ [%s] ออกจากชุดไหม?
+$autosetitem.desc	เลือกไอเทมที่ต้องการ
+$autosetitem.desc.ok	เมื่อเลือกเสร็จให้กดซื้อ
+$autosetitem.desc.select	เลือกได้ %d ชิ้น
+$autosetitem.info.add	เลือกเพิ่มไม่ได้แล้ว
+$bingo.elected.label.title	รายการหมายเลข
+$bingo.mail.message	บริการจดหมาย BINGO: %s
+$bingo.mail.message1	คุณมีของเหล่านี้มากเกินไปในคลังของคุณ.
+$bingo.mail.notice	รายการนี้ถูกส่งมาทางอีเมลเพราะว่ารายการของคุณเต็มแล้ว
+$bingo.prizelist.label.number	เวลา
+$bingo.prizelist.label.prize	รางวัล
+$bingo.prizelist.label.title	รายการรางวัล
+$blacksmith.charge.label.counter	การเมานท์: 
+$blacksmith.charge.label.note	เพื่อชาร์จปริมาณนั้นคุณจะต้องใช้วัสดุทางด้านขวา
+$blacksmith.charge.label.title	ผลรวมทักษะการชาร์จ
+$blacksmith.format.charge	%d / %3d ถึง %d / %3d
+$blacksmith.format.max	มากที่สุด:%d
+$blacksmith.info.accslimit	จำนวนเครื่องช่วยหายใจที่สามารถเพิ่มทักษะนี้เกินขีดจำกัด
+$blacksmith.label.accs	อุปกรณ์สำหรับติดตั้ง
+$blacksmith.label.category0	ความเสียหาย
+$blacksmith.label.category1	ป้องกัน
+$blacksmith.label.category2	สนับสนุน
+$blacksmith.label.nonskill	ไม่มี
+$blacksmith.label.popup	นี่โอเคไหม?
+$blacksmith.label.put	เพิ่ม
+$blacksmith.label.title	แบฟ็อนแบล็คสมิธ
+$blacksmith.limit.label.counter	จำกัดการเปิด: 
+$blacksmith.limit.label.note	เพื่อเพิ่มปริมาณนั้นคุณจะต้องใช้วัสดุทางด้านขวา
+$blacksmith.limit.label.title	จำกัดความสามารถการเปิด
+$calendar.comebacktime.mail.message1	ของขวัญต้อนรับกลับ %s
+$calendar.comebacktime.mail.message2	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.comebacktime.mail.notice	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.desc.comeback.present	ยินดีต้อนรับกลับ! คุณได้รับของขวัญ
+$calendar.desc.login.present	รับของขวัญล็อกอินวันที่ %d / %d แล้ว
+$calendar.desc.logintime	เล่นครบ %d ชม. %d นาที %d วินาที เพื่อสุ่มรับไอเทม
+$calendar.label.adminmessage	ประกาศ
+$calendar.label.calendarpoint	แต้มปฏิทิน
+$calendar.label.comeback.present	โบนัสต้อนรับกลับ
+$calendar.label.continuouslogin	ล็อกอินต่อเนื่อง %d วัน!
+$calendar.label.date	วันที่ %d
+$calendar.label.fri	ศ.
+$calendar.label.getitem0	สะสมแต้มรับไอเทม!
+$calendar.label.getitem1	อีก %d แต้ม#/รับไอเทม!
+$calendar.label.getitem2	โอกาสรับไอเทม!
+$calendar.label.info.login.present	%d / %d ของขวัญล็อกอิน
+$calendar.label.login.present	ของขวัญล็อกอิน
+$calendar.label.login.timer	โบนัสเวลาเล่น
+$calendar.label.mon	จ.
+$calendar.label.next.getitem	รับไอเทมถัดไปใน
+$calendar.label.next.time	___%d ชม. %d นาที %d วินาที
+$calendar.label.point	แต้ม
+$calendar.label.sat	ส.
+$calendar.label.sun	อา.
+$calendar.label.thu	พฤ.
+$calendar.label.today	วันนี้
+$calendar.label.tue	อ.
+$calendar.label.wed	พ.
+$calendar.label.year	ปี %d
+$calendar.loginpresent.mail.message1	ของขวัญล็อกอิน %s
+$calendar.loginpresent.mail.message2	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.loginpresent.mail.notice	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.logintime.mail.message1	ของขวัญเวลาเล่น %s
+$calendar.logintime.mail.message2	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.logintime.mail.notice	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.point.mail.message1	ไอเทมแลกแต้ม %s
+$calendar.point.mail.message2	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendar.point.mail.notice	ไอเทมเต็ม ส่งให้ทางจดหมายแล้ว
+$calendarpoint.confirm.getitem	ใช้ %d แต้มแลกไอเทมไหม?
+$calendarpoint.confirm.lack	แต้มไม่พอ
+$calendarpoint.desc.getitem	* สุ่มรับไอเทมได้
+$calendarpoint.label.costpoint	รางวัล %d แต้ม
+$calendarpoint.label.havenum	แต้มปฏิทิน
+$calendarpoint.title	แลกแต้ม
+$challenge.confirm.giveup	ยอมแพ้ไหม?
+$challenge.confirm.giveup_tutorial	ออกจากบทฝึก#/แล้วกลับไปหน้า#/สร้างตัวละครไหม?
+$challenge.confirm.skip_tutorial	ใช้ตัวละครนี้ไหม?
+$challenge.confirm.titleback_tutorial	จบบทฝึกแล้วกลับหน้าหลักไหม?
+$challenge.confirm.tutorial.accs	ต้องใส่เครื่องประดับก่อนฝึก#/ใส่ตอนนี้ไหม?
+$challenge.confirm.tutorial.accsnotec	ต้องใช้เครื่องประดับที่มีสกิล#/เปลี่ยนอุปกรณ์ตอนนี้ไหม?
+$challenge.confirm.tutorial.guard.auto	บทฝึกนี้ต้องใช้โหมดป้องกันอัตโนมัติ
+$challenge.confirm.tutorial.guard.manual	บทฝึกนี้ต้องใช้โหมดป้องกันเอง
+$challenge.help.giveup_tutorial	กลับไปยังการสร้างตัวละคร
+$challenge.help.skip_tutorial	ข้ามการสอน
+$challenge.help.titleback_tutorial	กลับไปที่หน้าจอชื่อเรื่อง
+$challenge.label.bestscore	คะแนนสูงสุด:
+$challenge.label.difficulty	ปัญหา:
+$challenge.label.retry	คุณอยากลองอีกครั้งไหม?
+$challenge.label.target	เป้าหมาย
+$challenge.result.life	แต้มชีวิต
+$challenge.result.tech	โบนัสเทคนิค
+$challenge.result.time	แต้มเวลา
+$challenge.result.total	รวม
+$challenge.timer	เวลาคงที่
+$challenge.title1	ข้อท้าทายในการออกกำลังกาย
+$challenge.title2	ข้อท้าทายในการสู้รบ
+$challenge.title3	ฝึกซ้อม
+$charamake.btn.ok	ตกลง
+$charamake.combobox.country	กรุณาเลือกประเทศ
+$charamake.confirm.make	สร้างตัวละคร#/เลยไหม?
+$charamake.error.dupname	ชื่อนี้มีคนใช้แล้ว#/กรุณาเลือก#/ชื่อใหม่#/อีกครั้ง
+$charamake.error.nochara	เลือกตัวละครที่จะใช้
+$charamake.error.nocountry	ยังไม่ได้เลือกประเทศ กรุณาเลือกประเทศ
+$charamake.error.noname	กรอกชื่อของคุณ
+$charamake.error.shortname	ใช้ได้ไม่เกิน 10 ตัวอักษร
+$charamake.label.def	ป้องกัน
+$charamake.label.jmp	กระโดด
+$charamake.label.name	ชื่อของคุณ
+$charamake.label.spd	ความเร็ว
+$charamake.label.str	พลัง
+$charamake.label.style	เลือกสไตล์
+$charamake.label.tec	เทคนิค
+$charamake.skin.combobox.noequip	ไม่สวม
+$charamake.skin.desc	เลือกสกินที่ต้องการ 3 ชุด
+$charamake.skin.label.num	เลือกได้อีก 
+$charamake.skin.label.preview	ดูตัวอย่าง
+$charamake.skin.title	เลือกสกิน
+$charamake.title	สร้างตัวละครใหม่
+$chatinfo.info.black.over	#yไม่สามารถเพิ่มข้อมูล  %s  เพราะบัญชีดำของคุณเต็มแล้ว
+$chatinfo.info.black_added	#yลงทะเบียนแล้ว %s ไปแบล็คลิสต์
+$chatinfo.info.black_removed	#yลบแล้ว %s จากแบล็คลิสต์
+$chatinfo.info.derestrict_gamechat	#yการเจรจาต่อสู้ได้ในขณะนี้. 
+$chatinfo.info.derestrict_login	#yคุณล็อคอินได้แล้ว
+$chatinfo.info.derestrict_loungechat	#yลอจแชตพร้อมคุยแล้ว
+$chatinfo.info.derestrict_mail	#yส่งอีเมลได้ในขณะนี้
+$chatinfo.info.derestrict_matchchat	#yพูดคุยห้องที่เข้าคู่กับตอนนี้มี
+$chatinfo.info.derestrict_myroomchat	#yแชตห้องของฉันใช้ได้แล้ว
+$chatinfo.info.derestrict_oriskin	#yการใช้สกินใช้ได้แล้ว
+$chatinfo.info.derestrict_roomentry	#yเปิดห้องเกมได้ในขณะนี้
+$chatinfo.info.derestrict_skinbbs	#yอัปโหลดสกินไปที่สกิน
+$chatinfo.info.derestrict_trade	#yการค้าถูกเพิกถอน.
+$chatinfo.info.derestrict_voicechat	#yระบบเสียงพร้อมใช้งานแล้ว
+$chatinfo.info.derestrict_writingtobbs	#yขณะนี้มี BB โพสต์อยู่
+$chatinfo.info.friend.over	#yไม่สามารถเพิ่มข้อมูล  %s  เพราะรายชื่อเพื่อนของเธอเต็มแล้ว
+$chatinfo.info.friend_added	#yมาเป็นเพื่อนกับ %s!
+$chatinfo.info.friend_invited	#yผู้ได้รับเชิญ %s เป็นเพื่อนกัน
+$chatinfo.info.friend_invited.over	#yไม่สามารถส่งสิ่งที่เพื่อนร้องขอไป  %s  เพราะรายชื่อเพื่อนของเธอเต็มแล้ว
+$chatinfo.info.friend_rejected	#yการลงทะเบียนเพื่อนถูกปฏิเสธโดย %s.
+$chatinfo.info.friend_removed	#yลบแล้ว %s จากรายชื่อเพื่อน
+$chatinfo.info.game_invited	#yผู้ได้รับเชิญ %s ไปเล่นเกม
+$chatinfo.info.goto_otherguild	#yไม่สามารถย้ายไปห้องกิลด์ที่คุณไม่ได้สังกัดอยู่
+$chatinfo.info.goto_rejected	#yไม่สามารถย้ายไปยังสถานที่ %s ใช่
+$chatinfo.info.guild_invited	#yเชิญ %s เข้ากิลด์แล้ว
+$chatinfo.info.guild_joined	#y%s เข้ากิลด์แล้ว!
+$chatinfo.info.guild_joined_me	#yเข้าร่วมกิลด์ %s แล้ว!
+$chatinfo.info.guild_removed	#yออกจากกิลด์แล้ว
+$chatinfo.info.non_replyable	#y%s ไม่สามารถตอบได้ในขณะนี้กรุณาถามอีกครั้ง
+$chatinfo.info.non_replyable1	#y%s ไม่สามารถตอบได้ในขณะนี้กรุณาถามอีกครั้งในภายหลัง
+$chatinfo.info.non_replyable2	#y%s มีส่วนร่วมในเกมอื่นในขณะนี้กรุณาถามอีกครั้งในภายหลัง
+$chatinfo.info.non_replyable3	#yไม่สามารถเชิญได้ %s เดี๋ยวนี้
+$chatinfo.info.notreply_partycall	#yไม่ตอบรับการเรียกร้องสมาชิกพรรค
+$chatinfo.info.otherparty_member	#y%s สังกัดพรรคอื่นแล้ว
+$chatinfo.info.party_alreadyjoined	#yผู้เล่นนี้อยู่ในปาร์ตี้แล้ว
+$chatinfo.info.party_apply	#yสมัครเข้าปาร์ตี้ [%s] แล้ว
+$chatinfo.info.party_apply_miss	#yปาร์ตี้ยุบแล้วหรือไม่มีหัวหน้า
+$chatinfo.info.party_break	#yยุบปาร์ตี้แล้ว
+$chatinfo.info.party_call	#yเรียกสมาชิกปาร์ตี้แล้ว
+$chatinfo.info.party_created	#yสร้างปาร์ตี้แล้ว
+$chatinfo.info.party_disable	#yปิดระบบปาร์ตี้แล้ว
+$chatinfo.info.party_enable	#yเปิดระบบปาร์ตี้แล้ว
+$chatinfo.info.party_entry	#y%s เข้าปาร์ตี้แล้ว
+$chatinfo.info.party_entry_me	#yเข้าปาร์ตี้ %s แล้ว
+$chatinfo.info.party_fullmember	#yปาร์ตี้เต็ม
+$chatinfo.info.party_invited	#yเชิญ %s เข้าปาร์ตี้แล้ว
+$chatinfo.info.party_leave	#yออกจากปาร์ตี้แล้ว
+$chatinfo.info.party_leaved	#yออกจาก %s แล้ว
+$chatinfo.info.party_make	#yสร้างปาร์ตี้ %s แล้ว
+$chatinfo.info.party_no_list	#yไม่มีปาร์ตี้ว่าง
+$chatinfo.info.party_rejected	#y%s ไม่อนุญาตให้เข้าปาร์ตี้
+$chatinfo.info.party_rejected_apply	#yคำขอเข้าปาร์ตี้ถูกปฏิเสธ
+$chatinfo.info.party_removed	#y%s ออกจากปาร์ตี้แล้ว
+$chatinfo.info.party_removed_me	#yออกจาก %s แล้ว
+$chatinfo.info.present	#yให้รายการไป %s.
+$chatinfo.info.present_got	#yได้รับของขวัญจาก %s!
+$chatinfo.info.restrict_gamechat	#yการเจรจาต่อสู้ถูกยกเลิกแล้ว
+$chatinfo.info.restrict_login	#yล็อกอินถูกจำกัด
+$chatinfo.info.restrict_loungechat	#yการสนทนาของเลาจ์ถูกปิดการใช้งาน
+$chatinfo.info.restrict_mail	#yการส่งจดหมายถูกยกเลิกแล้ว 
+$chatinfo.info.restrict_matchchat	#yการสนทนาที่เข้าคู่กับห้องถูกปิดการใช้งาน
+$chatinfo.info.restrict_myroomchat	#yแชตห้องของฉันถูกปิดการใช้งาน
+$chatinfo.info.restrict_oriskin	#yปิดการใช้งานการใช้ชุดตกแต่งแล้ว
+$chatinfo.info.restrict_roomentry	#yช่องเกมถูกปิดการใช้งาน
+$chatinfo.info.restrict_skinbbs	#yจำกัดการอัปโหลดสกินให้ผิว 
+$chatinfo.info.restrict_trade	#yการค้าถูกทำให้กลับคืนมาอีก. 
+$chatinfo.info.restrict_voicechat	#yระบบเสียงถูกปิดการใช้งาน
+$chatinfo.info.restrict_writingtobbs	#yการโพสต์ BB ถูกยกเลิกแล้ว 
+$chatinfo.info.restricting_mail	#yการส่งจดหมายถูกยกเลิกแล้ว
+$chatinfo.info.roten_buylog	#y%s ซื้อ %s
+$chatinfo.info.trade_blocked.gm	#yแลกได้ครั้งละไม่เกิน %d GM
+$chatinfo.info.trade_blocked.minlogins	#yต้องเข้าสู่ระบบ %d ครั้งก่อนแลกเปลี่ยน (ตอนนี้ %d ครั้ง)
+$chatinfo.info.trade_blocked.perday	#yแลกเปลี่ยนครบจำนวนวันนี้แล้ว (%d/%d) ลองใหม่พรุ่งนี้
+$chatinfo.info.trade_blocked.rm	#yแลกได้ครั้งละไม่เกิน %d RM
+$chatinfo.info.trade_blocked.units	#yแลกได้ครั้งละไม่เกิน %d ชิ้น
+$chatinfo.info.trade_canceled	#yยกเลิกการแลกเปลี่ยนแล้ว
+$chatinfo.info.trade_disabled	#yปิดการแลกเปลี่ยนอยู่
+$chatinfo.info.trade_failed_inventory	#yแลกไม่ได้ กระเป๋าเต็มหรือไอเทมแลกไม่ได้
+$chatinfo.info.trade_failed_notowned	#yแลกไม่ได้ ไม่มีไอเทมนี้หรือข้อมูลไม่ถูกต้อง
+$chatinfo.info.trade_failed_score	#yต้องมี %d คะแนนจึงจะแลกได้ (ตอนนี้ %d คะแนน)
+$chatinfo.info.trade_failed_target_score	#y%s ต้องมี %d คะแนนจึงจะแลกได้
+$chatinfo.info.trade_finished	#yแลกเปลี่ยนสำเร็จ!
+$chatinfo.info.trade_invited	#yส่งคำขอแลกเปลี่ยนให้ %s แล้ว
+$chatinfo.info.trade_rejected	#y%s ยกเลิกการแลกเปลี่ยน
+$chatinfo.info.trade_start	#yเริ่มแลกเปลี่ยนกับ %s
+$chatlog.all	ทั้งหมด
+$chatlog.area	พื้นที่
+$chatlog.filter	บันทึกการแสดงผล:
+$chatlog.friend	เพื่อน
+$chatlog.guild	กิลด์
+$chatlog.party	ปาร์ตี้
+$chattarget.all	พื้นที่
+$chattarget.allchannel	ทั่วโลก
+$chattarget.area	คนใกล้ตัว
+$chattarget.channel	ทุกพื้นที่
+$chattarget.gmallchannel	ทุกช่อง
+$chattarget.guild	กิลด์
+$chattarget.party	ปาร์ตี้
+$chattarget.roten	ในร้าน
+$chattarget.team	ทีม
+$chselect.desc.beginner	ช่องสำหรับมือใหม่#/ที่เพิ่งเริ่มเล่น#/#/ไม่จำกัดอันดับ#/ทุกคนเข้าได้
+$chselect.desc.champ	ช่องสำหรับผู้เล่นขั้นสูง#/เฉพาะระดับแชมเปียน#/เท่านั้น
+$chselect.desc.fighter	ไม่จำกัดอันดับ#/ทุกคนเข้าได้
+$chselect.desc.limit	เข้าไม่ได้ ช่องนี้สำหรับ#/#/อันดับ %s ถึง %s เท่านั้น
+$chselect.desc.limit.single	เข้าไม่ได้ ช่องนี้สำหรับ#/#/อันดับ %s เท่านั้น
+$chselect.desc.ok	เฉพาะอันดับ %s ถึง %s
+$chselect.desc.ok.single	เฉพาะอันดับ %s
+$chselect.label.back	กลับ
+$chselect.label.full	เต็ม
+$chselect.label.logout	ออกจากระบบ
+$chselect.label.notfound	ไม่พบผู้เล่น
+$chselect.label.search	ค้นหาชื่อผู้เล่น
+$chselect.label.searching	กำลังค้นหา…
+$chselect.state.0	ไม่มี
+$chselect.state.1	ว่าง
+$chselect.state.2	คนเยอะ
+$chselect.state.3	เต็ม
+$chselect.title	เลือกช่อง
+$coinbonus.fullstock	#B#cสังเกต: #Nคุณเก็บได้สูงสุดแล้ว#/เราไม่สามารถแลกเปลี่ยนกันได้ #b%s#N เหรียญ#/มันจะถูกส่งไปหาท่าน#/เมื่อคุณได้ใช้เหรียญ
+$coinbonus.info	เราส่งเหรียญนำโชคมาให้แล้ว#/ขอบคุณสำหรับการสนับสนุน
+$coinbonus.title	เหรียญโบนัส
+$comb.hits	ครั้ง
+$destboard.desc.guildroom	#c#K[ห้องกิลด์]#N เฉพาะสมาชิกกิลด์#/คุยกันบนกระดานข้อความ#/และจัดวางของขวัญได้ที่นี่
+$destboard.desc.myroom	#c#K[ห้องของฉัน]#N ห้องส่วนตัวของ#/นักสู้ GAT ใช้แก้ไขสกิน#/หรือจัดห้องได้ตามใจ
+$destboard.label.battle	ต่อสู้
+$destboard.label.community	ชุมชน
+$destboard.label.customize	ปรับแต่ง
+$destboard.label.event	กิจกรรม
+$destboard.label.title	เลือกจุดหมาย
+$dialog.button.cancel	ยกเลิก
+$dialog.button.ok	ตกลง
+$dicegame.card.challenge	ความท้าทายในการต่อสู้
+$dicegame.card.medal	เส้นต่อเนื่อง
+$dicegame.card.move	เคลื่อนที่
+$dicegame.card.newmedal	เหรียญนำโชค
+$dicegame.card.weapon	อาวุธ
+$dogfight.label.score.hits	เจอ
+$dogfight.label.score.p	%d แต้ม
+$duel.challenge.check	เดิมพันคือ %sชนะ#/เป็นไรรึเปล่า?
+$duel.challenge.fail	ไม่สามารถลองได้ 
+$duel.help.randomizer.off	สู้กับอุปกรณ์
+$duel.help.randomizer.on	สู้กับอุปกรณ์สุ่ม
+$duel.label.bet.title	ชื่อเล่นของเกม:
+$duel.label.class	อันดับ
+$duel.label.draw	เสมอ
+$duel.label.entry	รายการ
+$duel.label.entry.cancel	ยกเลิกรายการ
+$duel.label.free	ว่าง
+$duel.label.history	คะแนนการต่อสู้ล่าสุด
+$duel.label.info	ข้อมูลที่ควรใช้
+$duel.label.lose	แพ้
+$duel.label.matching	จับคู่เสร็จแล้ว!
+$duel.label.num.lose	สูญเสียทั้งหมด:
+$duel.label.num.maxwin	ชนะในแถว:
+$duel.label.num.win	จำนวนผู้ชนะทั้งหมด:
+$duel.label.rating	คะแนน:
+$duel.label.remaining	การคงไว้ซึ่งการต่อสู้อย่างเป็นทางการ:
+$duel.label.rematchwait	กำลังรอการจับคู่
+$duel.label.score	คะแนน
+$duel.label.setting	ตั้งค่า
+$duel.label.view	การเพ่งดู
+$duel.label.viewwait	แสดงการรอ
+$duel.label.win	ชนะ
+$duel.list.label.bet.title	ฉายา
+$duel.list.label.class	อันดับ
+$duel.list.label.condition	เงื่อนไข
+$duel.list.label.name	ชื่อผู้เล่น
+$duel.list.label.profile	การต่อสู้คู่ชนะ
+$duel.list.label.rating	คะแนน
+$duel.list.title	รายการต่อสู้แบบคู่
+$duel.option.bet	ยอมรับการต่อสู้ที่จะเดิมพัน
+$duel.option.class	ยอมรับความแตกต่างของการจัดอันดับ
+$duel.option.label.bet	ยอมรับการต่อสู้ที่จะเดิมพัน:
+$duel.option.label.money	ค่ามากที่สุดที่ยอมรับ:
+$duel.option.title	ตั้งค่าการเข้าร่วม
+$duel.rematch.accept	คุณยอมรับการจับคู่ไหม
+$duel.rematch.connectionfail	การเชื่อมต่อล้มเหลว
+$duel.rematch.denied	การประลองถูกปฏิเสธ
+$duel.rematch.fail	การร้องขอถูกปฏิเสธ
+$duel.rematch.request	คุณเสนอจะจับคู่ใหม่ไหม
+$duel.request.accept	ได้รับเชื้อไวรัสเพื่อการต่อสู้ฟรีจาก %sคุณยอมรับไหม?
+$duel.request.button	ปรับใช้การต่อสู้
+$duel.request.label.bet	เดิมพัน:
+$duel.request.reject	การร้องคู่ถูกปฏิเสธ
+$duel.request.title	ปรับใช้การต่อสู้คู่
+$duel.result.label.class	แรนค์ของคุณ
+$duel.result.label.getrating	ผลของเกม
+$duel.result.label.money	รางวัลเงิน
+$duel.result.label.rating	คะแนน
+$duel.result.label.score	คะแนนที่เพิ่ม
+$duelscore.title	เรตติ้งแบบแปลกๆ!
+$dynamicgacha.label.atonceplay	เล่นทั้งหมด
+$dynamicgacha.label.bonus	โบนัส
+$dynamicgacha.label.buyamount	จำนวนที่ซื้อ
+$dynamicgacha.label.gacha1	หนึ่งครั้ง
+$dynamicgacha.label.itemlist	รายการไอเทม
+$dynamicgacha.label.itemnum	รวม %d ชนิด
+$dynamicgacha.label.money	เงิน
+$dynamicgacha.label.playnum	ครั้งที่เล่น
+$dynamicgacha.label.prizelist	รายการรางวัล
+$dynamicgacha.label.remainingnum	คงเหลือ
+$dynamicgacha.label.total	รวม
+$emotion.setup	ตั้งค่าการดูดซับ
+$eprank.label.desc	สามารถเข้าร่วมนางงามชั้นสูงได้ 
+$eprank.label.rankup	อันดับตอนได้อันดับขึ้น #c%d#N!!
+$errdialog.code	รหัสข้อผิดพลาด 0x%x
+$error.account.registration.duplicated.id	นี่ ID มีผู้ใช้อื่นใช้งานอยู่แล้ว
+$error.account.registration.empty.id	กรุณาป้อนของคุณ ID.
+$error.account.registration.empty.pass	โปรดป้อนรหัสผ่านของคุณ
+$error.account.registration.empty.passcheck	โปรดป้อนรหัสผ่านของคุณสำหรับการตรวจสอบ 
+$error.account.registration.notequal.passcheck	รหัสผ่านที่ป้อนมาไม่ตรงกัน
+$error.amped.10	เกิดข้อผิดพลาดในการอ่านหรือเขียนข้อมูล
+$error.amped.20	เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ โปรดตรวจเวลาเปิดให้บริการ
+$error.amped.21	เชื่อมต่อไม่ได้ การยืนยันตัวตนล้มเหลว
+$error.amped.22	การเชื่อมต่อขาดหาย
+$error.amped.23	พบคำสั่งที่ไม่ได้รับอนุญาตระหว่างเชื่อมต่อ
+$error.amped.24	ไม่ได้รับอนุญาตให้เชื่อมต่อ
+$error.amped.25	ชื่อผู้เล่นซ้ำ
+$error.amped.27	รุ่นแพ็กเกมไม่ถูกต้อง
+$error.amped.28	เกินเวลาเล่นประจำวันแล้ว
+$error.amped.29	กำลังปิดปรับปรุงเซิร์ฟเวอร์
+$error.amped.30	รหัสผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+$error.amped.31	มีการเข้าสู่ระบบซ้ำ ลองใหม่ภายหลัง
+$error.amped.32	การเข้าสู่ระบบผิดปกติ
+$error.amped.33	หมดเวลารอการเชื่อมต่อ
+$error.amped.34	อ่านหรือบันทึกข้อมูลผู้ใช้ไม่ได้
+$error.amped.35	เซิร์ฟเวอร์ทำงานหนักเกินไป กรุณาลองใหม่
+$error.amped.36	ต้องระบุชื่อจริง
+$error.amped.37	ตรวจพบการออกจากระบบผิดปกติ กรุณาลองใหม่ภายหลัง
+$error.amped.38	ไม่อนุญาตให้เข้าจากประเทศของคุณ
+$error.amped.41	รหัสผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+$error.amped.42	ผู้เล่นนี้ยังไม่เข้าสู่ระบบ
+$error.amped.43	ห้องส่วนตัวนี้ไม่พร้อมใช้งาน
+$error.amped.44	ไม่มีของขวัญนี้หรือเปิดแล้ว
+$error.amped.51	ไม่มีสิทธิ์ใช้คำสั่งนี้
+$error.amped.52	ผู้เล่นนี้ไม่ได้อยู่ในกิลด์
+$error.amped.53	หัวหน้ากิลด์ใช้คำสั่งนี้ไม่ได้
+$error.amped.54	สมาชิกเต็มแล้ว
+$error.amped.55	เงินไม่พอ
+$error.amped.56	มีไอเทมนี้อยู่แล้ว
+$error.amped.57	ขณะนี้บัญชีใหม่ยังเข้าสู่ระบบไม่ได้
+$error.amped.61	เงินไม่พอ
+$error.amped.62	มีไอเทมนี้ในรถเข็นแล้ว
+$error.amped.63	ไม่มีไอเทมที่ระบุ
+$error.amped.64	มีไอเทมที่ไม่ถูกต้องในรถเข็น
+$error.amped.65	รหัสไม่ถูกต้อง
+$error.amped.66	รหัสนี้ถูกใช้แล้ว
+$error.amped.67	รหัสนี้หมดอายุแล้ว
+$error.amped.68	มีไอเทมนี้แล้ว
+$error.amped.69	ข้อมูลร้านค้าเปลี่ยนไป กำลังโหลดข้อมูลล่าสุด
+$error.amped.6a	ข้อมูลสุ่มรางวัลเปลี่ยนไป กำลังโหลดข้อมูลล่าสุด
+$error.amped.6b	อัปเดตรายการสุ่มรางวัลแล้ว
+$error.amped.6c	ดำเนินการไม่ได้เพราะเซิร์ฟเวอร์ปิดแล้ว
+$error.amped.6f	ร้านค้าเกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ
+$error.amped.71	ผู้เล่นเต็มแล้ว
+$error.amped.72	เข้าห้องไม่ได้
+$error.amped.73	รหัสผ่านไม่ถูกต้อง
+$error.amped.74	เข้าห้องไม่ได้เพราะเริ่มแข่งแล้ว
+$error.amped.75	คุณเข้าห้องส่วนตัวของผู้เล่นนี้ไม่ได้
+$error.amped.76	ด่านยังไม่พร้อม
+$error.amped.77	เข้าชมไม่ได้เพราะไม่ได้เปิดโหมดผู้ชม
+$error.amped.78	เข้าสู่ระบบไม่ได้เพราะโหลดข้อมูลห้องไม่สำเร็จ
+$error.amped.79	ความเร็วของเกมผิดปกติ จึงเล่นต่อไม่ได้
+$error.amped.7a	จำนวนผู้เล่นไม่ถูกต้อง
+$error.amped.81	ตั้งร้านริมทางไม่ได้
+$error.amped.82	เจ้าของปิดร้านแล้ว
+$error.amped.83	ร้านริมทางเต็ม
+$error.amped.84	อันดับยังไม่ถึงเกณฑ์ซื้อร้านริมทาง
+$error.amped.85	ซื้อไอเทมไม่สำเร็จ
+$error.amped.86	บัตรร้านริมทางหมดอายุ
+$error.amped.87	คุณไม่มีบัตรร้านริมทาง
+$error.amped.88	จำนวนไอเทมเกินกำหนด
+$error.amped.89	ขายไอเทมที่จำกัดการใช้ไม่ได้
+$error.amped.8a	มีไอเทมที่คุณไม่ได้เป็นเจ้าของ
+$error.amped.8b	ไอเทมไม่พอ
+$error.amped.8c	ขายไอเทมที่สวมอยู่ไม่ได้
+$error.amped.8d	ไอเทมหมดแล้ว
+$error.amped.8e	มีไอเทมที่ขายในร้านริมทางไม่ได้
+$error.amped.8f	เกินยอดขายที่กำหนด
+$error.amped.c0	GASH+ รหัส EventOTP ผิด
+$error.amped.c1	GASH+ รหัส OTP ผิด
+$error.amped.d1	กรอกรหัสผ่านผิด 3 ครั้ง เกมจะปิดลง
+$error.amped.d2	ยืนยัน WAG ไม่สำเร็จ
+$error.amped.ff	เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ
+$error.channelclosed	การเชื่อมต่อไปยังช่องได้สูญหายการกลับไปยังหน้าจอชื่อเรื่อง
+$error.duplicated	บัญชีผู้ใช้ในปัจจุบันกำลังทำงานอยู่บนคอมพิวเตอร์ตัวอื่น
+$error.equip.invalid	ตรวจพบการทุจริตเกมจะยุติลง
+$error.filenotfound	ไม่พบแฟ้ม
+$error.kxrversion	ปรับปรุงข้อมูลไคลเอนต์ของคุณใหม่อีกครั้งโปรดรีเฟรชไคลเอนต์ของคุณใหม่อีกครั้งเพื่อให้โพรเซสของคุณสมบูรณ์
+$error.lan.roomclosed	หัวหน้าห้องไปแล้วห้องนี้จะถูกถอด
+$error.roomenter.etc	คุณเข้าไปในห้องไม่ได้
+$error.roomenter.fullmember	คุณเข้าไปในห้องไม่ได้เพราะมีผู้เล่นมากเกินไป
+$error.roomenter.gamerunning	คุณเข้าไปในห้องไม่ได้เพราะการต่อสู้ได้เริ่มขึ้นแล้ว
+$error.skin.defferentcreater	โหลดสกินไม่ได้เพราะชื่อผู้สร้างไม่ตรงกัน
+$error.skin.extra	เปลี่ยนชิ้นส่วนตัวละครในสกินพิเศษ %s ไม่ได้
+$error.stageclosed	การเชื่อมต่อกับเวทีได้สูญหายการกลับไปยังแผนที่โลก
+$error.stopserver	เครื่องแม่ข่ายถูกหยุดการทำงานแล้วโปรดตรวจสอบหน้าเว็บอย่างเป็นทางการเพื่อดูรายละเอียดเกี่ยวกับการบำรุงรักษา
+$eventinfo.back	บทความเก่า
+$eventinfo.forward	ข่าวใหม่
+$eventnews.label.back	บทความเก่า
+$eventnews.label.next	ข่าวใหม่
+$eventscene.label.exit	ทางออก
+$fairygacha.confiem.message	ใช้ %s %d.
+$fairygacha.mail.message1	ของขวัญจากลิลิโอ: %s
+$fairygacha.mail.message2	รายการนี้ถูกส่งมาทางอีเมลเพราะปัจจุบันคุณมีหมายเลขสูงสุดในคลังสินค้าของคุณ
+$fairygacha.present	บำเหน็จ
+$fairygacha.select.giveitem	เลือกรายการต่างๆ
+$fairygacha.select.givenum	เลือกปริมาณ
+$fcm.agreement	___ฉันได้ตรวจสอบเนื้อหาแล้ว___
+$fcm.confiem.realname	ข้อมูล FCM ของคุณยังไม่ครบ เติมข้อมูลตอนนี้ไหม?
+$fcm.desc	_คุณยังไม่ได้ลงทะเบียนข้อมูลเวลาเล่นของคุณ#/โปรดปรับใช้สำหรับจำกัดเวลาเล่นที่ URL ด้านล่างนี้#/ข้อตักเตือน (อัลกุรอาน) จะเกิดขึ้นทุกๆชั่วโมง#/ประสบการณ์ของพวกเขาถูกลดน้อยลงทุก 3ชั่วโมง#/และกลายเป็นศูนย์หลังจาก 5ชั่วโมง
+$fcm.realname.title	ลงทะเบียนชื่อจริง
+$fcm.title	___คู่มือลงทะเบียน FCM___
+$fever.label.score	คะแนน: +%s%%
+$fever.label.skill	ระดับทักษะ: +%s
+$fever.label.win	ชนะ: +%s%%
+$filedialog.label.extext	ปล่อยให้คนอื่นแก้ไขสกินได้
+$filedialog.label.filename	ชื่อแฟ้ม:
+$forceexit.confirm.exit	คุณอยากไปมั้ย?
+$forceexit.confirm.exit2	คุณอยากออกจากห้องจริงๆเหรอ
+$forceexit.connect.disconnect	ยกเลิกการเชื่อมต่อแล้ว
+$forceexit.connect.enforce	ออกแล้ว
+$forceexit.fail.exit	คุณไม่สามารถออกจากห้องในขณะที่อยู่ในการแข่งขัน
+$forceexit.info.exit	#y(เพลง)#N ถ้าคุณออกจากห้อง #/ตรงกลางของเกม,คะแนนและรางวัล#/ไม่สามารถรับได้
+$friendblack.help.black	แสดงรายการบัญชีดำ
+$friendblack.help.friend	แสดงรายชื่อเพื่อน
+$fullscreen.minimization.confirm	จะเปิดใช้งานโหมดเต็มหน้าจอหลังจากที่คุณปิดข้อความนี้แล้ว
+$gacha.desc.pluralitem	คุณจะได้รับของชิ้นหนึ่งจากรางวัลนี้.
+$gacha.label.gacha1	1ครั้ง
+$gacha.label.gacha5	%d เวลา
+$gacha.label.get	ได้รับ
+$gacha.label.itemlist	รายการไอเทม
+$gacha.label.itemnum	20รายการ
+$gacha.label.pluralitem	คุณจะได้รับหนึ่งในเครื่องช่วยหายใจ
+$gacha.label.present.get_number	%d ยังคงมีผู้รับ
+$gacha.label.present.items	วาดรายการของกำนัล
+$gacha.label.present.surely	หมุน #c%d#Nx มากขึ้นเพื่อให้ได้ของขวัญ
+$gacha.label.tutorial.tooltip	ลองวาดดูสักครั้งสิ
+$gacha.mail.message	บริการรับจดหมายของลัคกี้: %s
+$gacha.mail.message1	คุณเกินขีดสุดของของขวัญจากเทพยากรณ์ดังนั้นของเหล่านั้นจึงถูกส่งมาทางไปรษณีย์
+$gacha.mail.notice	รายการดังกล่าวเกินขีดจำกัดที่ถูกส่งมาทางอีเมล
+$gacha.rmchargeweb.info	การสุ่มนี้จะใช้ได้หลังซื้อ Crescent กรุณาเข้าเว็บไซต์และซื้อ Crescent เพื่อลองสุ่ม
+$gacha.rmchargeweb.title	ข้อจำกัดการสุ่มกาชา
+$gameguard.check.failed	GameGuard ไม่ได้ทำงานอยู่
+$gameguard.error.title	ข้อผิดพลาด GameGuard
+$gameguard.msg.NPGAMEMON_ERROR_AUTH_GAMEGUARD	ไฟล์ GameGuard หายหรือถูกแก้ไข กรุณาติดตั้ง GameGuard ใหม่
+$gameguard.msg.NPGAMEMON_ERROR_AUTH_INI	ไฟล์ GameGuard หายหรือถูกแก้ไข กรุณาติดตั้ง GameGuard ใหม่
+$gameguard.msg.NPGAMEMON_ERROR_CRYPTOAPI	ไฟล์ระบบ Windows อาจเสียหาย การอัปเดตหรือติดตั้ง Internet Explorer ใหม่อาจช่วยได้
+$gameguard.msg.NPGAMEMON_ERROR_EXECUTE	เปิด GameGuard ไม่สำเร็จ กรุณาติดตั้ง GameGuard ใหม่
+$gameguard.msg.NPGAMEMON_ERROR_EXIST	GameGuard ทำงานอยู่แล้ว รอสักครู่หลังปิดเกมแล้วเปิดใหม่
+$gameguard.msg.NPGAMEMON_ERROR_GAMEGUARD	เริ่ม GameGuard ไม่ได้หรือไฟล์ล้าสมัย กรุณาติดตั้ง GameGuard ใหม่แล้วเปิดเกมอีกครั้ง
+$gameguard.msg.NPGAMEMON_ERROR_GAME_EXIST	อาจเปิดเกมซ้ำหรือ GameGuard ทำงานอยู่แล้ว รอสักครู่หลังปิดเกมแล้วเปิดใหม่
+$gameguard.msg.NPGAMEMON_ERROR_ILLEGAL_PRG	พบโปรแกรมที่ไม่ได้รับอนุญาต กรุณาปิดโปรแกรมที่ไม่จำเป็นแล้วเริ่มใหม่
+$gameguard.msg.NPGAMEMON_ERROR_INIT	เริ่ม GameMon ไม่สำเร็จ กรุณาปิดโปรแกรมที่ขัดแย้งแล้วเริ่มใหม่
+$gameguard.msg.NPGAMEMON_ERROR_NFOUND_GG	ไฟล์ GameGuard หายหรือถูกแก้ไข กรุณาติดตั้ง GameGuard ใหม่
+$gameguard.msg.NPGAMEMON_ERROR_NFOUND_INI	ไฟล์ GameGuard หายหรือถูกแก้ไข กรุณาติดตั้ง GameGuard ใหม่
+$gameguard.msg.NPGAMEMON_ERROR_NPSCAN	โหลดโมดูลตรวจไวรัสและเครื่องมือที่ไม่ได้รับอนุญาตไม่สำเร็จ หน่วยความจำอาจไม่พอหรือเครื่องอาจติดไวรัส
+$gameguard.msg.NPGAMEMON_GAMEHACK_DOUBT	เกมหรือ GameGuard อาจถูกแก้ไข กำลังปิดเกม
+$gameguard.msg.NPGAMEMON_GAMEHACK_KILLED_OR_DETECT	พบเครื่องมือที่ไม่ได้รับอนุญาต กำลังปิดเกม
+$gameguard.msg.NPGAMEMON_INIT_ERROR	เกิดข้อผิดพลาดขณะเริ่ม GameGuard กำลังปิดเกม
+$gameguard.msg.NPGAMEMON_SPEEDHACK	ตรวจพบการโกงความเร็ว กำลังปิดเกม
+$gameguard.msg.NPGG_ERROR_COLLISION	พบโปรแกรมที่ขัดแย้งกับ GameGuard
+$gameguard.msg.NPGMUP_ERROR_ABORT	ยกเลิกการอัปเดต GameGuard แล้ว หากยังเชื่อมต่อไม่ได้ให้ตรวจการตั้งค่าอินเทอร์เน็ตและไฟร์วอลล์
+$gameguard.msg.NPGMUP_ERROR_AUTH	อัปเดต GameGuard ไม่สำเร็จ โปรดตรวจการตั้งค่าโปรแกรมป้องกันไวรัสและโปรแกรมจัดการเครื่อง
+$gameguard.msg.NPGMUP_ERROR_CONNECT	เชื่อมการทำงานไม่ได้เนื่องจากไวรัสหรือสปายแวร์ โปรดอัปเดตโปรแกรมป้องกันไวรัสและสแกนทั้งเครื่อง
+$gameguard.msg.NPGMUP_ERROR_DOWNCFG	เชื่อมต่อเซิร์ฟเวอร์อัปเดต GameGuard ไม่ได้ ลองใหม่ภายหลังหรือตรวจการตั้งค่าไฟร์วอลล์
+$gameguard.msg.NPGMUP_ERROR_INI	เริ่ม npgmup.des ไม่ได้ ลบโฟลเดอร์ GameGuard แล้วเริ่มเกมใหม่
+$gameguard.msg.NPGMUP_ERROR_PARAM	ไฟล์ ini หายหรือถูกแก้ไข กรุณาติดตั้ง GameGuard ใหม่
+$gameguard.msg.default	เกิดข้อผิดพลาดขณะทำงานของ GameGuard\nกรุณาแนบไฟล์ *.erl ในโฟลเดอร์ GameGuard ของเกมส่งไปที่ game2@inca.co.kr
+$gameguard.msg.detected	ตรวจพบการละเมิดกฎ เกมจะปิดลง
+$gameroom.confirm.booking	เข้ามาในห้อง#/อัตโนมัติหลังจาก#/การต่อสู้สิ้นสุด 
+$gameroom.confirm.bookingcancel	การบูรณะถูกยกเลิกคุณเป็นอะไรไหม?
+$gameroom.label.booked	พร้อมและรอคอย
+$getamped2.title	ได้รับฟลิกซ์ 2
+$gm.chatinfo.info.kick	#y%s ถูกบังคับให้ออกจากระบบ 
+$gm.menu.confirm.kick	บังคับให้ผู้ใช้ออกจากระบบหรือไม่?
+$gm.menu.item.gm	GM จำกัด
+$gm.menu.item.kick	บังคับให้ออกจากระบบ
+$gm.menu.item.resetitems	ตั้งค่ารายการใหม่
+$gm.menu.item.restrict	เมนูจำกัดการใช้
+$gm.menu.item.sendmail	ส่งอีเมล
+$gm.menu.item.sendmail.failed	การส่งล้มเหลว!\nผลลัพธ์%s
+$gm.menu.item.sendmail.gmAmountError	GM ไม่สามารถว่างได้
+$gm.menu.item.sendmail.ok	ส่งสำเร็จแล้ว!
+$gm.menu.item.sendmail.rmAmountError	RM ไม่สามารถว่างได้
+$gm.menu.item.sendmail.scoreAmountError	คะแนนไม่สามารถว่างได้
+$gm.menu.item.sendmail.userError	ผู้ใช้ไม่สามารถว่างได้
+$gm.menu.item.setskill	ตั้งค่าทักษะ
+$guildbattle.entry.label.score	สร้างคะแนนการท่องเที่ยว
+$guildbattle.entry.title	ลงทะเบียนทัวร์นาเมนต์กิลด์
+$guildbattle.label.point.prize	รางวัล
+$guildroom.confiem.buy	ต้องการซื้อไอเทมกิลด์นี้ใช่ไหม?
+$guildroom.confiem.resign	จะออกจากกิลด์นี้ใช่ไหม?
+$guildroom.confirm.guildicon	#yต้องใช้ %s$#N Star Point เพื่อเปลี่ยนไอคอนกิลด์
+$guildroom.confirm.guildicon.lesspoint	คุณมีสตาร์พอยท์ไม่พอ
+$guildroom.confirm.guildname	เพื่อเปลี่ยนชื่อคลังสื่อ #y%s＄#N%d มันจำเป็น
+$guildroom.info.buygarnish	นี่เป็นของขวัญตกแต่งสำนักงานใหญ่คุณเอาไปวางไว้ที่ทางเดินได้
+$guildroom.item.non	ไม่มี
+$guildroom.label.buy	ขาย
+$guildroom.label.condition	เงื่อนไข
+$guildroom.label.editname	แก้ไขชื่อ
+$guildroom.label.gain	เพิ่ม
+$guildroom.label.garnish	ของตกแต่ง
+$guildroom.label.guildmemo	บันทึกกิลด์
+$guildroom.label.guildrank	อันดับกิลด์
+$guildroom.label.guildscore	คะแนนกิลด์
+$guildroom.label.installationposition	สถานที่
+$guildroom.label.layout	จัดของขวัญ
+$guildroom.label.memberlist	รายชื่อสมาชิก
+$guildroom.label.membernum	สมาชิก: %d  /  %d
+$guildroom.label.name	ชื่อ
+$guildroom.label.rank	อันดับ
+$guildroom.label.score	แต้ม
+$guildroom.label.starpoint	จุด
+$guildroom.title.iconedit	แก้ไขตรากิลด์
+$happyset.bag0	กระเป๋าลัคกี้แดง
+$happyset.bag1	ถุงน้ำเงิน
+$happyset.bag2	กระเป๋าทองนำโชค
+$happyset.bag3	ลังนำโชคเขียว
+$happyset.confirm.buy	คุณต้องการที่จะซื้อ %s?
+$happyset.err.alreadyown	คุณไม่สามารถซื้อได้เพราะมีรายการที่คุณมีอยู่แล้ว
+$happyset.label.1time	หนึ่งต่อคน
+$help.back.desc	กลับไปยังหน้าก่อนหน้านี้
+$help.label.title	%s ช่วยเหลือ
+$help.next.desc	ไปยังหน้าถัดไป
+$invite.confirm.friend	บัตรเชิญเพื่อนจาก#/#y#B%s #N
+$invite.confirm.game	การเชื้อเชิญเกมจาก#/#y#B%s #N
+$invite.confirm.guild	คำเชิญเข้ากิลด์จาก#/#y#B%s #N
+$invite.confirm.guild.label.master	อาจารย์:
+$invite.confirm.guild.label.member	จำนวนคน:
+$invite.confirm.guild.label.memo	บันทึกกิลด์
+$invite.confirm.guild.label.message	เข้ากิลด์นี้ไหม?
+$invite.confirm.guild.label.rank	อันดับกิลด์
+$invite.confirm.guild.label.score	คะแนนกิลด์
+$invite.confirm.guild.membernum	%s ผู้คน
+$invite.confirm.lounge	คำเชิญเข้าลานสปินจาก#y#B%s #N
+$invite.confirm.party	บัตรเชิญปาร์ตี้จาก#/#y#B%s #N
+$invite.confirm.party_apply	ร้องขอจาก #y#B%s #N#/เพื่อร่วมปาร์ตี้
+$invite.confirm.party_call	เรียกจาก #/#y#B%s #N
+$invite.confirm.trade	การรับเชิญแบบแลกเปลี่ยนจาก #y#B%s #N
+$itemcollect.chooseitem.title	ของสะสม
+$itemselect.confirm.accs	เครื่องช่วยหายใจนี่โอเคไหม?
+$itemselect.confirm.event	ของนี่โอเคไหม?
+$itemselect.confirm.mat	วัสดุนี้โอเคไหม?
+$itemselect.confirm.myroom	ห้องนี้โอเคไหม?
+$labo.mix.label.retry	คุณอยากลองอีกครั้งไหม?#/（%d ซ้าย)
+$labo.mix.label.retry.normal	คุณต้องการจะใช้ #/ค่าตั๋วเหรอ?#/（%d ซ้าย)
+$labo.mix.label.retry.rare	คุณต้องการจะใช้ #/ตั๋วรวมเพลง?#/（%d ซ้าย)
+$labo.transfer.awaken	ปลุกพลัง %s +%d
+$labo.transfer.button	โอน
+$labo.transfer.cancel	ยกเลิก
+$labo.transfer.confirm	โอนทั้งชุดไหม? ต้นทางจะเสียการอัปเกรดเหล่านี้ถาวร และปลายทางจะถูกเขียนทับในส่วนที่ซ้ำ ค่าธรรมเนียม %d W
+$labo.transfer.done	โอนสำเร็จ
+$labo.transfer.donor	ต้นทาง
+$labo.transfer.failed	โอนไม่สำเร็จ
+$labo.transfer.kit	รายการที่จะโอน
+$labo.transfer.nomoney	เงินไม่พอ ต้องใช้ %d W มีอยู่ %d W
+$labo.transfer.none	ไม่มี
+$labo.transfer.ok	ตกลง
+$labo.transfer.price	ค่าธรรมเนียม %d W
+$labo.transfer.refused	โอนไม่ได้ %s
+$labo.transfer.target	ปลายทาง
+$labo.transfer.title	โอนการอัปเกรด
+$lanplay.channel.name	ช่อง LAN 1
+$lanplay.complete.makingroom	สร้างห้องแล้ว
+$lanplay.confirm.party	สร้างปาร์ตี้ในโหมด LAN ไม่ได้
+$lanplay.error.connect.room	เกิดข้อผิดพลาด กำลังกลับหน้าหลัก
+$lanplay.error.makingroom	สร้างห้องไม่ได้
+$lanplay.label.channel	เลือกห้อง
+$lanplay.label.chara	เลือกตัวละคร
+$lanplay.label.connect.player	กำลังเชื่อมต่อผู้เล่น
+$lanplay.label.def	ป้องกัน %d
+$lanplay.label.jmp	กระโดด %d
+$lanplay.label.loginok	เข้าสู่ระบบแล้ว!
+$lanplay.label.makeroom	สร้างห้อง
+$lanplay.label.makingroom	กำลังสร้างห้อง
+$lanplay.label.name	ชื่อ
+$lanplay.label.spd	ความเร็ว %d
+$lanplay.label.str	พลัง %d
+$lanplay.label.tec	เทคนิค %d
+$lanplay.label.techlist	เทคนิค
+$lanplay.title	โหมด LAN
+$launcher.block_directlaunch	เปิดเกมจากเว็บไซต์
+$launcher.button.exit	จบ
+$launcher.button.safestart	การเริ่มโหมดปลอดภัย
+$launcher.button.start	เกมเริ่ม
+$launcher.button.vote	โหวต
+$launcher.button.web	ไปยังเว็บไซต์
+$launcher.launcherror.win32	การออกจากโปรแกรมเนื่องจากรุ่นของโปรแกรมไม่สอดคล้องกัน\n โปรดติดตั้งแพกเกจใหม่อีกครั้ง
+$launcher.maintenance	ถึงเวลาซ่อมแล้ว
+$launcher.message1	การตรวจสอบรุ่นยังไม่เสร็จสมบูรณ์\n ในกรณีของการบำรุงรักษาเซิร์ฟเวอร์กรุณาลองใหม่อีกครั้งในภายหลัง
+$launcher.message2	แฟ้มค่าปรับแต่งบางตัวของโปรแกรมอาจจะขาดหายไป\n กรุณาติดตั้งโปรแกรมลูกข่ายเกมใหม่อีกครั้งถ้าปัญหานี้ยังดำเนินต่อไป
+$launcher.message3	ไม่สามารถดาวน์โหลดแฟ้มปรับปรุง\n กรุณาลองอีกครั้งถ้าเครือข่ายไม่ว่างเนื่องจากการจราจรสูง
+$launcher.message4	ไม่สามารถปรับปรุงแฟ้มปรับแต่งโปรแกรม\n กรุณาติดตั้งโปรแกรมลูกข่ายเกมใหม่อีกครั้งถ้าปัญหานี้ยังดำเนินต่อไป
+$launcher.message5	รุ่นของแฟ้มโปรแกรมไม่ถูกต้อง\n กรุณาติดตั้งแพกเกจใหม่อีกครั้ง
+$launcher.message6	ไม่สามารถปรับปรุงแฟ้มได้ในขณะนี้!\n โปรดเริ่มโปรแกรมใหม่อีกครั้ง
+$launcher.message7	การออกจากโปรแกรมเนื่องจากมีข้อผิดพลาดร้ายแรง -\n รหัสผิดพลาด: 0007
+$launcher.message8	การออกจากโปรแกรมเนื่องจากรุ่นของโปรแกรมไม่สอดคล้องกัน\n โปรดติดตั้งแพกเกจใหม่อีกครั้ง
+$launcher.nomaintenance	ไม่ใช่เวลาซ่อมบำรุง
+$launcher.progress1	กำลังตรวจข้อมูลล่าสุด...
+$launcher.progress10	โปรแกรมถูกอัปเดตแล้ว
+$launcher.progress11	เกิดข้อผิดพลาดระหว่างทำการตรวจสอบข้อมูล
+$launcher.progress12	กำลังเพิ่มแฟ้มใหม่เดี๋ยวนี้...
+$launcher.progress13	ทำให้เสร็จเดี๋ยวนี้...
+$launcher.progress14	กำลังตรวจสอบซอฟท์แวร์อื่นๆตอนนี้...
+$launcher.progress15	เริ่มเกมเดี๋ยวนี้...
+$launcher.progress2	เกิดข้อผิดพลาดขึ้นขณะกำลังโหลดแฟ้มปรับแต่ง
+$launcher.progress3	ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้
+$launcher.progress4	นี่เป็นฉบับล่าสุด
+$launcher.progress5	กำลังดาวน์โหลดแฟ้มปรับปรุงเดี๋ยวนี้...
+$launcher.progress6	ไม่มีข้อมูลความคืบหน้า
+$launcher.progress7	เกิดข้อผิดพลาดระหว่างดาวน์โหลดแฟ้ม
+$launcher.progress8	กำลังปรับปรุงแฟ้มปรับแต่งเดี๋ยวนี้...
+$launcher.progress9	เกิดข้อผิดพลาดระหว่างทำการปรับปรุงแฟ้ม
+$launcher.running	เซอเวอร์ยังโอเคอยู่
+$launcher.sdoa.label.before.area	พื้นที่ที่จะบันทึกในครั้งต่อไป:
+$launcher.sdoa.label.current.version	รุ่นปัจจุบัน:
+$launcher.sdoa.label.fullscreen	เรียกใช้แบบเต็มจอ
+$launcher.sdoa.label.new.version	รุ่นใหม่:
+$launcher.sdoa.label.now.area	พื้นที่ที่จะบันทึกในเวลานี้:
+$launcher.sdoa.label.readsize	%sกิโลไบต์
+$launcher.sdoa.label.speed	ความเร็ว:
+$launcher.sdoa.label.update	ปรับปรุงเมื่อ:
+$launcher.title	ได้รับฟลีกซ์ 2ตัวเรียกใช้งาน
+$logoutmenu.notable	ไม่สามารถออกจากเกมได้ในตอนนี้
+$logoutmenu.title	เมนูล็อกเอาต์
+$maddogget.title	รับรายชื่อค่าหัว!
+$mail.confirm.present	คุณต้องการจะเปิด#/กล่องของขวัญ?
+$mail.confirm.present.cannotopen	จำนวนของของที่อยู่ในครอบครองของคุณมากเกินไป#/สามารถที่จะเปิดปัจจุบันได้กรุณาลด #/จำนวนของรายการที่สามารถเปิดปัจจุบันได้
+$mail.confirm.present.cannotopen.getsome	จะรับหมายเลขรายการของรายการไหม?#/ที่เหลือจะถูกส่งทางไปรษณีย์#/*รายการที่แสดงในสีเทา #rไม่สามารถถือได้ในหลายๆครั้ง#N, #/ส่วนที่เหลือจะถูกทิ้งไว้.
+$mail.confirm.present.cannotopen.sell	ของขวัญบางอย่างที่คุณไม่สามารถนำมาขายได้.#/โปรดเลือกรายการที่คุณต้องการจะขายจากรายการด้านล่างนี้#/*ของที่เหลือจะส่งมาให้คุณทางไปรษณีย์.
+$mail.confirm.present.getsome	รับรายการนี้?
+$mail.confirm.present.noget	ในเมื่อคุณมีของครบหมดแล้วคุณไม่มีทางได้ของหรอก
+$mail.confirm.present.sell	คุณแน่ใจหรือไม่ที่จะขายรายการนี้
+$mail.help.friend.hide	ซ่อนจดหมายเพื่อน
+$mail.help.friend.show	แสดงจดหมายเพื่อน
+$mail.help.present.hide	ซ่อนจดหมายปัจจุบัน
+$mail.help.present.show	แสดงจดหมายปัจจุบัน
+$mail.help.receive.hide	ซ่อนจดหมายที่เข้ามา
+$mail.help.receive.show	แสดงจดหมายที่ส่งเข้ามา
+$mail.help.sent.hide	ซ่อนจดหมาย
+$mail.help.sent.show	แสดงจดหมายออก
+$mail.info.present.cannotopen	ไม่สามารถทำการลบรายการนี้ได้เนื่องจากรายการของคุณเต็ม
+$mail.info.present.failedopen	ในปัจจุบันไม่สามารถเปิดได้
+$mail.info.present.notfound	ในปัจจุบันได้ถูกเปิดแล้ว
+$mail.label.message	ข้อความ
+$mail.label.newly	ข้อความใหม่
+$mail.label.present	ของขวัญ
+$mail.label.present.cannotopen	ยืนยันของขวัญ
+$mail.label.present.cannotopen.getsome	รับบางชิ้น
+$mail.label.present.cannotopen.num	จำนวน %d
+$mail.label.present.cannotopen.sell	ขายของ
+$mail.label.present.sell.num	จำนวน %d
+$mail.label.present.sell.totalprice	ยอดขายรวม
+$mail.label.receive	กำลังรับจดหมาย
+$mail.label.senderr	ส่งไม่สำเร็จ
+$mail.label.sending	กำลังส่งจดหมาย…
+$mail.label.sent	สำเร็จ!
+$mail.label.systemmail	จดหมายระบบ
+$mail.label.toguildmember	สมาชิกกิลด์ทุกคน
+$mail.present.cannotget	คุณมีของนี่อยู่แล้วคุณเลยรับไม่ได้
+$mail.present.expired	รายการนี้หมดอายุแล้วคุณจะไม่สามารถรับค่ามันคืนได้
+$mail.present.newmedal	เหรียญนำโชคที่ตรงกับปัจจุบันจะถูกส่งไปยัง %s.
+$mail.present.overitem.message1	ของขวัญ [%s]
+$mail.present.overitem.message2	ไอเทมเต็มแล้ว ส่งส่วนที่เหลือทางจดหมายแล้ว
+$mail.present.paybackmessage	เมื่อมีการครอบครองอยู่แล้วราคาก็ได้รับการตอบแทน.
+$mail.present.resend	ทำซ้ำ:
+$mail.present.return	เป็นเจ้าของแล้วราคาที่คืนไปแล้ว
+$mail.present.sentdate	การแจกจ่าย: %tm  /  %td %tH:%tM
+$matching.confirm.pharming	#yคำเตือน#N#/คะแนนรางวัลและ WIN จะลดลงเมื่อเล่นโหมดนี้กับสมาชิกจำนวนน้อย ขอแนะนำให้เล่น Duel Battle แบบ 1 ต่อ 1
+$matching.help.randomizer.off	การต่อสู้กับความตั้งใจแน่วแน่
+$matching.help.randomizer.on	ต่อสู้ด้วยอุปกรณ์สุ่ม
+$matching.info.episode_changed	#yคดีที่คุณจะไปท้าทายได้มีการเปลี่ยนแปลง
+$matching.info.mroominfo_changed	#yการจัดห้องของการ์เดี้ยนมีการเปลี่ยนแปลง
+$matching.info.roominfo_changed	#yกฎของการแข่งขันได้มีการเปลี่ยนแปลง
+$matching.label.episode.more.playernum	เพิ่มเติม %d ผู้เล่น
+$matching.label.episode.only.playernum	เท่านั้น %d ผู้เล่น
+$matching.label.masterkicktimer	อาจารย์ได้โปรด...
+$matching.msg.episodelist	#d#Bนี่เป็นรายการของคดีที่เกิดขึ้น #N#rเฉพาะเจ้านายห้องเท่านั้นที่สามารถเปลี่ยนคดีที่คุณกำลังจะท้าทาย
+$medaltradelist.bingo.confirm	บัตรนี้โอเคไหม?
+$medaltradelist.bingo.confirm.multiple	คุณแน่ใจหรอว่าอยากจะเล่นบิงโก %d เวลาเหรอ?
+$medaltradelist.bingo.confirm.selectplay	ถ้าคุณเล่นบิงโกมากกว่า #o2ครั้ง#N แอนิเมชันจะถูกข้าม#/
+$medaltradelist.bingo.reset	อัปเดตการ์ด BINGO
+$medaltradelist.bingo.title	เลือกไพ่บิงโก
+$medaltradelist.label.itemnum	เป็นเจ้าของ: %d
+$medaltradelist.label.num	มีเจ้าของ
+$medaltradelist.label.selectplay	จำนวนครั้งที่เล่น:
+$medaltradelist.lack.medal	ไม่พอ %s.
+$medaltradelist.tab.category0	เครื่องประดับ
+$medaltradelist.tab.category1	อาวุธ
+$medaltradelist.tab.category2	เนื้อหา
+$medaltradelist.tab.category3	อื่นๆ
+$medaltradelist.title	การแลกเปลี่ยนโชคลาภ
+$medaltradelist.trade.confirm	แลกกัน?
+$megagacha.label.itemnum	รวมทั้งหมด 100ประเภท
+$menu.bbs.confirm.newthread	ต้องการตั้ง#/กระทู้ใหม่ไหม?
+$menu.bbs.confirm.writebbs	ต้องการเขียน#/ความคิดเห็นไหม?
+$menu.bbs.err.showthread	แสดงกระทู้ไม่ได้
+$menu.bbs.label.res	ตอบกลับ %d
+$menu.bbs.label.status	สถานะ
+$menu.bbs.label.threadmessage	ข้อความ
+$menu.bbs.label.threadsubject	หัวข้อกระทู้
+$menu.bbs.label.view	อ่าน %d ครั้ง
+$menu.bbs.title.createthread	กระทู้ใหม่
+$menu.bbs.title.guild	กระดานกิลด์
+$menu.bbs.title.spinsquare	กระดานลานสปิน
+$menu.boost.dropusecheck.down	กำลังใช้บัตรคูณ %d ถ้าใช้บัตรคูณ %d ตอนนี้ ผลที่ได้จะลดลง
+$menu.boost.dropusecheck.up	บัตรคูณ %d จะแทนที่บัตรคูณ %d ที่ใช้อยู่ ดำเนินการต่อไหม?
+$menu.boost.eventquest	คุณไม่มีเควสต์สะสมไอเทมนี้
+$menu.boost.icon.hour	%1d ชม.
+$menu.boost.item.max	เพิ่มถึงขีดจำกัดแล้ว ใช้ไอเทมนี้ก็ไม่มีผลเพิ่ม
+$menu.boost.item.ticketbonusdesc	, โอกาสดรอป %d%%
+$menu.boost.item.ticketdesc	เหลือ %s ชม. %s นาที
+$menu.boost.item.ticketdropdesc	โอกาสดรอป %d%
+$menu.boost.item.usecheck	ใช้บัตรเพิ่มโบนัสไหม?
+$menu.chooseitem.title	เลือกวัสดุที่จะให้
+$menu.confirm	ยืนยัน
+$menu.confirm.authadmin	เลื่อนสมาชิกคนนี้เป็นผู้ดูแลไหม?
+$menu.confirm.authmember	ลดสิทธิ์คนนี้เป็นสมาชิกไหม?
+$menu.confirm.changemaster	เปลี่ยน#/หัวหน้าห้องไหม?
+$menu.confirm.deletecomment	ลบความคิดเห็นนี้ไหม?
+$menu.confirm.deletemail	ลบจดหมาย#/ฉบับนี้ไหม?
+$menu.confirm.deletethread	ลบกระทู้นี้ไหม?
+$menu.confirm.friend	ส่งคำขอเป็นเพื่อนไหม?
+$menu.confirm.friend_rem	ลบออกจาก#/รายชื่อเพื่อนไหม?
+$menu.confirm.game	เชิญมา#/เล่นเกมไหม?
+$menu.confirm.goshop	ไปตลาดไพรม์ไหม?
+$menu.confirm.goto	วาร์ปไปหาผู้เล่นไหม?
+$menu.confirm.guild	เชิญเข้า#/กิลด์ไหม?
+$menu.confirm.guild_rem	นำออกจาก#/กิลด์ไหม?
+$menu.confirm.kick	เชิญผู้เล่นคนนี้ออกจากห้องไหม?
+$menu.confirm.party	ชวนผู้เล่นคนนี้เข้าปาร์ตี้ไหม?
+$menu.confirm.party_apply	สมัครเข้าปาร์ตี้ไหม?
+$menu.confirm.party_leave	ออกจากปาร์ตี้ไหม?
+$menu.confirm.party_rem	นำผู้เล่นออกจากปาร์ตี้ไหม?
+$menu.confirm.present	ส่งไอเทมเป็นของขวัญไหม?
+$menu.confirm.trade	เริ่มแลกเปลี่ยนไหม?
+$menu.confirm.transfermaster	โอนตำแหน่งหัวหน้ากิลด์ให้สมาชิกคนนี้ไหม?
+$menu.entry.select	เลือกรายการ
+$menu.entry.select.guild	การท่องเที่ยวในเกาะ
+$menu.entry.select.tournament	การท่องเที่ยวแต่ละครั้ง
+$menu.err.goto.mismatchrank	คุณอยู่ในช่องทางที่ตำแหน่งของคุณไม่ได้ตัดความต้องการ
+$menu.gameinfo.label.point	แต้ม
+$menu.gameinfo.label.ranking	อันดับ
+$menu.gameinfo.label.thisweek	คะแนนสัปดาห์นี้
+$menu.gameinfo.rank	ลำดับ
+$menu.gameinfo.title	คะแนนผู้เล่น
+$menu.gameinfo.unranked	ยังไม่มีอันดับ
+$menu.gat.announce	กำลังมองหาผู้เล่นสำหรับการแข่งขัน
+$menu.gat.announce.message	ประกาศให้ GAT สนามกีฬา
+$menu.gat.announce0	ต้อนรับทุกคน!
+$menu.gat.announce1	ไปซ้อมกันเถอะ!
+$menu.gat.announce2	การต่อสู้มันสนุกเสมอถึงแม้ข้าจะไม่แข็งแรง!
+$menu.gat.announce3	มีการต่อสู้ไม่กี่!
+$menu.gat.announce4	ไม่จำเป็นต้องทักทาย!
+$menu.gat.help.quicksetting	ตั้งค่าเงื่อนไขสำหรับ#/รายการด่วน
+$menu.gat.help.rlist_refresh	ปรับปรุงรายการห้องเกม
+$menu.giveitem.cancel	ยกเลิก
+$menu.giveitem.ok	ตกลง
+$menu.giveitem.title	คุณให้เท่าไหร่?
+$menu.guardian.continue	คุณชุบชีวิตทีมได้ #/ต้องการใช้บัตรคืนชีพ#/เพื่อชุบชีวิตทุกคนไหม?#/（เหลือ %d ใบ）
+$menu.guardian.dungeon.escape	โดยการใช้ #o%s#Nคุณสามารถหนีจากคุกใต้ดินได้ #/คุณต้องการที่จะหลบหนี?%d ซ้าย)
+$menu.guardian.dungeon.floor	ชั้น %d
+$menu.guardian.dungeon.npcname	%s ระดับ %d
+$menu.guardian.dungeon.popup.caution0	#เมื่อ# HP ถึง 0ของที่คุณได้รับจะถูกยึดไป
+$menu.guardian.dungeon.popup.caution1	*เรียกเลิกการเดินทางแล้วกลับไปยังห้องคู่กัน.
+$menu.guardian.dungeon.popup.title0	ได้รางวัลแล้ว!
+$menu.guardian.dungeon.popup.title1	ประตูกลับ
+$menu.guardian.dungeonshop.desc.masteronly	#oนายห้องเท่านั้นที่สามารถซื้อได้#N#/#/
+$menu.guardian.dungeonshop.desc.memberonce	#oหนึ่งสำหรับลูกค้าหนึ่งคน#N#/#/
+$menu.guardian.enemy	ศัตรู
+$menu.guardian.list.epranklv	ระดับ %d
+$menu.guardian.list.mission.npc0	ภารกิจสู้วาลชาร์ก
+$menu.guardian.list.mission.npc1	ภารกิจของฟาบิโคร
+$menu.guardian.list.mission.npc2	ภารกิจบาทหลวงที่ลึกลับ
+$menu.guardian.list.mission.npc3	ภารกิจบาฟ็อง
+$menu.guardian.list.mission.npc4	ภารกิจดร.ดีเอเปอร์
+$menu.guardian.list.mission.npc6	ลินดา
+$menu.guardian.list.mission.npc7	ภารกิจเซ็นจิโร
+$menu.guardian.list.newquest	ภารกิจใหม่
+$menu.guardian.list.oldquest	เสร็จสมบูรณ์แล้ว
+$menu.guardian.list.roomname	ชื่อห้อง
+$menu.guardian.list.timelimit	จำกัดเวลา
+$menu.guardian.list.title.npc0	แฟ้มตัวพิมพ์ใหญ่แดง
+$menu.guardian.list.title.npc1	แฟ้มคดีฟาไบโคร
+$menu.guardian.list.title.npc2	แฟ้มคดีนักบวชลึกลับ
+$menu.guardian.list.title.npc3	แฟ้มกรณีของบาฟบง
+$menu.guardian.list.title.npc4	แฟ้มตัวพิมพ์เล็ก/ใหญ่
+$menu.guardian.list.title.npc6	แฟ้มกรณีของลินดา
+$menu.guardian.list.title.npc7	รายชื่อกรณีของเซนจิโร่
+$menu.guardian.list.unitreq	ช่วยเหลือ
+$menu.guardian.list.unitreq.off	ปิด
+$menu.guardian.list.unitreq.on	บน
+$menu.guardian.result.gallipot.buyitem.gm	ซื้อ #o%s#N และใช้มันจะต้องการ #o%d ชนะ#N #/อยากซื้อเหรอ?
+$menu.guardian.result.gallipot.buyitem.rm	ซื้อ #o%s#N และใช้ #b%dเส้นโค้ง#N มันจำเป็น #/คุณซื้อรึเปล่า?
+$menu.guardian.result.gallipot.desc	แตะเมาส์ปุ่มขวาเพื่อเปลี่ยนรายการ
+$menu.guardian.result.gallipot.resmoney.gm	ไม่มีเงินพอที่จะซื้อ #o%s#N.
+$menu.guardian.result.gallipot.resmoney.rm	ไม่มีเงินพอที่จะซื้อ #o%s#N.
+$menu.guardian.result.gallipot.useitem	คุณใช้มั้ย #o%s#N?
+$menu.guardian.result.label.busterbonus	โบนัสทำลาย
+$menu.guardian.result.label.bustered	แก้ไขโครงการหลัก...
+$menu.guardian.result.label.destruction	ความเดิมตอนที่แล้ว...
+$menu.guardian.result.label.energybonus	โบนัสพลังงาน
+$menu.guardian.result.label.floor	ชั้น
+$menu.guardian.result.label.getscore	คะแนนที่เพิ่ม
+$menu.guardian.result.label.pickedkey	เคอร์ตินา...
+$menu.guardian.result.label.rank	อันดับ
+$menu.guardian.result.label.time	เวลา
+$menu.guardian.result.label.total	รวม
+$menu.guardian.result.label.totalscore	คะแนนรวม
+$menu.guardian.result.label.treasures	ความกดดัน...
+$menu.guardian.spellpower	พลังเวท
+$menu.guardian.warning	อนุมัติ!!!
+$menu.guardianenter.label.mission	ชื่อภารกิจ
+$menu.guardianmake.title	สร้างห้องของผู้พิทักษ์
+$menu.guarlist.announce	การประกาศ
+$menu.guarlist.announce0	ต้องการกำลังเสริม
+$menu.guarlist.announce1	ช่วยด้วย!
+$menu.guarlist.announce2	ภารกิจภายใต้อันดับ 3
+$menu.guarlist.announce3	อันดับ 3ถึง 5
+$menu.guarlist.announce4	ลำดับภารกิจเกิน 5
+$menu.item.authadmin	เลื่อนขั้น
+$menu.item.authmember	ลดขั้น
+$menu.item.blacklist	บล็อก
+$menu.item.blacklist_rem	เลิกบล็อก
+$menu.item.changemaster	เปลี่ยนหัวหน้า
+$menu.item.channelmove	วาร์ปไปหา
+$menu.item.chat	แชต
+$menu.item.community	สนทนา
+$menu.item.deletecomment	ลบความคิดเห็น
+$menu.item.deletemail	ลบจดหมาย
+$menu.item.deletethread	ลบกระทู้
+$menu.item.friend	ขอเป็นเพื่อน
+$menu.item.friend_rem	ลบเพื่อน
+$menu.item.game	เชิญ
+$menu.item.goto	ไปหา
+$menu.item.guild	เชิญเข้ากิลด์
+$menu.item.guild_rem	เชิญออก
+$menu.item.hasquest	เควสต์
+$menu.item.info	โปรไฟล์
+$menu.item.invite	คำขอ
+$menu.item.kick	เชิญออก
+$menu.item.mail	เขียนจดหมาย
+$menu.item.myroom	กลับห้องของฉัน
+$menu.item.party	เชิญเข้าปาร์ตี้
+$menu.item.party_call	เรียกปาร์ตี้
+$menu.item.party_disable	ยุบปาร์ตี้
+$menu.item.party_enable	สร้างปาร์ตี้
+$menu.item.party_leave	ออกจากปาร์ตี้
+$menu.item.party_list	รายชื่อปาร์ตี้
+$menu.item.party_make	ตั้งปาร์ตี้
+$menu.item.party_rem	ลบปาร์ตี้
+$menu.item.party_traning	ฝึกกับปาร์ตี้
+$menu.item.party_vs	สู้เป็นปาร์ตี้
+$menu.item.present	ของขวัญ
+$menu.item.quest	เควสต์ใหม่
+$menu.item.trade	ขอแลกเปลี่ยน
+$menu.item.transfermaster	มอบสิทธิ์เจ้าของ
+$menu.megaforce.announce.message	มีการเรียกร้องให้มีการเรียกหากองกำลังทหารเมกะ!
+$menu.megaforce.announce0	หาพันธมิตรเพื่อทำภารกิจ!
+$menu.megaforce.announce1	มีใครพอจะช่วยในภารกิจนี้ได้บ้าง
+$menu.megaforce.announce2	นี่เป็นภารกิจที่ค่อนข้างปลอดภัยมาช่วยฉันหน่อย!
+$menu.megaforce.announce3	ใครมีความมั่นใจพอช่วยได้บ้าง
+$menu.megaforce.announce4	มีใครมีความเชี่ยวชาญในภารกิจยากๆบ้าง
+$menu.megaforce.navigation.roomname	ห้องนำทาง %d
+$menu.playerchat.label.comment	ความเห็น
+$menu.playerchat.label.shortcut	ปุ่มลัด
+$menu.playerchat.title	ตั้งค่าข้อมูลแชต
+$menu.playerequip.caution.privatery	TEST ver. / GM USAGE #/ไอเทมนี้ยังไม่เปิดให้ใช้
+$menu.playerequip.help.introduction	หาซื้อเพิ่มได้ที่ร้านค้า!
+$menu.playerequip.help.stylelvshortages	ระดับประสบการณ์ของสไตล์มันไม่พอ!
+$menu.playerequip.label.parts	เปลี่ยนชิ้นส่วน
+$menu.playerequip.label.skill	สกิล
+$menu.playerequip.label.status	สถานะ
+$menu.playerequip.label.stock	ช่อง
+$menu.playerequip.label.style	สไตล์
+$menu.playerequip.label.stylelevel	ค่าประสบการณ์
+$menu.playerequip.remove	ถอด
+$menu.playerequip.remove.desc	ถอดชิ้นส่วนที่สวมอยู่
+$menu.playerequip.skin	สกิน
+$menu.playerequip.skin.desc	ใช้สกิน
+$menu.playerequip.sort	บันทึกการแก้ไข %s ไหม?
+$menu.playerequip.title	อุปกรณ์ตัวละคร
+$menu.playeritem.medal	เหรียญนำโชค
+$menu.playeritem.money	เงินที่มี
+$menu.playeritem.title	ไอเทมของฉัน
+$menu.playertab.chat	ตั้งค่าแชต
+$menu.playertab.equip	อุปกรณ์ตัวละคร
+$menu.playertab.game	คะแนน
+$menu.playertab.guardian	รายชื่อค่าหัว
+$menu.playertab.item	ไอเทมของฉัน
+$menu.playertab.quest	เควสต์
+$menu.quest.label.collections	รายการที่จะเก็บ
+$menu.quest.label.drop.ticket	เหตุการณ์ที่เพิ่มตั๋วที่มี
+$menu.quest.label.location	สถานที่:
+$menu.quest.label.presenter	ผู้ถาม:
+$menu.quest.label.progress	สถานะ:
+$menu.quest.label.reward	ผลตอบแทน:
+$menu.quest.label.timelimit	จำกัด:
+$menu.quest.label.timelimit.desc	%dชั่วโมง%dนาที (วินาที) ทางซ้าย
+$menu.quest.label.timelimit.none.desc	ไม่จำกัดเวลา
+$menu.quest.title	การหาทางแก้ปัญหา
+$menu.ranking.label.around100	รอบๆตัวคุณท็อป 100
+$menu.ranking.label.duel	การล่าคู่
+$menu.ranking.label.duelscore	คะแนน
+$menu.ranking.label.eptype	ประเภทผู้พิทักษ์แรนนิ่ง:
+$menu.ranking.label.guild	การท่องเที่ยวเป็นประจำของผู้ซื้อ
+$menu.ranking.label.guildtitle	การขุดดินเป็นประจำ %d
+$menu.ranking.label.guildtitletype	การสั่นเป็นประจำของผู้ซื้อ:
+$menu.ranking.label.player	ผู้เล่น
+$menu.ranking.label.progress	คะแนนปัจจุบัน
+$menu.ranking.label.rank	อันดับ
+$menu.ranking.label.score	คะแนน
+$menu.ranking.label.time	เวลา
+$menu.ranking.label.top1000	ด้านบน 1000
+$menu.ranking.label.total	การกระดอนรวม
+$menu.ranking.label.weekly	อันดับรายสัปดาห์
+$menu.ranking.label.weeklytitle	อันดับรายสัปดาห์ที่ %d
+$menu.ranking.outofrank	ยังไม่มีอันดับ
+$menu.ranking.rankformat	ลำดับ %s
+$menu.ranking.title.ranklist	รายชื่อการรันเวย์
+$menu.ranking.title.type	ชนิดการรันเวย์
+$menu.roomlisttab.tournament	ทัวร์นาเมนต์
+$menu.roten.confirm.eraseitem	นำออกจากรายการไหม?
+$menu.roten.confirm.eraselist	นำไอเทมทั้งหมดออก#/จากรายการไหม?
+$menu.roten.item.desc.board	* ป้ายร้าน
+$menu.roten.item.desc.expired	หมดอายุ
+$menu.roten.item.desc.maxregster	จำนวน %d ชิ้น
+$menu.roten.item.desc.remaining	เหลือ %s วัน %s ชม. %s นาที
+$menu.roten.item.desc.tax	ค่าธรรมเนียม %d%%
+$menu.roten.label.ad	ข้อความบนป้าย
+$menu.roten.label.cancel	ยกเลิก
+$menu.roten.label.clear	ล้าง
+$menu.roten.label.closeshop	ปิด
+$menu.roten.label.customer	ผู้เข้าชม
+$menu.roten.label.customers	ผู้เข้าชม %2d คน
+$menu.roten.label.end	ปิด
+$menu.roten.label.initcash	ยอดคงเหลือ
+$menu.roten.label.itemregister	ลงขายไอเทม
+$menu.roten.label.leaveshop	ออกจากร้าน
+$menu.roten.label.listnum	จำนวน %3d/%3d
+$menu.roten.label.maximize	ขยาย
+$menu.roten.label.minimize	ย่อ
+$menu.roten.label.notice	ราคาที่ตั้งตอนลงขายเป็นราคารวมของทุกชิ้นในชุด
+$menu.roten.label.previewtext	ใส่ข้อความที่ต้องการแสดงได้ที่นี่
+$menu.roten.label.reenter	ลงขายใหม่
+$menu.roten.label.register	ลงขาย
+$menu.roten.label.remove	นำออก
+$menu.roten.label.result	ผลลัพธ์
+$menu.roten.label.resultbuy	ยอดคงเหลือหลังซื้อ
+$menu.roten.label.rotenchat	แชตร้านริมทาง
+$menu.roten.label.sales	ยอดขาย
+$menu.roten.label.sellnum	จำนวนที่ขาย
+$menu.roten.label.setprice	ตั้งราคา
+$menu.roten.label.shopkeeper	เจ้าของร้าน
+$menu.roten.label.shopresult	สรุปยอดขาย
+$menu.roten.label.skill	สกิล
+$menu.roten.label.startshop	ตั้งร้านริมทาง
+$menu.roten.label.tax	ค่าธรรมเนียม
+$menu.roten.label.taxwarning	เมื่อขายได้จะหักค่าธรรมเนียม %s%
+$menu.roten.label.titlebuy	ซื้อไอเทม
+$menu.roten.label.titlechoose	เลือกไอเทม
+$menu.roten.label.titlecondition	ร้านริมทาง
+$menu.roten.warning.buyerror	ซื้อไอเทมไม่ได้
+$menu.roten.warning.fullshop	ร้านเต็มแล้ว
+$menu.roten.warning.itemsetnull	ต้องลงขายไอเทมก่อนเปิดร้าน
+$menu.roten.warning.lowrank	อันดับยังไม่ถึงเกณฑ์ซื้อของร้านริมทาง
+$menu.roten.warning.nomore	ลงขายเพิ่มไม่ได้
+$menu.roten.warning.notenough	ไอเทมนี้ขายไม่ได้แล้ว
+$menu.roten.warning.notenoughspace	เปิดร้านไม่ได้ คนรอบข้างเยอะเกินไป
+$menu.roten.warning.shopclosed	เจ้าของปิดร้านแล้ว
+$menu.roten.warning.wrongnum	กำหนดจำนวนที่ขาย
+$menu.roten.warning.wrongvalue	กรุณากรอกราคาที่ถูกต้อง
+$menu.skinbbs.buy.title	ซื้อสกิน
+$menu.skinbbs.confirm.buy	ต้องการซื้อสกินนี้ไหม?
+$menu.skinbbs.consent.agreement	ยอมรับเงื่อนไขข้างต้น
+$menu.skinbbs.consent.title	เงื่อนไขการใช้ป่าสกิน
+$menu.skinbbs.editcomment.title	แก้ไขความเห็น
+$menu.skinbbs.label.beast	สัตว์
+$menu.skinbbs.label.category	หมวดหมู่
+$menu.skinbbs.label.categorychoose	เลือกหมวดหมู่ (1 หรือ 2)
+$menu.skinbbs.label.comment	ความเห็นผู้สร้าง
+$menu.skinbbs.label.commentinsert	กรอกความเห็น
+$menu.skinbbs.label.cool	เท่
+$menu.skinbbs.label.creator	ผู้สร้าง
+$menu.skinbbs.label.cute	น่ารัก
+$menu.skinbbs.label.delete	ลบ
+$menu.skinbbs.label.joke	ตลก
+$menu.skinbbs.label.neworder	ใหม่
+$menu.skinbbs.label.poporder	คะแนนโหวต
+$menu.skinbbs.label.popularity	โหวตแล้ว
+$menu.skinbbs.label.postorder	ใหม่สุดก่อน
+$menu.skinbbs.label.regdate	วันที่
+$menu.skinbbs.label.register	ลงทะเบียน
+$menu.skinbbs.label.robo	หุ่นยนต์
+$menu.skinbbs.label.skinchoose	เลือกสกิน
+$menu.skinbbs.label.terms	เงื่อนไขการใช้
+$menu.skinbbs.label.vote	โหวต
+$menu.skinbbs.label.warning	ต้องใช้ %s เพื่อลงทะเบียน#/จากไฟล์
+$menu.skinbbs.register.title	ลงทะเบียนสกินใหม่
+$menu.skinbbs.sold.palback	ขายสกินที่ลงทะเบียนแล้ว!
+$menu.skinbbs.title	ป่าสกิน
+$menu.skinbbs.warning.alreadyhas	มีสกินนี้อยู่แล้ว
+$menu.skinbbs.warning.cantbuy	ซื้อสกินไม่ได้
+$menu.skinbbs.warning.cantpost	อัปโหลดสกินนี้ไม่ได้
+$menu.skinbbs.warning.extra	อัปโหลดสกินเสริมไม่ได้
+$menu.skinbbs.warning.limit	มีสกินเกินจำนวนที่กำหนด
+$menu.skinbbs.warning.noskin	ยังไม่ได้เลือกสกิน
+$menu.skinbbs.warning.notuser	อัปโหลดได้เฉพาะ#/สกินที่สร้าง#/ด้วยตัวเอง
+$menu.skinbbs.warning.posted	อัปโหลดสกินนี้แล้ว
+$menu.skinbbs.warning.privateavatar	อัปโหลดตัวละครที่ยังไม่เปิดตัวไม่ได้
+$menu.skinbbs.warning.reglimit	ลงทะเบียนสกินครบแล้ว อัปโหลดเพิ่มไม่ได้
+$menu.skinbbs.warning.reglimitone	อัปโหลดสกินครบจำนวนแล้ว
+$menu.skinbbs.warning.skindata	สกินที่ลงทะเบียนมีข้อผิดพลาด#/ระบบจะคืนค่าลงทะเบียนให้#/กรุณาติดต่อทีมงาน
+$menu.skinbbs.warning.voted	คุณโหวตสกินนี้ไปแล้ว
+$menu.skinbbs.warning.voteds	โหวตสกินแล้ว
+$menu.tourenter.err.password	รหัสผ่านผิด
+$menu.tourenter.label.enter	เข้าร่วมเกมนี้ 
+$menu.tourenter.label.invite	การเชื้อเชิญเกมจาก %d
+$menu.tourenter.label.members	ผู้เล่น
+$menu.tourenter.label.password	ต้องการรหัสผ่านเพื่อเข้าห้องนี้
+$menu.tourenter.label.rank	เกรดห้อง
+$menu.tourenter.label.roomname	ชื่อห้อง
+$menu.tourenter.label.tour	ประเภท /ตำแหน่ง
+$menu.tourlist.announce	การประกาศ
+$menu.tourlist.announce0	ต้อนรับทุกคน!
+$menu.tourlist.announce1	ฝึกซ้อมรอบ!
+$menu.tourlist.announce2	เฉพาะนักสู้อ่อนแอ!
+$menu.tourlist.announce3	การต่อสู้ไม่กี่!
+$menu.tourlist.announce4	เข้าไปและสู้!
+$menu.tourlist.automatch.name	จับคู่อัตโนมัติ GAT
+$menu.tourlist.confirm.playback	ปรารถนาที่จะเล่น#/เกมนี้?
+$menu.tourlist.guildbattle.name	GAT การท่องเที่ยวในเกาะ
+$menu.tourlist.info.playbackloading	กำลังโหลดข้อมูล...
+$menu.tourlist.info.skinloading	กำลังโหลดชุดตกแต่ง...
+$menu.tourlist.label.lock	ล็อค
+$menu.tourlist.label.rank	อันดับ
+$menu.tourlist.label.roomid	ลำดับ
+$menu.tourlist.label.roomname	ชื่อห้อง
+$menu.tourlist.label.time	เวลาเริ่ม
+$menu.tourlist.label.tour	ประเภท /ตำแหน่ง
+$menu.tourlist.training.create	ห้องพักที่จะต่อสู้ NPC
+$menu.tourlist.training.name	ฝึกซ้อม GAT
+$menu.tourmake.label.acceptviewer	ดู
+$menu.tourmake.label.formula	การต่อสู้อย่างเป็นทางการ
+$menu.tourmake.label.roomname	ห้อง
+$menu.tourmake.label.voicechat	แชตเสียง
+$menu.tourmake.label.voicechat.all	ทั้งหมด
+$menu.tourmake.label.voicechat.team	ทีม
+$menu.tourmake.roomname	ห้องของ %s
+$menu.tourmake.title	สร้างเกมทัวร์นาเมนต์
+$menu.tourmake.title.mode	การเลือกแบบ
+$menu.tourmake.title.stage	การเลือกบนเวที
+$menu.tourmake.title2	เปลี่ยนการตั้งค่าการทัวร์
+$menu.tourquickjoin.flags.0	เพื่อน
+$menu.tourquickjoin.flags.1	สมาชิกกิลด์
+$menu.tourquickjoin.flags.2	คนมากมาย
+$menu.tourquickjoin.grade.0	ไม่สน
+$menu.tourquickjoin.grade.1	ระดับการปิด
+$menu.tourquickjoin.grade.2	ระดับสูง
+$menu.tourquickjoin.grade.3	ระดับต่ำ
+$menu.tourquickjoin.info.noroom	ไม่พบห้อง 
+$menu.tourquickjoin.label.flags	ห้องพักกับ
+$menu.tourquickjoin.label.game	โหมดเกม
+$menu.tourquickjoin.label.grade	เกรดห้อง
+$menu.tourquickjoin.title	ตั้งค่ารายการด่วน
+$menu.wantedlist.label.class	%s-แคสต้องการ
+$menu.wantedlist.label.listlv	ระดับ %d
+$menu.wantedlist.label.num	จำนวนของการจับกุม %d  /  %d
+$menu.wantedlist.label.reward	รางวัล
+$menu.wantedlist.title	รายชื่อค่าหัว
+$mixmachine.confirm.stock.clear	ต้องการยกเลิกเนื้อหาที่เลือกไว้ทั้งหมดหรือไม่?
+$mixmachine.force.bar	%d-%d ระดับ %d (%d%%)
+$mixmachine.force.lock	ค่าล็อก %d W (%d/%d)
+$mixmachine.label.accs	อัปเกรดเครื่องประดับ
+$mixmachine.label.force	ค่าของพลังในการสังเคราะห์
+$mixmachine.label.mix	เพิ่มเติม
+$mixmachine.label.potential.accs	ปลุกพลังเครื่องประดับ 
+$mixmachine.label.potential.help.support_item	%s (%d ในครอบครอง)เป็นสิ่งจำเป็น
+$mixmachine.label.potential.use_ticket	ให้ %s (%d ส่วนที่เหลือ)?
+$mixmachine.label.potential.use_ticket_w	ให้ %s (%d เหลือ)และ %dW?
+$mixmachine.label.stock	ช่อง
+$mixmachine.lock.row.inherited	%s  %s (เสียงไอ)
+$mixmachine.nonskill	ไม่มี
+$mixmachine.result.label.force	พลังการสังเคราะห์
+$mixmachine.result.label.retry	ลองใหม่
+$mixmachine.result.label.skill	ทักษะการตกแต่ง
+$mixmachine.result.title	ผลการสังเคราะห์
+$mixmachine.title1	เครื่องผสมหมายเลข 53
+$mixmachine.title2	เครื่องผสมหมายเลข 54
+$myroom.confirm.clearfurnitures	เก็บของในห้องทั้งหมดไหม?
+$myroom.confirm.comment	เขียนบนกระดานไหม?
+$myroom.confirm.officialwebsite	เปิดเว็บไซต์ทางการไหม?
+$myroom.confirm.sns	เปิดโซเชียลของ %s ไหม?
+$myroom.desc.officialwebsite	เปิดเว็บไซต์ทางการ
+$myroom.desc.ownercomment	ยินดีต้อนรับ! เขียนคำทักทายได้ที่ [ตั้งค่าห้อง] หรือตกแต่งห้องได้ที่ [จัดห้อง]
+$myroom.desc.skintryon1	ไปที่หน้าแก้ไขสกิน
+$myroom.desc.skintryon2	เมื่อปิดหน้าแก้ไขสกิน#/คุณจะสวมสกิน#/ที่กำลังสร้างอยู่
+$myroom.desc.skintryon3	#y*#N โปรดทราบว่าสกินที่คุณกำลังลองอยู่#/จะถูกถอดออกเมื่อคุณ#/ย้ายไปพื้นที่อื่นหรือเปลี่ยน#/อุปกรณ์
+$myroom.help.chime	มีแขกมาเยี่ยมห้อง!
+$myroom.imageedit	แก้ไขภาพ
+$myroom.kdjp.confirm.addtrack	ยาเสพติดใหม่?
+$myroom.kdjp.confirm.clearpattern	ล้างแพตเทิร์น?
+$myroom.kdjp.confirm.clearsong	ล้างเพลง?
+$myroom.kdjp.confirm.deletetrack	เดเลตแทรค?
+$myroom.kdjp.label.attack	โจมตี
+$myroom.kdjp.label.bits	บิต
+$myroom.kdjp.label.cancel	ยกเลิก
+$myroom.kdjp.label.chorus	คอรัส
+$myroom.kdjp.label.clearptn	ล้างรูปแบบ
+$myroom.kdjp.label.clearsong	ล้างเพลง
+$myroom.kdjp.label.color	สี
+$myroom.kdjp.label.copy	คัดลอก
+$myroom.kdjp.label.copyptn	คัดลอกรูปแบบ
+$myroom.kdjp.label.copysong	คัดลอกเพลง
+$myroom.kdjp.label.cutoff	ความถี่ตัด
+$myroom.kdjp.label.decay	ลดระดับ
+$myroom.kdjp.label.delay	หน่วง
+$myroom.kdjp.label.depth	ความลึก
+$myroom.kdjp.label.drumsetlist	ชุดกลอง
+$myroom.kdjp.label.drumtrk	แทร็กกลอง
+$myroom.kdjp.label.dualosc	ออสซิลเลเตอร์คู่
+$myroom.kdjp.label.fmring	ริง FM
+$myroom.kdjp.label.gride	เลนส์
+$myroom.kdjp.label.hall	ห้องโถง
+$myroom.kdjp.label.legato	เลกาโต
+$myroom.kdjp.label.level	ระดับ
+$myroom.kdjp.label.linear	เชิงเส้น
+$myroom.kdjp.label.looppos	จุดวน
+$myroom.kdjp.label.masterfx	เอฟเฟกต์หลัก
+$myroom.kdjp.label.mode	โหมด
+$myroom.kdjp.label.modulator	โมดูเลเตอร์
+$myroom.kdjp.label.muteg	ม.ค.
+$myroom.kdjp.label.name	ชื่อ
+$myroom.kdjp.label.noise	เสียงรบกวน
+$myroom.kdjp.label.noisecol	ไม่มีการติดต่อ
+$myroom.kdjp.label.noiselv	นิวสเลฟ
+$myroom.kdjp.label.octave	อ็อกเทฟ
+$myroom.kdjp.label.off	ปิด
+$myroom.kdjp.label.ok	ตกลง
+$myroom.kdjp.label.open	เปิด
+$myroom.kdjp.label.opengam	เปิดแฟ้ม GAM
+$myroom.kdjp.label.pan	แพนเสียง
+$myroom.kdjp.label.paste	วาง
+$myroom.kdjp.label.pattern	รูปแบบ
+$myroom.kdjp.label.pingpong	ปิงปอง
+$myroom.kdjp.label.pitch	ระดับเสียง
+$myroom.kdjp.label.pulse	พัลส์
+$myroom.kdjp.label.random	สุ่ม
+$myroom.kdjp.label.rec	บันทึก
+$myroom.kdjp.label.reverb	เสียงก้อง
+$myroom.kdjp.label.room	ห้อง
+$myroom.kdjp.label.rows	แถว
+$myroom.kdjp.label.save	บันทึก
+$myroom.kdjp.label.savegam	บันทึกแฟ้ม GAM
+$myroom.kdjp.label.sustain	ค้างเสียง
+$myroom.kdjp.label.swing	สวิง
+$myroom.kdjp.label.switch	สลับ
+$myroom.kdjp.label.synth	ซินธ์
+$myroom.kdjp.label.synthtrk	แทร็กซินธ์
+$myroom.kdjp.label.track	แทร็ก
+$myroom.kdjp.label.tune	ปรับเสียง
+$myroom.kdjp.label.type	ประเภท
+$myroom.kdjp.label.unison	ยูนิซอน
+$myroom.kdjp.label.velocity	ชัยชนะ
+$myroom.kdjp.label.voice	เสียง
+$myroom.kdjp.label.voicelist	รายการเสียง
+$myroom.kdjp.label.vol	เสียง
+$myroom.kdjp.label.volume	ระดับเสียง
+$myroom.kdjp.label.vowel	สระ
+$myroom.label.bbs	กระดานข้อความ
+$myroom.label.bgcolor	สีพื้นหลัง
+$myroom.label.changeroom	เปลี่ยนห้อง
+$myroom.label.commentclosed	ไม่อนุญาตให้โพสต์
+$myroom.label.commentlv	ความเห็น
+$myroom.label.enterlv	เข้าห้องได้
+$myroom.label.friendlist	รายชื่อเพื่อน
+$myroom.label.friendlistclosed	ซ่อนรายชื่อเพื่อนไว้
+$myroom.label.friendlv	แสดงรายชื่อเพื่อน
+$myroom.label.fullfurnitures	เฟอร์นิเจอร์เต็มแล้ว
+$myroom.label.furniturelist	เฟอร์นิเจอร์
+$myroom.label.myroombgm	เพลงในห้อง
+$myroom.label.name	ห้องของ %s
+$myroom.label.ownercomment	แนะนำห้อง
+$myroom.label.roomparam	ของ %d ชิ้น คน %d คน
+$myroom.label.setting	ตั้งค่าห้อง
+$myroom.label.skinedit	แก้ไขสกิน
+$myroom.label.skinedit.chat.off	ปิดแชต
+$myroom.label.skinedit.chat.on	เปิดแชต
+$myroom.label.todaysvisitornum	วันนี้
+$myroom.label.visitorlog	ประวัติผู้เยี่ยมชม
+$myroom.label.visitornum	ผู้เยี่ยมชมรวม
+$myroom.label.write	เขียน
+$myroom.label.yourroom	ห้องของคุณ
+$myroom.mannequin.label.title	แต่งตัว
+$navigation.button.confirm	คุณอยากเห็นแผน UI มั้ย?
+$navigation.button.desc	การอธิบายการเล่น
+$newname.desc.changename	การรวมเซิร์ฟเวอร์เสร็จสมบูรณ์แล้ว#/กรุณาเปลี่ยนชื่อผู้เล่นของคุณ#/เนื่องจากผู้เล่นคนอื่นได้ลงทะเบียนชื่อนั้นไปแล้ว
+$newname.label.changename	เปลี่ยนชื่อ
+$notice.gacha.msg	#b%s#N ได้ #r%s#N โดย#/หมัดลัคกี้ในตลาดไพรม์!
+$notice.gacha.msg.chat	#o%s#N ได้ #r%s#N โดย#/โชคดีจัง!
+$notice.gacha.msg0	ยินดีด้วย!#/
+$notice.gacha.msg1	วิเศษเลยยินดีด้วย#/
+$notice.gacha.msg2	เยี่ยมยินดีด้วย#/
+$notice.gacha.msg3	เยี่ยมยินดีด้วย#/
+$notice.title	ประกาศ
+$npcgacha.mail.message1	ของขวัญจากแคทธี: %s
+$npcintro.title	แนะนำอักขระ
+$oneplay.label.chara	เลือกอักขระ
+$oneplay.label.gamemode	เลือกโหมดเกม
+$oneplay.title	ฝึกด้วยตัวเอง
+$partymenu.def_partyname	%s งานเลี้ยง
+$partymenu.label.create	ตั้งปาร์ตี้
+$partymenu.label.maxmembernum	จำนวนสูงสุด:
+$partymenu.label.memberlist	สมาชิกพรรค
+$partymenu.label.name	ชื่อพรรค:
+$partymenu.label.partylist	รายชื่อปาร์ตี้
+$partytraining.fail.infight	คุณไม่สามารถย้ายไปที่ห้องโถงฝึกในขณะที่อยู่ในการแข่งขัน
+$penalty.confirm.logout	คุณถูกบังคับให้ออกจากระบบ
+$penalty.confirm.restrict_login	ล็อกอินถูกจำกัดให้ออกจากเกม
+$pointitem0.desc	รับ %s เอาชนะชนะ
+$pointitem0.icon	/ไอซอน/เท็ก/วิน.กิจิ
+$pointitem0.name	%s ชนะ
+$pointitem1.desc	รับ %s ทวนเข็มนาฬิกา
+$pointitem1.icon	/ไอซอน/เท็ก/คูริเตอะกิ
+$pointitem1.name	%s เส้นโค้ง
+$practice.clear	ล้าง
+$practice.npc_0	ลบ NPC ปัจจุบัน
+$practice.npc_1	เรียก NPC กลุ่มแรก
+$practice.npc_2	เรียก NPC กลุ่มที่สอง
+$practice.npc_3	เรียก NPC กลุ่มที่สาม
+$practicenpcget.title	เพิ่ม NPC ฝึกซ้อมใหม่แล้ว!
+$profile.confirm.myroom	ท่านอยากจะไปเยี่ยม#/ห้องฉัน?
+$profile.help.equipment	เปลี่ยนอุปกรณ์ของคุณ
+$profile.help.myroom	ไปที่ห้องของฉัน
+$profile.help.rec	แสดงคะแนนของคุณ
+$profile.label.comment	ความเห็น
+$profile.label.def	ป้องกัน
+$profile.label.guild	กิลด์
+$profile.label.jmp	กระโดด
+$profile.label.league	ลีก
+$profile.label.point	แต้ม
+$profile.label.score	คะแนน
+$profile.label.spd	ความเร็ว
+$profile.label.str	พลัง
+$profile.label.tec	เทคนิค
+$quanquan.label.desc	เลือกจำนวนเครสเซนต์ที่ต้องการเติม
+$quanquan.label.point	บัตรพิเศษ
+$quanquan.title	เติมเครสเซนต์
+$quest.itemcollect.label.collect	แต้มของคุณ
+$quest.itemcollect.label.name	ชื่อเควสต์
+$quest.itemcollect.label.target	จำนวนที่ต้องเก็บ
+$quest.itemcollect.label.total	แต้มรวมทุกคน
+$quest.itemcollect.mail.message1	ของขวัญเควสต์ [%s] %s
+$quest.itemcollect.mail.message2	ไอเทมเต็มแล้ว ระบบจึงส่งของทางจดหมาย
+$quest.itemcollect.title	ความคืบหน้าการเก็บไอเทมเควสต์
+$quest.ranking.event.list.label.desc	รายละเอียด
+$quest.ranking.event.list.label.period	ระยะ:
+$quest.ranking.event.list.title0	อนุสาวรีย์ที่เกิดขึ้นกับปีก
+$quest.ranking.giveitem.desc	สะสมรายการ
+$quest.ranking.help.quest	แสดงจำนวนที่ทุกคนรวมไว้ในการจัดอันดับ
+$quest.ranking.help.quest75	แสดงจุดที่ทุกคนเก็บมาในการจัดอันดับ
+$quest.ranking.help.quest76	แสดงจุดที่ทุกคนเก็บมาในการจัดอันดับ
+$quest.ranking.label.num	หมายเลขสะสม
+$quest.ranking.label.point	จุดสะสม
+$quest.ranking.label.times	เดอะ %d เวลา
+$quest.tradecollect.reward	รางวัลรันซ์ %d
+$quest197.itemcollect.label.collect	จุดที่คุณได้รับ
+$quest197.itemcollect.label.total	ทุกๆคนได้รับ
+$quest409.itemcollect.label.collect	จุดที่คุณได้รับ
+$quest409.itemcollect.label.total	ทุกๆคนได้รับ
+$quest60.itemcollect.label.collect	จุดที่คุณได้รวบรวม
+$quest60.itemcollect.label.target	–จุดที่จำเป็นสำหรับความสำเร็จ
+$quest60.itemcollect.label.total	–จุดรวม
+$quest606.itemcollect.label.collect	จุดที่คุณได้รับ
+$quest606.itemcollect.label.total	ทุกๆคนได้รับ
+$quest704.itemcollect.label.collect	จุดที่คุณได้รับ
+$quest704.itemcollect.label.total	ทุกๆคนได้รับ
+$quest733.itemcollect.label.collect	จุดสำคัญของคุณ
+$quest733.itemcollect.label.total	สืบค้นเมื่อ:
+$quest75.itemcollect.label.collect	จุดที่คุณได้รวบรวม
+$quest75.itemcollect.label.target	–จุดที่จำเป็นสำหรับความสำเร็จ
+$quest75.itemcollect.label.total	–จุดรวม
+$quest76.itemcollect.label.collect	แต้มของคุณ
+$quest76.itemcollect.label.target	–จุดที่จำเป็นสำหรับความสำเร็จ
+$quest76.itemcollect.label.total	ชี้ไปที่ที่ทุกคนสะสม
+$quest763.itemcollect.label.collect	จุดสำคัญของคุณ
+$quest763.itemcollect.label.total	สืบค้นเมื่อ:
+$questionary.choice	โปรดเลือกจากรายการต่อไปนี้
+$questionary.confirm.break	ยกเลิกการสำรวจโอเค?
+$questionary.confirm.cancel	คุณต้องการจะยกเลิกรายการที่เลือกไว้ในปัจจุบันหรือไม่?
+$questionary.confirm.preview	คุณต้องการจะดูตัวอย่างของรายการหรือไม่?
+$questionary.confirm.select	คุณแน่ใจหรือว่าเลือกรายการนี้?
+$questionary.confirm.vote	ตอบคำถามสำหรับการสำรวจกับการเลือกปัจจุบันของคุณโอเค?
+$questionary.info.error.vote	เกิดข้อผิดพลาดโปรดลงคะแนนอีกครั้ง
+$questionary.search	ค้นหา:
+$questionary.select	รายการที่เลือก
+$questionary.send	คุณจะตอบคำถามนี้ในการสำรวจ.
+$questionary.title	สำรวจ
+$questprogress.title	ดำเนินการค้นหา!
+$questshop.buy.confirm	ซื้อ %s สำหรับ %d%s ?
+$questshop.difficulty.1	ง่ายมาก
+$questshop.difficulty.2	ง่าย
+$questshop.difficulty.3	ปกติ
+$questshop.difficulty.4	ยาก
+$questshop.difficulty.5	ยากมาก
+$questshop.episode.title	ภารกิจการซื้อ
+$questshop.error.lessmoney	เงินจำนวนไม่พอ!
+$questshop.getprize.title	การเลือกรางวัล
+$questshop.help.questmenu	กรองโดยแต่ละการค้นหา
+$questshop.kind.all	ทั้งหมด
+$questshop.mail.message1	รางวัลสำหรับการทำให้สมบูรณ์: %s
+$questshop.mail.message2	สิ่งที่ส่งไปยังตู้ไปรษณีย์ของคุณเพราะมันมีขีดจำกัดในการขนของมัน.
+$questshop.mail.notice	มีการส่งรางวัลไปที่ตู้ไปรษณีย์ของคุณเนื่องจากของบางอย่างมีขีดจำกัดในการขนของ.
+$questshop.prize.episode.clear	รางวัลเรื่อง
+$questshop.prize.episode.failed	รางวัลภารกิจ (1จะได้รับเลือกอย่างสุ่ม)
+$questshop.prize.quest.item	รายการที่ได้รับรางวัล
+$questshop.prize.quest.money	รางวัล WIN
+$questshop.prize.quest.score	ได้รับรางวัล
+$questshop.quest.title	เรื่องราวการซื้อ
+$questshop.select.episode.desc	คุณอาจท้าทายงานมอบหมายเหล่านั้นได้โดยไม่รอช้า.
+$questshop.select.episode.title	ภารกิจ
+$questshop.select.quest.desc	คุณสามารถซื้อเรื่องราวได้เรื่องเล่าประกอบด้วยภารกิจหลายๆภารกิจคุณจะได้รับรางวัลเมื่อภารกิจเหล่านี้เสร็จสิ้น
+$questshop.select.quest.title	เรื่องราว
+$rank.desc.complete	สภาพการณ์เป็นเช่นไร?
+$rank.desc.con	เงื่อนไขการรับ:
+$rank.desc.first	ลบทั้งเธรด
+$rank.desc.next	วิ่งพุ่งขึ้นไป %s!
+$rank.desc.prog0	ชื่อเพลงเพื่อเป็นเกียรติที่คุณได้รับรางวัล %s ครั้งในแถวในนัด
+$rank.desc.prog0.curr	ปัจจุบัน %s ชนะรวดเดียว!
+$rank.desc.prog0.goal	%s ชนะในนัดที่ 1
+$rank.desc.prog1	ชื่อเพลงเพื่อเป็นเกียรติที่เจ้าแพ้ %s คนในแถวในการต่อสู้ถนน
+$rank.desc.prog1.curr	ปัจจุบันขึ้นกับ %s คนถูกฆ่ารวด!
+$rank.desc.prog1.goal	%d คนถูกฆ่าในแถวในการต่อสู้ถนน
+$rank.desc.prog2	ชื่อเรื่องเพื่อเป็นเกียรติที่ท่านได้รับ %s เพื่อน
+$rank.desc.prog2.curr	ปัจจุบัน %s เพื่อน!
+$rank.desc.prog2.goal	สร้าง %s เพื่อน
+$rank.desc.prog3	ชื่อเล่นเพื่อเป็นเกียรติที่ได้มี %s ผู้มาเยือนที่ห้องฉัน
+$rank.desc.prog3.curr	ปัจจุบัน %s ผู้มาเยือน!
+$rank.desc.prog3.goal	%s ผู้มาเยี่ยมที่ห้องของฉัน
+$rank.desc.prog4	ชื่อเพลงเพื่อเป็นเกียรติที่เจ้ามีฝีมือ %s ระดับประสบการณ์ของสไตล์
+$rank.desc.prog4.curr	ท่านเก่งกาจ %s สไตล์!
+$rank.desc.prog4.goal	อาจารย์ %s ชนิดของรูปแบบ
+$rank.desc.reqscore	คะแนนที่ต้องการ: %s
+$rank.desc.scorerate	อัตราคะแนน: %s%%
+$rank.list.confirm	คุณอยากลองมั้ย?
+$rank.list.popup.con	เงื่อนไขการรับ:#/
+$rank.list.popup.prog0	ชนะ #o%s คูณ #N ในแถว#r คู่กัน#N #/จำนวนของคะแนนติดต่อกันจนถึงตอนนี้ไม่สำคัญ
+$rank.list.popup.prog1	พ่ายแพ้ #o%s ผู้คน#N ใน #rการต่อสู้บนถนน#N ก่อนที่จะพ่ายแพ้
+$rank.list.popup.prog2	สร้าง #o%s เพื่อน#N #/ถามคนแปลกหน้าไม่ได้นับ!
+$rank.list.popup.prog3	เชิญ #o%s ผู้คน #N ถึง #rห้องฉัน#N
+$rank.list.popup.prog4	ได้โปรดอาจารย์ #o%s#N#r สไตล์#N
+$rank.list.popup.req	ค่าธรรมเนียมการท้า
+$rank.list.title	ความท้าทายของหัวเรื่อง
+$records.game0	คะแนนรวม
+$records.game1	GAT ตรงกันส่วนบุคคล
+$records.game10	การสู้สุนัขแต่ละตัว
+$records.game11	ทีมต่อสู้สุนัข
+$records.game2	GAT ตรงกันกับทีม
+$records.game3	ผู้พิทักษ์ 
+$records.game4	การต่อสู้บนถนน
+$records.game5	คู่
+$records.header.game	บันทึกโหมดเกม
+$records.header.style	บันทึกรูปแบบ
+$records.label.atkpt	DMG ที่สร้าง
+$records.label.diept	ตาย
+$records.label.dmgpt	DMG ที่ได้รับ
+$records.label.exp	EXP ระดับ
+$records.label.gamemode	โหมดเกม
+$records.label.killpt	ถูกฆ่า
+$records.label.level	ระดับ
+$records.label.num	รายการทั้งหมด
+$records.label.score	คะแนน
+$records.label.style	สไตล์
+$records.label.winrate	อัตรา
+$records.title	บันทึกเกม
+$rmcharge.err	#cเติม Crescent ไม่สำเร็จ#N#/โปรดติดต่อเราผ่านเว็บไซต์ GetAmped2 -Support-
+$rmcharge.info	ครีดถูกชาร์จดังต่อไปนี้; #/ขอบคุณที่ซื้อให้
+$rmcharge.label.get	ซื้อ
+$rmcharge.label.total	ปรับสมดุลใหม่
+$rmcharge.label.viplevel	คุณอยู่ในขณะนี้ #B[%s]#N.
+$rmcharge.label.vippoint	รวม VIP จุด:
+$rmcharge.start	กำลังโหลดรายการของคุณ...
+$rmcharge.start.info	เรายืนยันการค้าขายของคุณแล้ว#/กดตกลงเพื่อเพิ่มควาร์ตในสมดุลปัจจุบันของคุณ#/มันต้องใช้เวลาสักหน่อยสำหรับสิ่งนี้#/ดังนั้นโปรดรอจนกระทั่งมันเสร็จสมบูรณ์หลังจากที่คุณกดปุ่มตกลง
+$rmcharge.title	การซื้อเสร็จสมบูรณ์แล้ว
+$rmchargeweb.info	เปิดเว็บไซต์เพื่อซื้อเครนต์เมื่อคุณซื้อเสร็จและดูหน้ายืนยันการชำระเงินให้ปิดกล่องโต้ตอบนี้
+$rmchargeweb.label.get	กำลังตรวจสอบการเติม Crescent...
+$rmchargeweb.title	ซื้อเครสเซนต์
+$score.label.bonus	โบนุสพิเศษ
+$score.label.duelgetscore	เรตติ้งที่ควรใช้
+$score.label.duelnext	จนกว่าจะถึงวันถัดไป
+$score.label.getscore	คะแนนที่เพิ่ม
+$score.label.next	จนกว่าจะถึงวันถัดไป
+$score.label.questprogress	จุดที่อ้างถึง
+$score.label.rank	รังปัจจุบัน
+$score.label.rankup	%s มันกระสับกระส่าย!
+$score.label.toquestmaster	จนกว่าจะทำการค้นหาเสร็จ
+$score.label.totalranking	(ไม่.%s )
+$score.label.totalscore	คะแนนรวม
+$scoreget.title	ได้คะแนน!
+$serial.itemget.title	รับไอเทมแล้ว!!!
+$serial.mail.message1	บริการจดหมายไอเทมกุญแจ:
+$serial.mail.message2	คุณเกินขีดจำกัดของรายการเมื่อคุณนำมันกลับมาใช้เป็นรหัสกุญแจดังนั้นของเหล่านั้นจึงถูกส่งมาทางไปรษณีย์
+$serial.mailget.desc	*คุณทำเกินขีดจำกัดของสิ่งต่างๆดังนั้นของเหล่านั้นจึงถูกส่งทางไปรษณีย์.
+$serialinput.info	โปรดป้อนรหัสกุญแจที่คุณมี
+$serialinput.title	ป้อนรหัสกุญแจ
+$setting.button.back	กลับ
+$setting.ctrl.action	เคลื่อนที่
+$setting.ctrl.action.aim	AIM เล็งเป้าหมาย
+$setting.ctrl.action.atk	ATK1, ATK2 โจมตี
+$setting.ctrl.action.jump	JUMP กระโดด
+$setting.ctrl.action.wp	WP ใช้อาวุธ
+$setting.ctrl.change.err	เปลี่ยนปุ่มนี้ไม่ได้
+$setting.ctrl.device	อุปกรณ์ควบคุม
+$setting.ctrl.device.gamepad	จอยเกม
+$setting.ctrl.device.keyboard	แป้นพิมพ์
+$setting.ctrl.devicename	ชื่ออุปกรณ์ %s
+$setting.ctrl.exp	* การตั้งค่าจะมีผลเมื่อเข้าด่านใหม่
+$setting.ctrl.forcefeedback	ระบบสั่น
+$setting.ctrl.gamepad	จอยเกม
+$setting.ctrl.guard	ป้องกัน
+$setting.ctrl.guard.auto	อัตโนมัติ
+$setting.ctrl.guard.manual	กำหนดเอง
+$setting.ctrl.initbtn	ค่าเริ่มต้น
+$setting.ctrl.initbtn.confirm	ต้องการคืนค่า#/เริ่มต้นไหม?
+$setting.ctrl.input	กดปุ่มที่ต้องการตั้งค่า
+$setting.ctrl.input.err	กำหนดปุ่มนี้ไม่ได้
+$setting.ctrl.keyboard.down	ลง
+$setting.ctrl.keyboard.left	ซ้าย
+$setting.ctrl.keyboard.right	ขวา
+$setting.ctrl.keyboard.up	ขึ้น
+$setting.ctrl.label.aim	เล็ง
+$setting.ctrl.label.aim+atk1	เล็ง+เบา
+$setting.ctrl.label.aim+atk1+atk2	เล็ง+เบา+หนัก
+$setting.ctrl.label.aim+atk2	เล็ง+หนัก
+$setting.ctrl.label.atk1	โจมตีเบา
+$setting.ctrl.label.atk1+atk2	เบา+หนัก
+$setting.ctrl.label.atk2	โจมตีหนัก
+$setting.ctrl.label.jump	กระโดด
+$setting.ctrl.label.wp	อาวุธ
+$setting.ctrl.shortcut	ปุ่มลัด
+$setting.ctrl.shortcut.capture	จับภาพหน้าจอ
+$setting.ctrl.shortcut.chat	ใช้แชต
+$setting.ctrl.shortcut.chatlog	แสดงประวัติแชต
+$setting.ctrl.shortcut.chatormove	สลับแชต / เดิน
+$setting.ctrl.teamaim	ล็อกเป้าเพื่อนร่วมทีม
+$setting.ctrl.teamaim.off	ไม่
+$setting.ctrl.teamaim.on	ใช่
+$setting.ctrl.used.err	ปุ่มนี้กำหนดให้ใช้ท่าแล้ว
+$setting.gfx.aa	ลบรอยหยัก
+$setting.gfx.draw	ตั้งค่ารายละเอียด
+$setting.gfx.dynamiccamera	กล้องเคลื่อนไหว
+$setting.gfx.dynamiccamera.off	ไม่
+$setting.gfx.dynamiccamera.on	ใช่
+$setting.gfx.edge	แสดงเส้นขอบ
+$setting.gfx.effect	เอฟเฟกต์
+$setting.gfx.effect.detail	ละเอียด
+$setting.gfx.effect.draft	เรียบง่าย
+$setting.gfx.finish_url	เปิดเว็บไซต์เมื่อปิดเกม
+$setting.gfx.help	แสดงคำแนะนำ
+$setting.gfx.help.always	ตลอดเวลา
+$setting.gfx.help.mouseover	เมื่อชี้
+$setting.gfx.name_disp	แสดงชื่อ
+$setting.gfx.name_disp.always	ตลอดเวลา
+$setting.gfx.name_disp.mouseover	เมื่อชี้
+$setting.gfx.performance	การแสดงผล
+$setting.gfx.performance.normal	ปกติ
+$setting.gfx.performance.quality	คุณภาพสูง
+$setting.gfx.performance.speed	เน้นความเร็ว
+$setting.gfx.postefx	เอฟเฟกต์เพิ่มเติม
+$setting.gfx.screen	ตั้งค่าหน้าจอ
+$setting.gfx.screen.desc	* ความละเอียดจะเปลี่ยนเมื่อเปิดเกมใหม่
+$setting.gfx.screen.full	เต็มจอ
+$setting.gfx.screen.mode	โหมดหน้าต่าง
+$setting.gfx.screen.reso	ความละเอียด
+$setting.gfx.screen.saved	การเปลี่ยนแปลงจะมีผลเมื่อเปิดเกมใหม่
+$setting.gfx.screen.window	หน้าต่าง
+$setting.gfx.shadow	แสดงเงา
+$setting.gfx.skipmode	ข้าม
+$setting.gfx.skipmode.click	แตะ
+$setting.gfx.skipmode.press	กดค้าง
+$setting.gfx.tourstyle	แสดงการแข่งขัน
+$setting.gfx.tourstyle.normal	ปกติ
+$setting.gfx.tourstyle.street	แบบสตรีต
+$setting.gfx.vertcompress	ย่อหน้าต่าง 3 มิติในเมนู
+$setting.info.title	ข้อมูลเกม
+$setting.label.title	ตั้งค่าเกม
+$setting.sound.bgm	เลือกเพลง
+$setting.sound.bgmvolume	เพลงประกอบ
+$setting.sound.off	ปิด
+$setting.sound.sevolume	เสียงเอฟเฟกต์
+$setting.sound.voicevolume	เสียงตัวละคร
+$setting.sound.volume	ระดับเสียง
+$setting.tab.1	กราฟิก
+$setting.tab.2	การควบคุม
+$setting.tab.3	เสียง
+$setting.tab.4	การเชื่อมต่อ
+$setting.tab.5	เสียงพูด
+$setting.tab.6	ข้อมูลเกม
+$setting.voicechat	ตั้งค่าแชตเสียง
+$setting.voicechat.caution	* หากแชตเสียงไม่ได้ อาจต้องตั้งค่าการส่งต่อพอร์ต UDP 23456 ทั้ง WAN และ LAN แล้วเปิดเกมใหม่
+$setting.voicechat.threshold	ความไวไมค์
+$setting.voicechat.type	แชตเสียง
+$setting.voicechat.type.disabled	ปิด
+$setting.voicechat.type.recvonly	รับเท่านั้น
+$setting.voicechat.type.sendrecv	ส่งและรับ
+$setting.voicechat.voicechange	เปลี่ยนเสียง
+$setting.voicechat.volume	ระดับเสียง
+$shop.caution.buy	#K* ข้อควรระวัง#N#Aเมื่อซื้อแล้วจะยกเลิกหรือขอเงินคืนไม่ได้ โปรดตรวจสอบก่อนซื้อ
+$shop.confirm.clearcart	ล้างรถเข็นไหม?
+$shop.confirm.dynamicgacha	หมุนกาชา %d ครั้ง
+$shop.confirm.exit	ยังซื้อของไม่เสร็จ ออกจากร้านไหม?
+$shop.confirm.gacha1	สุ่มรางวัล#/หนึ่งครั้ง
+$shop.confirm.gacha1.free	สุ่มฟรีหนึ่งครั้ง!
+$shop.confirm.gacha5	สุ่มรางวัล#/%d ครั้ง
+$shop.confirm.gachaname	แคปซูลแอมป์
+$shop.confirm.noticket.gacha1	ใช้เครสเซนต์สุ่มรางวัลหนึ่งครั้ง
+$shop.confirm.noticket.gacha1.win	ใช้วินสุ่มรางวัลหนึ่งครั้ง
+$shop.confirm.quittry	เมื่อเข้าแก้ไขตัวละคร ของที่ลองสวมจะถูกถอดออก
+$shop.confirm.rmcharge	เปิดหน้าซื้อเครสเซนต์
+$shop.confirm.ticket.dynamicgacha	ใช้บัตรหมุนกาชา %d ครั้ง
+$shop.confirm.ticket.gacha1	ใช้บัตรสุ่มรางวัลหนึ่งครั้ง
+$shop.confirm.ticket.skinup.bymoney	ชำระค่าอัปโหลดไหม?
+$shop.confirm.ticket.skinup.nomal	ใช้บัตร#/อัปโหลดสกินไหม?#/(เหลือ %d ใบ)
+$shop.confirm.ticket.skinup.sp	ใช้บัตร#/อัปโหลดสกิน SP ไหม?#/(เหลือ %d ใบ)
+$shop.confirm.tutorial.itemnum	ในบทฝึกซื้อเครื่องประดับได้หนึ่งชิ้น
+$shop.confirm.tutorial.itemnum2	ในบทฝึกซื้อเครื่องประดับได้ไม่เกิน %d ชิ้น
+$shop.confirm.unwearable	สไตล์ปัจจุบันใช้สิ่งนี้ไม่ได้
+$shop.err.differentversion	ข้อมูลร้านค้าล้าสมัย
+$shop.err.dirtyword	ชื่อนี้มีคำไม่เหมาะสม
+$shop.err.dupguildname	ชื่อกิลด์นี้ถูกใช้แล้ว
+$shop.err.invalidskinfile	ไฟล์ไม่ถูกต้อง
+$shop.err.lessmoney	เงินไม่พอ
+$shop.err.lessticket	บัตรไม่พอ
+$shop.err.noreleaseavatar	ยังซื้อตัวละครที่ไม่เปิดตัวไม่ได้
+$shop.err.noskinbaseparts	ต้องมีตัวละครที่กำหนดก่อนซื้อ
+$shop.err.skinex	ไฟล์นี้ไม่ใช่สกินพิเศษ
+$shop.err.skinfiletoolarge	ไฟล์สกินใหญ่เกินไป#/#yขนาดสูงสุด %s MB#/ไฟล์นี้มีขนาด %s MB
+$shop.err.skinsp	ใช้ไฟล์สกินพิเศษไม่ได้
+$shop.err.undirected	เลือกผู้เล่นที่จะส่งของขวัญให้
+$shop.help.back	ย้ายไปทางซ้าย
+$shop.help.existitempack	มีไอเทมยอดนิยมในตลาด
+$shop.help.gacha1	ลองวาดโชคดี; ครั้งเดียว
+$shop.help.gacha5	ลองวาดลัคกี้ 5ครั้ง
+$shop.help.gachaexit	วาดภาพแบบโชคดี
+$shop.help.next	ย้ายไปทางขวา
+$shop.info.nosell.style	เนื่องจากเวลาจำกัดสำหรับรูปแบบนี้หมดอายุแล้วจึงไม่สามารถขายได้
+$shop.info.updatelineup	แถวบนร้านถูกเปลี่ยน
+$shop.info.viplevelup	โดยเพิ่มข้อมูลสมาชิก,รายการจะถูกเพิ่มเข้ามา VIP รายการต่างๆที่ให้คำแนะนำและประโยชน์ต่างๆมีไว้ในเกม.
+$shop.label.buycount	ซื้อแล้ว %d ครั้ง
+$shop.label.buyitem	รายการไอเทม
+$shop.label.createdtime	วันที่สร้าง
+$shop.label.creater	ผู้สร้าง
+$shop.label.dest	ถึง %s
+$shop.label.equipablestyle	สไตล์ที่สวมได้
+$shop.label.equipslot	จำนวนช่องอุปกรณ์ที่มีตอนนี้: %d
+$shop.label.fullskin	มีสกินมากเกินไป!กรุณาขายหนังที่ไม่จำเป็น.
+$shop.label.guildicon	ตรากิลด์
+$shop.label.guildname	ชื่อกิลด์
+$shop.label.indefinite	ไม่จำกัด
+$shop.label.induction	เพื่อนคนไหนที่คุณต้องการจะส่งนี่ให้? #/เลือกจากรายการทางด้านขวา
+$shop.label.limitation	#bซื้อได้เมื่อถึงอันดับ #c[%s]#b เท่านั้น#N
+$shop.label.newname	ชื่อใหม่
+$shop.label.nocart	ไม่ใช้รถเข็น
+$shop.label.nofriends	ต้องการการลงทะเบียนเพื่อนเพื่อส่งปัจจุบัน
+$shop.label.num	มี %d ชิ้น
+$shop.label.point	แต้ม
+$shop.label.practicenpc	มี NPC ได้สูงสุด %d ตัว
+$shop.label.present	ของขวัญ
+$shop.label.presentlimitation	#bส่งของขวัญได้เมื่อ #g%s#b ถึง #c[%s]#N
+$shop.label.preview	ดูตัวอย่าง
+$shop.label.register	รวม
+$shop.label.selectdest	เลือกผู้รับของขวัญ
+$shop.label.selectednumber	เลือกจำนวน
+$shop.label.selectskin	เลือกไฟล์สกิน
+$shop.label.sellitem	ซื้อ
+$shop.label.skinstock	มีสกินได้สูงสุด %d ชุด
+$shop.label.slot.desc	เปลี่ยนค่าสถานะตามสไตล์
+$shop.label.slot.desc.all	เปลี่ยนสถานะ
+$shop.label.status	สถานะ
+$shop.label.total	รวมไอเทม
+$shop.label.tutorial.tooltip	กรุณาซื้อเครื่องประดับ
+$shop.label.upskin	อัปโหลดสกิน
+$shop.label.upskinsp	เลือกไฟล์สกิน
+$shop.label.usable	%d วัน
+$shop.label.viparea	ยินดีต้อนรับสู่โซน VIP!
+$shop.label.viplevelup1	เลื่อนเป็นสมาชิกระดับเงิน
+$shop.label.viplevelup2	เลื่อนเป็นสมาชิกระดับทอง
+$shop.label.viplevelup3	เลื่อนเป็นสมาชิกระดับแพลทินัม
+$shop.label.vippoint	แต้ม VIP ของคุณ %d แต้ม
+$shop.label.yescart	ใช้รถเข็น
+$shop.tab.avator0	ลำตัว
+$shop.tab.avator1	ใบหน้า
+$shop.tab.avator2	ศีรษะ
+$shop.tab.avator3	ของตกแต่ง
+$shop.tab.avator4	ท่าทาง
+$shop.tab.etc0	อื่น ๆ
+$shop.tab.material0	สายพลัง
+$shop.tab.material1	สายเทคนิค
+$shop.tab.material2	สายชีวิต
+$shop.tab.material3	อื่น ๆ
+$shop.tab.material4	ดันเจียน
+$shop.tab.material5	แกนอุปกรณ์
+$shop.tab.myroom0	เฟอร์นิเจอร์
+$shop.tab.myroom1	ห้อง
+$shopcoupon.choice	กรุณาเลือกจากร้านด้านล่าง
+$shopcoupon.confirm.noselect	คูปองร้านค้าจะไม่ถูกใช้ ดำเนินการต่อไหม?
+$shopcoupon.confirm.select	ร้านนี้ถูกเลือกดำเนินการหรือไม่?
+$shopcoupon.noselect	โคปองของในร้านจะไม่ถูกใช้
+$shopcoupon.price	หลังการนับ:
+$shopcoupon.select	โคปองของร้านที่เลือก
+$shopcoupon.title	เลือกชุดคอลงที่ร้านค้า
+$skin.confirm.avatarcancel.ex	มีอวตารบางตัวที่ไม่สามารถแก้ไขได้โปรดปรับค่าส่วนเหล่านี้และโหลดใหม่
+$skin.confirm.avatarcancel.title	ตั้งค่าอวตาร์ใหม่
+$skin.confirm.extraskin.endex	ชุดตกแต่งพิเศษเสร็จ#/#/* อวตาร์ที่ใช้ไปจะรีเซ็ต
+$skin.confirm.extraskin.endtitle	ยืนยันการเสร็จสิ้นของชุดตกแต่งเพิ่มเติม
+$skin.confirm.extraskin.ex	หนังที่บรรจุกระสุน %s#/#/*ไม่สามารถเปลี่ยนส่วนต่างๆ
+$skin.confirm.extraskin.title	ยืนยันชุดตกแต่งพิเศษ
+$skin.confirm.recover	เซสชันก่อนหน้าจบลงอย่างไม่คาดคิด#/กู้คืนการบันทึกอัตโนมัติล่าสุด (%s)?
+$skin.confirm.reset	คุณอยากกลับไป#/รูปเดิมเหรอ?
+$skin.confirm.resizedown	ลดพื้นผิวจาก %dxต่อ %dx?#/รายละเอียดพิกเซลจะสูญหายและไม่สามารถยกเลิกได้
+$skin.error.firstlogin	สร้างตัวละครของคุณก่อน
+$skin.error.imageload	ไม่สามารถโหลดแฟ้มพื้นผิว
+$skin.error.imagesave	คุณไม่สามารถบันทึกไฟล์เนื้อความ
+$skin.error.skinload	ไม่สามารถโหลดแฟ้มชุดตกแต่ง
+$skin.error.skinsave	คุณเก็บแฟ้มสกินไว้ไม่ได้
+$skin.ex.action.play	การกระทำในการเล่น
+$skin.ex.action.pose	เลือกแพส
+$skin.ex.action.posefield	แตะเพื่อเปิดแถบป้อนข้อมูล
+$skin.ex.action.sel	เลือกการกระทำ
+$skin.ex.exit	แก้ไขชุดตกแต่งสิ้นสุด
+$skin.ex.gridcol	คลิกขวาเพื่อเปลี่ยนสีเส้นตาราง  ทางลัด:M  คลิกซ้ายเพื่อเปลี่ยนสีในลำดับย้อนกลับ  ทางลัด:Ctrl+M
+$skin.ex.open	อัปโหลดไฟล์สกิน  ทางลัด:Ctrl+O
+$skin.ex.operate.airbrush	แปรงทาสี
+$skin.ex.operate.autosave.off	การบันทึกอัตโนมัติไม่อยู่ในระบบแตะเพื่อบันทึกภาพที่จับได้ของสกินนี้ทีละครั้ง
+$skin.ex.operate.autosave.on	การบันทึกอัตโนมัติจะเปิดใช้ในช่วงบนแถบเลื่อนแตะเพื่อหยุดการทำงาน
+$skin.ex.operate.autosaveinterval	ถ่ายภาพสกินนี้บ่อยแค่ไหนกัน
+$skin.ex.operate.autoselect	เลือกสีเพื่อเลือกสีเพื่อแตะอีกครั้งเพื่อหยุดการพิมพ์
+$skin.ex.operate.autoselectinvert	สลับการเลือกสำหรับทุกสิ่งที่อยู่นอกมัน
+$skin.ex.operate.autoselecttol	สีกี่สีอาจจะแตกต่างกันและยังคงถูกจับได้โดยการเลือกอัตโนมัติ
+$skin.ex.operate.clearselect	ทิ้งการคัดเลือกลงดังนั้นการวาดจึงไม่ได้จัดขึ้นภายในมัน
+$skin.ex.operate.colorswap	สลับสีแตะสีเพื่อแทนที่สีโดยไม่ต้องวาด
+$skin.ex.operate.colorswapmethod	ใช้การแทนที่สีที่แตะเพื่อเปลี่ยนสีแทน
+$skin.ex.operate.colorswapscope	ไกลแค่ไหนถึงการแลกเปลี่ยน - พื้นผิวทั้งหรือเพียงแต่พื้นที่รวม
+$skin.ex.operate.copy	คัดลอกพื้นที่ที่เลือก
+$skin.ex.operate.export	บันทึกเป็นไฟล์ .png  ทางลัด:Shift+S
+$skin.ex.operate.fillselect	เติมส่วนที่เลือกด้วยสีปัจจุบัน
+$skin.ex.operate.hchange	กลับค่าพื้นที่ที่เลือกเป็นปุ่มพิมพ์ลัดทางแนวตั้ง:
+$skin.ex.operate.import	อัปโหลดไฟล์ .png .bmp .jpg .gif  ทางลัด:Shift+O
+$skin.ex.operate.invertcolor	กลับค่าสีภายในรายการที่เลือก
+$skin.ex.operate.palette	แตะซ้าย:เลือกจานสีเพื่อเปลี่ยนค่าแตะเมาส์ปุ่มขวา: เปลี่ยนสีปัจจุบันเป็นค่าปริยาย
+$skin.ex.operate.paste	วางข้อมูลที่คัดลอก
+$skin.ex.operate.pickscreen	เลือกสีจากทุกๆที่บนหน้าจอไม่ใช่แค่เนื้อเรื่อง
+$skin.ex.operate.redo	ทำซ้ำ  ทางลัด:Ctrl+Y, Ctrl+Shift+Z
+$skin.ex.operate.reset	ปรับกลับไปใช้ปุ่มพิมพ์ลัดปริยาย:
+$skin.ex.operate.resizedown	ย่อพื้นผิวกลับเป็นขนาดเดิม  ทางลัด:Ctrl+R
+$skin.ex.operate.resizeup	ขยายพื้นผิวเป็นสองเท่าเพื่อวาดรายละเอียดได้ละเอียดขึ้น  ทางลัด:Ctrl+R
+$skin.ex.operate.undo	เลิกทำ  ทางลัด:Ctrl+Z
+$skin.ex.operate.wchange	กลับค่าปุ่มพิมพ์ลัด:
+$skin.ex.paint.aamode	วาดการลดรอยหยัก (รอยหยัก) ทางลัดบรรทัด: J
+$skin.ex.paint.cir	ใช้เครื่องมือวนรอบเพื่อวาด, แตะเมาส์ปุ่มขวาเพื่อวาดปุ่มพิมพ์ลัด: T
+$skin.ex.paint.color	ลากเพื่อเปลี่ยนสีเพื่อแตะที่แถบป้อน
+$skin.ex.paint.colormode	วาดเส้นในโหมดสี: K
+$skin.ex.paint.fill	ใช้การแตะเมาส์ปุ่มซ้ายบนเครื่องมือวาดภาพ, แตะเมาส์ปุ่มขวาเพื่อวาดปุ่มพิมพ์ลัด: A
+$skin.ex.paint.fillmode	เติมสีด้านในเมื่อใช้เครื่องมือสี่เหลี่ยมและวงกลม  ทางลัด:H
+$skin.ex.paint.largebrush	แตะเมาส์ปุ่มใหญ่ซ้ายบนขนาดถัดไป, แตะเมาส์ปุ่มขวาเพื่อเรียกตัวสุดท้าย
+$skin.ex.paint.line	ใช้ปุ่มบรรทัดแตะซ้ายเพื่อวาด, แตะเมาส์ปุ่มขวาเพื่อทำการลากเมาส์ปุ่มซ้าย:
+$skin.ex.paint.mirrormode	วาดในปุ่มพิมพ์ลัดสมมาตร: L
+$skin.ex.paint.move	ใช้แถบเลื่อนหน้าต่างเพื่อย้ายปุ่มพิมพ์ลัด: D
+$skin.ex.paint.pen	ใช้ปุ่มปากกาแตะซ้ายเพื่อวาด, แตะเมาส์ปุ่มขวาเพื่อทำการลากเมาส์ปุ่มซ้าย: W
+$skin.ex.paint.pensize1x1	เปลี่ยนขนาดปากกาเป็น 1x1 ปุ่มพิมพ์ลัด: <,>
+$skin.ex.paint.pensize2x2	เปลี่ยนขนาดปากกาเป็น 2x2 ปุ่มพิมพ์ลัด: <,>
+$skin.ex.paint.pensize3x3	เปลี่ยนขนาดปากกาเป็น 3x3 ปุ่มพิมพ์ลัด: <,>
+$skin.ex.paint.pensize4x4	เปลี่ยนขนาดปากกาเป็น 4x4 ปุ่มพิมพ์ลัด: <,>
+$skin.ex.paint.pensize6x6	เปลี่ยนขนาดปากกาเป็น 6x6 ปุ่มพิมพ์ลัด: <,>
+$skin.ex.paint.rect	ใช้เครื่องมือสี่เหลี่ยมเพื่อวาด, แตะเมาส์ปุ่มขวาเพื่อวางปุ่มพิมพ์ลัด: R
+$skin.ex.paint.select	ใช้เครื่องมือคัดลอกลากและวางเพื่อวางหลังจากเลือกพื้นที่แตะเมาส์ปุ่มจบโหมด:Q
+$skin.ex.paint.spoit	ใช้เครื่องมือดูดสี  คลิกเพื่อดูดสี  ทางลัด:S
+$skin.ex.paint.zoom	ใช้เครื่องมือย่อ/ขยายเพื่อย่อ/ขยายปุ่มพิมพ์ลัด: F
+$skin.ex.palette.export	บันทึกจานสีเป็นแฟ้ม
+$skin.ex.palette.import	โหลดจานสีจากแฟ้ม
+$skin.ex.pol.alignh	จัดจุดยอดที่เลือกให้เรียงเป็นแถวแนวนอนบนจอ
+$skin.ex.pol.alignv	จัดจุดยอดที่เลือกให้เรียงเป็นคอลัมน์แนวตั้งบนจอ
+$skin.ex.pol.gather	ย้ายจุดยอดที่เลือกไปรวมเป็นจุดเดียว
+$skin.ex.pol.hide	ซ่อนหน้าที่ใช้ตัวชี้วัดที่เลือก
+$skin.ex.pol.mirror	กระจกจุดยอดทุกย้ายด้านของเมชไปยังอื่นๆ
+$skin.ex.pol.move	ลากเพื่อย้ายผ้าใบ
+$skin.ex.pol.polrot	ลากเพื่อหมุนจุดยอดที่เลือก
+$skin.ex.pol.restore	คืนจุดยอดที่เลือกกลับไปยังตำแหน่งเดิมของเมช
+$skin.ex.pol.restorehidden	นำกลับใบหน้าที่ซ่อนอยู่โดยส่วนสุดท้ายที่ซ่อน
+$skin.ex.pol.rot	ลากไปบนผ้าใบ
+$skin.ex.pol.rotateangle	ระยะการหมุนที่กด Rotate Part หนึ่งครั้งหมุนจุดยอดที่เลือก
+$skin.ex.pol.rotateapply	หมุนแบบอักษรที่เลือกไว้เกี่ยวกับแกนที่เลือก
+$skin.ex.pol.rotateaxis	แกนที่ Rotate Part ใช้หมุนจุดยอดที่เลือก
+$skin.ex.pol.roupe	ลากไปยังผ้าใบย่อ/ขยาย
+$skin.ex.pol.seamrepair	แยกจุดยอดที่อยู่ตำแหน่งเดียวกันออกจากกันเพื่อให้หน้ากระจาย
+$skin.ex.pol.showall	แสดงหน้าทุกๆคนอีกครั้ง
+$skin.ex.pol.view	เปลี่ยนทัศนะ
+$skin.ex.prev.all	แสดงส่วนต่างๆ
+$skin.ex.prev.head	แสดง [หน้า]และ [ฝา]
+$skin.ex.prev.parts	แสดงส่วนที่ถูกแก้ไข
+$skin.ex.prev.view	เปลี่ยนมุมมองการแสดงตัวอย่าง
+$skin.ex.preview.outline	วาดกรอบสีขาวรอบๆรุ่นเมื่อแสดงตัวอย่าง 3มิติ
+$skin.ex.save	บันทึกเป็นไฟล์สกิน  ทางลัด:Ctrl+S
+$skin.ex.uvcol	คลิกขวาเพื่อเปลี่ยนสีเส้นของรูปหลายเหลี่ยม  ทางลัด:N  คลิกซ้ายเพื่อเปลี่ยนสีในลำดับย้อนกลับ  ทางลัด:Ctrl+N
+$skin.ex.vertexcolor	เปลี่ยนสีของจุดยอด
+$skin.label.autosave.off	ปิดอัตโนมัติ
+$skin.label.autosave.on	อัตโนมัติ
+$skin.label.export	ส่งออก
+$skin.label.import	นำเข้า
+$skin.label.load	โหลดชุด
+$skin.label.mode	โหมด
+$skin.label.pen	ปากกา
+$skin.label.pol.alignh	จัดเรียง H
+$skin.label.pol.alignv	จัดเรียง V
+$skin.label.pol.gather	รวม
+$skin.label.pol.restore	คืนค่า
+$skin.label.pose	ท่าทาง
+$skin.label.redo	ทำซ้ำ
+$skin.label.reset	รีเซ็ต
+$skin.label.resizedown	ย่อภาพ
+$skin.label.resizeup	ขยายภาพ
+$skin.label.rev	กลับด้าน
+$skin.label.save	บันทึก
+$skin.label.select	เลือก
+$skin.label.tab.paint	วาดสี
+$skin.label.tab.play	เล่น
+$skin.label.tab.polygon	รูปทรง
+$skin.label.undo	เลิกทำ
+$skin.label.vertexcolor	สีจุดยอด
+$skin.label.view	เส้นกริด
+$skin.label.view.back	กลับ
+$skin.label.view.front	หน้า
+$skin.label.view.left	ซ้าย
+$skin.label.view.right	ขวา
+$skin.label.view.top	ด้านบน
+$skin.label.view.under	ด้านล่าง
+$skin.label.viewmode	โหมด
+$stagechat.label.log	ประวัติแชต
+$streetfight.help.equip	เปลี่ยนอุปกรณ์
+$streetfight.label.die	ตาย
+$streetfight.label.kill	สังหาร
+$streetfight.label.name	ชื่อ
+$streetfight.label.num	กางเกงขาสั้น
+$streetfight.label.rank	อันดับ
+$streetfight.label.room	ห้อง
+$streetfight.label.score	คะแนน
+$talk.info.score.err	คะแนนไม่ถูกต้อง#/กรุณาเข้าสู่ระบบใหม่
+$talk.label.money	เงินที่มี
+$talk.label.nextpage	หน้าถัดไป
+$talk.label.skip	ข้าม
+$teamstreetfight.label.core.attacked	โคร์ถูกโจมตี!
+$teamstreetfight.label.core.destroyed	แกนถูกทำลาย!
+$teamstreetfight.label.entry	เข้าร่วม
+$teamstreetfight.label.point	แต้ม
+$teamstreetfight.label.point.core	แกน
+$teamstreetfight.label.point.kill	สังหาร
+$teamstreetfight.label.point.total	รวม
+$teamstreetfight.label.rank	อันดับ
+$teamstreetfight.label.timer	ทำลายแกน!
+$teamstreetfight.label.waittimer	เริ่มใน 
+$teamstreetfight.rule.cond.line0	-อัญเชิญ %d เร็วขึ้นแล้วทีมเอมี
+$teamstreetfight.rule.cond.line1	-เมื่อเวลามากขึ้นทีมที่มีแต้มมากขึ้นชนะ
+$teamstreetfight.rule.cond.title	เงื่อนไขสำหรับชัยชนะ
+$teamstreetfight.rule.core.line0	-เฉพาะร็อคเก็ตที่สามารถทำลายแกน
+$teamstreetfight.rule.core.line1	-หัวหน้าทีมจะฟื้นหลังจากเวลาอันควร
+$teamstreetfight.rule.core.line2	-จะปรากฏในตำแหน่งสุ่มในเวลาที่แน่นอน
+$teamstreetfight.rule.core.title	เกี่ยวกับ Core
+$teamstreetfight.rule.point.line0	-ทำลายทีมศัตรู
+$teamstreetfight.rule.point.line1	-ทำลายเรือดำน้ำ 5จุด
+$teamstreetfight.rule.point.line2	-ฆ่าสมาชิกของทีมศัตรู: 1จุด
+$teamstreetfight.rule.point.title	วิธีได้จุดสำคัญ
+$teamstreetfight.rule.title	กติกา
+$tech.ctr.1	คอมโบเบา
+$tech.ctr.10	พุ่งโจมตีหนัก
+$tech.ctr.11	กระโดดโจมตีเบา
+$tech.ctr.12	กระโดดโจมตีหนัก
+$tech.ctr.13	สวนกลับ
+$tech.ctr.14	สวนกลับหนัก
+$tech.ctr.15	สวนกลับเบา
+$tech.ctr.16	สวนกลับพิเศษ
+$tech.ctr.17	ก้าวโจมตี
+$tech.ctr.18	ท่าพิเศษ
+$tech.ctr.19	ท่าไม้ตาย
+$tech.ctr.2	คอมโบหนัก
+$tech.ctr.20	พุ่งใช้ท่าพิเศษ
+$tech.ctr.21	พุ่งใช้ท่าไม้ตาย
+$tech.ctr.22	กระโดดใช้ท่าพิเศษ
+$tech.ctr.23	กระโดดใช้ท่าไม้ตาย
+$tech.ctr.24	พุ่งโจมตีเบากลางอากาศ
+$tech.ctr.25	พุ่งโจมตีหนักกลางอากาศ
+$tech.ctr.26	พุ่งใช้ท่าพิเศษกลางอากาศ
+$tech.ctr.27	พุ่งใช้ท่าไม้ตายกลางอากาศ
+$tech.ctr.28	พุ่งเล็งโจมตีเบากลางอากาศ
+$tech.ctr.29	พุ่งเล็งโจมตีหนักกลางอากาศ
+$tech.ctr.3	กดค้างโจมตีเบา
+$tech.ctr.30	พุ่งเล็งท่าพิเศษกลางอากาศ
+$tech.ctr.31	พุ่งเล็งท่าไม้ตายกลางอากาศ
+$tech.ctr.4	กดค้างโจมตีหนัก
+$tech.ctr.5	ไล่โจมตีเบา
+$tech.ctr.6	ไล่โจมตีหนัก
+$tech.ctr.7	ไล่โจมตีเบา
+$tech.ctr.8	ไล่โจมตีหนัก
+$tech.ctr.9	พุ่งโจมตีเบา
+$title.confirm.savelogin.type1	อย่าเลือกหากใช้เครื่องร่วมกับผู้อื่น#/จำรหัสผู้ใช้ไหม?
+$title.confirm.savelogin.type2	อย่าเลือกหากใช้เครื่องร่วมกับผู้อื่น#/จำรหัสผู้ใช้และรหัสผ่านไหม?
+$title.info.abnormal_logout	กำลังตรวจการหลุดจากระบบ…
+$title.info.checkduplicate	กำลังตรวจการเข้าสู่ระบบซ้ำ…
+$title.info.login	กำลังเข้าสู่ระบบ…
+$title.info.logined	เข้าสู่ระบบแล้ว!
+$title.info.maintenance	กำลังปิดปรับปรุงเซิร์ฟเวอร์#/ดูเวลาเปิดได้ที่เว็บไซต์ทางการ#/ระหว่างนี้เล่นโหมดอาร์เคด#/ได้ตามปกติ
+$title.label.exit	ออก
+$title.label.gotoweb	สมัครฟรี
+$title.label.keyboard	แป้นพิมพ์
+$title.label.lan	โหมด LAN
+$title.label.password	รหัสผ่าน
+$title.label.reissue.pass	สร้างรหัสผ่านใหม่
+$title.label.savelogin	จำข้อมูลเข้าสู่ระบบ
+$title.label.userid	รหัสผู้ใช้
+$title.label.version	รุ่นเกม
+$title.registration.desc.passcheck	*ยืนยัน
+$title.registration.desc.password	*ใช้อักษรอังกฤษแบบครึ่งความกว้าง
+$title.registration.desc.userid	*ใช้อักษรอังกฤษแบบครึ่งความกว้าง
+$title.registration.do	กำลังลงทะเบียน
+$title.registration.passcheck	ยืนยันรหัสผ่าน
+$tool.stress.btn.chatoff	เลิกพูด
+$tool.stress.btn.chaton	พูดคุยเมื่อ
+$tool.stress.btn.createroomoff	สร้างห้องให้ว่าง
+$tool.stress.btn.createroomon	สร้างห้องบน
+$tool.stress.btn.end	จบ
+$tool.stress.btn.enterroomoff	เข้าห้องออก
+$tool.stress.btn.enterroomon	เข้าห้องเมื่อ
+$tool.stress.btn.moveloungeoff	ย้ายเลาจ์ออก
+$tool.stress.btn.moveloungeon	ย้ายเลาจ์บน
+$tool.stress.btn.start	เริ่ม
+$tool.stress.btn.testloginoff	หยุดการทดสอบการล็อกอิน
+$tool.stress.btn.testloginon	ทดสอบการล็อกอินบน
+$tool.stress.btn.walkoff	เดินออก
+$tool.stress.btn.walkon	เดินบน
+$tool.stress.label.accountfile	แฟ้มบัญชีผู้ใช้
+$tool.stress.label.accountnum	บัญชีผู้ใช้ Num
+$tool.stress.label.channel	ช่อง
+$tool.stress.label.chatfile	แฟ้มสนทนา
+$tool.stress.label.chatinterval	ช่วงของการสนทนา
+$tool.stress.label.connectionerrnum	การเชื่อมต่อผิดพลาด
+$tool.stress.label.connectonnum	เชื่อมต่อเมื่อ Num
+$tool.stress.label.createroominterval	สร้างช่วงของห้อง
+$tool.stress.label.endaccount	หมายเลขบัญชีสิ้นสุด
+$tool.stress.label.enterroominterval	เข้าสู่ช่วงห้อง (วินาที)
+$tool.stress.label.ip	ไอพี
+$tool.stress.label.locknum	ล็อค Num
+$tool.stress.label.loginfailednum	การล็อกอินล้มเหลว
+$tool.stress.label.logininterval	ช่วงการล็อกอิน
+$tool.stress.label.loginpermin	ล็อกอินต่อนาที
+$tool.stress.label.loginsuccessnum	สำเร็จการล็อกอิน Num
+$tool.stress.label.looplogininterval	ช่วงการล็อกอินแบบสำเร็จ (ms)
+$tool.stress.label.moveloungeinterval	ย้ายช่องว่าง
+$tool.stress.label.port	พอร์ต
+$tool.stress.label.startaccount	เริ่มบัญชี
+$tool.stress.label.timeoutnum	หมดเวลา
+$tool.stress.label.walkinterval	ช่วงเดิน
+$topmenu.help.automatch.ready	จับคู่ GAT อัตโนมัติ
+$topmenu.help.automatch.reject	เลิกจับคู่ GAT
+$topmenu.help.buy	ไปซื้อของ
+$topmenu.help.buylog	ประวัติการซื้อ
+$topmenu.help.calendar	ดูปฏิทิน
+$topmenu.help.channelbbs	กระดานลานสปิน
+$topmenu.help.chara	ข้อมูลตัวละคร
+$topmenu.help.comments	ดูกระดานข้อความ
+$topmenu.help.destboard	เลือกจุดหมาย
+$topmenu.help.duel	ดวลตัวต่อตัว
+$topmenu.help.episodelist	ดูรายชื่อตอน
+$topmenu.help.exitlobby	กลับแผนที่โลก
+$topmenu.help.exitmyroom	ออกจากห้องส่วนตัว
+$topmenu.help.exitroom	ออกจากห้อง
+$topmenu.help.guildbbs	ดูกระดานกิลด์
+$topmenu.help.guildinfo	ดูข้อมูลกิลด์
+$topmenu.help.guildlayout	จัดห้อง
+$topmenu.help.help	ช่วยเหลือ
+$topmenu.help.layout	จัดเฟอร์นิเจอร์
+$topmenu.help.mail	จดหมาย
+$topmenu.help.myroomsetting	ตั้งค่าห้อง
+$topmenu.help.playback	ดูผลการเล่น
+$topmenu.help.present	ซื้อและส่งของขวัญ
+$topmenu.help.ranking	ดูอันดับ
+$topmenu.help.ready	กดเมื่อพร้อม
+$topmenu.help.rmcharge	ซื้อเครสเซนต์
+$topmenu.help.roten	ตั้งร้านริมทาง
+$topmenu.help.sell	ขายไอเทมของคุณ
+$topmenu.help.setting	ตั้งค่าเกม
+$topmenu.help.shop	ไปร้านค้า
+$topmenu.help.showinfo	สลับมุมมองห้อง
+$topmenu.help.skinbbs	ดูป่าสกิน
+$topmenu.help.skinbbs.disabled	ผู้เล่นที่สูงกว่า %s ใช้กระดานสกินได้
+$topmenu.help.skinedit	แก้ไขและลองสกิน
+$topmenu.help.teamchange	เปลี่ยนทีม
+$topmenu.help.tourlist	รายชื่อห้องเล่น
+$topmenu.help.toursetting	ตั้งค่าการแข่งขัน
+$topmenu.help.viewerenter	เข้าชม
+$tour.info.err.moveroom	การเชื่อมต่อถูกยกเลิกเนื่องจากจำนวนผู้เล่นที่ไม่เพียงพอ
+$tour.info.err.moveroom.team	ตรงกับการยกเลิกเนื่องจากความไม่เสมอภาคในจำนวนผู้เล่นต่อทีม
+$tour.result.total	รวม
+$trade.confirm.erase	นำออกจากรายการแลกเปลี่ยนไหม?
+$trade.label.cancel	ยกเลิก
+$trade.label.erase	นำออก
+$trade.label.item	แลกไอเทม
+$trade.label.ok	ยืนยัน
+$tradelist.desc.reqitem	คุณสามารถตรวจสอบรายการที่ต้องการเพื่อแลกเปลี่ยนรายการได้
+$tradelist.label.numselect	มีกี่ชุด?
+$tradelist.label.reqitem	รายการที่ต้องใช้
+$tradelist.type0.category0	พลัง
+$tradelist.type0.category1	เทคนิค
+$tradelist.type0.category2	ชีวิต
+$tradelist.type0.category3	อื่น ๆ
+$tradelist.type0.title	การสังเคราะห์สิ่งฝ่ายวัตถุ
+$tradelist.type1.category0	การตี
+$tradelist.type1.category1	ยิง
+$tradelist.type1.category2	ไฟ
+$tradelist.type1.category3	น้ำแข็ง
+$tradelist.type1.category4	สายฟ้า
+$tradelist.type1.category5	ลม
+$tradelist.type1.category6	อื่นๆ
+$tradelist.type1.title	การค้าอาวุธ
+$tradelist.type2.category0	เครื่องประดับ
+$tradelist.type2.category1	เฟอร์นิเจอร์
+$tradelist.type2.category2	ลำตัว
+$tradelist.type2.category3	อาวุธ
+$tradelist.type2.category4	ศีรษะ
+$tradelist.type2.category5	ของตกแต่ง
+$tradelist.type2.category6	ใบหน้า
+$tradelist.type2.category7	เนื้อหา
+$tradelist.type2.category8	เสียง
+$tradelist.type2.category9	อื่นๆ
+$tradelist.type2.title	การค้ารายการ
+$training.help.accsskill	แสดงหรือซ่อนสกิลเครื่องประดับ
+$training.help.exit	ออกจากสนาม
+$training.help.history	แสดงหรือซ่อนประวัติคำสั่ง
+$training.help.info	ตัวเลข เลือก NPC#/เรียก วาง NPC ที่เลือก#/ลบ นำ NPC ออก
+$training.help.maxvol	เติมเกจพลังจนเต็ม
+$training.help.nonpc	เลือก NPC
+$training.help.npc	NPC [%s] จะช่วยทำภารกิจ
+$training.help.npcclear	นำ NPC ออก
+$training.help.npcset	เรียก NPC
+$training.help.reset	คืนค่าสถานะตัวละคร
+$training.help.stock	เปลี่ยนชุดอุปกรณ์ตามช่อง
+$training.info.revival	คำเตือน#/กด [รีเซ็ต] เพื่อคืนชีพ
+$training.label.accstech	สกิล
+$training.label.clear	ลบ
+$training.label.damage	ความเสียหาย!
+$training.label.history	ประวัติ
+$training.label.hit	ครั้ง!
+$training.label.maxvol	เต็ม
+$training.label.reset	รีเซ็ต
+$training.label.set	เรียก
+$training.limit.day	เหลือ %d วัน
+$training.limit.hour	เหลือ %d ชม.
+$training.limit.indefinite	ไม่จำกัด
+$training.limit.minute	เหลือ %d นาที
+$treasureget.label.money	รางวัลเงิน
+$treasureget.title	ได้รับมันแล้ว!
+$treasureget.title2	ได้รับรางวัล!
+$treasureget.title3	ของขวัญ
+$tutorial.help.lesson1	ทำลาย#o#Kเป้าสีดำ#N!#/เข้าใกล้เป้า#/แล้วกด#/#lปุ่มโจมตี#N!
+$tutorial.help.lesson2	ถ้าเป็น#o#Kเป้าสีอื่น#N#/ให้โจมตีตาม#/คำสั่งบนจอ!
+$tutorial.help.lesson3	ถ้าเป็น#o#Kเป้าลอยฟ้า#N#/#lให้กระโดดโจมตี!
+$tutorial.help.lesson4	สร้างความเสียหายสูงด้วย#/#lท่าพิเศษ#N!#/จำไว้ว่า#r MP #Nจะลดลง#/ทุกครั้งที่ใช้ท่าพิเศษ#/คอยดูเกจไว้ด้วย!
+$tutorial.help.lesson5	ถ้าเห็น#rเปลวไฟ#N#/ด้านหลังศีรษะ แสดงว่า#/#rพลังเต็มแล้ว#N!#/ใช้#lท่าไม้ตาย#Nได้เลย!#/คว้าชัยชนะมาให้ได้!
+$tutorial.label.accs.skill	ชื่อสกิล
+$tutorial.label.action	ท่าทาง
+$tutorial.label.aim	เป้าหมาย
+$tutorial.label.atk1	เบา
+$tutorial.label.atk2	หนัก
+$tutorial.label.ctrl	วิธีใช้
+$tutorial.label.dash	พุ่ง
+$tutorial.label.dbljump	กระโดดสองชั้น
+$tutorial.label.jump	กระโดด
+$tutorial.label.move	เคลื่อนที่
+$tutorial.label.spatk	พิเศษ
+$tutorial.label.weapon	ใช้อาวุธ
+$tutorial2.bustered.count	#r%d/%d ตัวที่กำจัดได้!
+$tutorial2.help.key.lesson1	เดิน [ปุ่มทิศทาง]
+$tutorial2.help.key.lesson10	กระโดด [V] + โจมตีหนัก [X]
+$tutorial2.help.key.lesson11	อาวุธ [Space]
+$tutorial2.help.key.lesson12	ท่าพิเศษ [C+X] หรือ [F]
+$tutorial2.help.key.lesson13	พลังเต็ม + ท่าพิเศษ [C+X] หรือ [F]
+$tutorial2.help.key.lesson14	ป้องกัน [C+X]
+$tutorial2.help.key.lesson15	ป้องกันสมบูรณ์ [C+X ตอนโดนโจมตี]
+$tutorial2.help.key.lesson16	สวนกลับ [C หลังกันหมัดหนัก]
+$tutorial2.help.key.lesson17	สวนกลับ [X หลังกันหมัดเบา]
+$tutorial2.help.key.lesson18	ท่าพิเศษ [Z+C+X] หรือ [F]
+$tutorial2.help.key.lesson19	พลังเต็ม + ท่าพิเศษ [Z+C+X] หรือ [F]
+$tutorial2.help.key.lesson2	พุ่ง [กดทิศทางสองครั้ง]
+$tutorial2.help.key.lesson20	ป้องกัน [X ก่อนโดนหมัดหนัก]
+$tutorial2.help.key.lesson21	ป้องกัน [C ก่อนโดนหมัดเบา]
+$tutorial2.help.key.lesson22	ป้องกันสมบูรณ์ [X ตอนโดนหมัดหนัก]
+$tutorial2.help.key.lesson23	ป้องกันสมบูรณ์ [C ตอนโดนหมัดเบา]
+$tutorial2.help.key.lesson24	สวนกลับ [C หลังกันหมัดหนัก]
+$tutorial2.help.key.lesson25	สวนกลับ [X หลังกันหมัดเบา]
+$tutorial2.help.key.lesson26	เดิน [ปุ่มทิศทาง] พุ่ง [กดสองครั้ง]
+$tutorial2.help.key.lesson27	กระโดด [V] กระโดดสองชั้น [VV]
+$tutorial2.help.key.lesson28	โจมตีเบา [C] โจมตีหนัก [X]
+$tutorial2.help.key.lesson3	กระโดด [V]
+$tutorial2.help.key.lesson4	กระโดดสองชั้น [W]
+$tutorial2.help.key.lesson5	โจมตีเบา [C]
+$tutorial2.help.key.lesson6	โจมตีหนัก [X]
+$tutorial2.help.key.lesson7	พุ่ง + โจมตีเบา [C]
+$tutorial2.help.key.lesson8	พุ่ง + โจมตีหนัก [X]
+$tutorial2.help.key.lesson9	กระโดด [V] + โจมตีเบา [C]
+$tutorial2.help.lesson1	#lเดิน#N เดินไปเก็บเป้าหมาย!
+$tutorial2.help.lesson10	#lกระโดดโจมตีหนัก#N กำจัดศัตรูด้วยท่านี้!
+$tutorial2.help.lesson11	#lโจมตีด้วยอาวุธ#N ใช้อาวุธกำจัดศัตรู!
+$tutorial2.help.lesson12	#lท่าพิเศษ#N ใช้ท่าพิเศษกำจัดศัตรู!#/#lสร้างความเสียหายสูงด้วย#Kท่าไม้ตาย#N!#/ท่าพิเศษใช้ #rMP# ทุกครั้ง
+$tutorial2.help.lesson13	#lท่าไม้ตาย#N ใช้ท่าไม้ตายกำจัดศัตรู!#/ถ้ามี#rเปลวไฟ#N หลังศีรษะ#/แสดงว่า#rพลังเต็ม#N!#/#lใช้#Kท่าไม้ตาย#N คว้าชัยเลย!
+$tutorial2.help.lesson2	#lพุ่ง#N พุ่งไปเก็บเป้าหมาย!
+$tutorial2.help.lesson24	#lโจมตีเบาและหนัก#N ใช้ทั้งสองท่ากำจัดศัตรู!
+$tutorial2.help.lesson26	#lพุ่งโจมตี#N พุ่งโจมตีเพื่อกำจัดศัตรู!
+$tutorial2.help.lesson27	#lกระโดดโจมตี#N กระโดดโจมตีเพื่อกำจัดศัตรู!
+$tutorial2.help.lesson3	#lกระโดด#N กระโดดเก็บเป้าหมาย!
+$tutorial2.help.lesson4	#lกระโดดสองชั้น#N กระโดดสองชั้นเก็บเป้าหมาย!
+$tutorial2.help.lesson5	#lโจมตีเบา#N ใช้ท่าโจมตีเบากำจัดศัตรู!
+$tutorial2.help.lesson6	#lโจมตีหนัก#N ใช้ท่าโจมตีหนักกำจัดศัตรู!
+$tutorial2.help.lesson7	#lพุ่งโจมตีเบา#N กำจัดศัตรูด้วยท่านี้!
+$tutorial2.help.lesson8	#lพุ่งโจมตีหนัก#N กำจัดศัตรูด้วยท่านี้!
+$tutorial2.help.lesson9	#lกระโดดโจมตีเบา#N กำจัดศัตรูด้วยท่านี้!
+$unitedfight.label.num	เมกะฟอร์ซ vs วาลชาร์ก
+$useritem.attribute	ธาตุ
+$useritem.attribute.attr0	ไม่มี
+$useritem.attribute.attr1	ตี
+$useritem.attribute.attr2	สายฟ้า
+$useritem.attribute.attr22	ไม่มี
+$useritem.attribute.attr3	น้ำแข็ง
+$useritem.attribute.attr4	ยิง
+$useritem.attribute.attr5	ลม
+$useritem.attribute.attr6	ไฟ
+$useritem.balloonhelp.hasnumber	มี %d ชิ้น
+$useritem.balloonhelp.skill.charge	ชาร์จ %d/%3d
+$useritem.balloonhelp.skill.expaccumu	ขยาย %d/%3d
+$useritem.desc.expired	หมดอายุ
+$useritem.desc.potential_exp	ค่าปลุกพลัง %d/%d
+$useritem.desc.potential_skill	สกิลปลุกพลัง
+$useritem.desc.usabletime	เหลือ %d วัน %d:%d
+$useritem.info.expired	%s หมดเวลาแล้ว
+$useritem.info.guildbattleend	อันดับปัจจุบันใช้ไม่ได้
+$useritem.info.guildbattlereign	ใช้ได้ในการแข่งกิลด์ %s
+$useritem.info.lostthrone	ไม่สามารถใช้ %s ได้อีก
+$useritem.skillmat.desc	เพิ่มสกิล %s [%s] ให้เครื่องประดับ
+$useritem.skillmat.desc.rate	เพิ่มสกิล %s [%s] ให้เครื่องประดับ โอกาสสำเร็จ %d%%
+$useritem.skillmat.type0	พลัง
+$useritem.skillmat.type1	เทคนิค
+$useritem.skillmat.type2	ชีวิต
+$useritem.usabledays	[%d วัน]
+$viewer.label.num	ตัวแสดง
+$voicechat.label.switch.off	ปิด
+$voicechat.label.switch.on	เปิด
+$wag.err.retry	รหัสผ่านไม่ถูกต้องโปรดป้อนมันอีกครั้ง
+$wag.msg.wotp	WOTP โปรดป้อน 8 หลัก
+$wag.msg.wpin	WPIN โปรดป้อน 6 หลัก
+$wantedlist.help.eplist	แสดงตอนต่างๆที่คุณปลดล็อคไว้
+$wantedlist.help.practicenpc	แสดง NPC สำหรับการฝึกที่คุณปลดล็อกแล้ว
+$wantedlist.label.practicenpc	มีเจ้าของ NPC
+$wipe.label.nowloading	การสูญเสีย...
+$worldmap.info.full	เต็ม
+$worldmap.label.boss	สำนักงานนายพล
+$worldmap.label.dojo	โรงฝึก
+$worldmap.label.downtown	ย่านใจกลางเมือง
+$worldmap.label.labo	แล็บอนาคต
+$worldmap.label.market	ตลาดไพรม์
+$worldmap.label.matsuri	เทศกาล
+$worldmap.label.megaforce	ฐานทัพเมกะฟอร์ซ
+$worldmap.label.ruin	เกรตเอเวียน
+$worldmap.label.shrin	ศาลเจ้าโมรา
+$worldmap.label.square	ลานสปิน
+$worldmap.label.stadium	สนาม GAT
+$worldmap.label.valshark	วาลชาร์ก
+$worldmap.menu.label.channel_select	ช่อง
+$worldmap.menu.label.guildroom	ห้องกิลด์
+$worldmap.menu.label.logout	ออกจากระบบ
+$worldmap.menu.label.myroom	ห้องของฉัน

@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.SurfaceView;
 import ga2.android.AndroidHudScaler;
 import ga2.android.AndroidPaths;
+import ga2.android.ThaiText;
 import ga2.server.ChannelServer;
 import java.io.IOException;
 import kotori.app.AndroidConsole;
@@ -19,6 +20,8 @@ public final class AndroidClient extends GetAmped2 {
 
     private final boolean hostMode;
     private final String advertisedHost;
+    private volatile java.util.function.Consumer<Boolean> onBattleChanged;
+    private volatile boolean inBattle;
     private ChannelServer hostServer;
     private ConnectionEngine serverEngine;
 
@@ -38,8 +41,11 @@ public final class AndroidClient extends GetAmped2 {
             String advertisedHost,
             String targetIp,
             Runnable onShowKb,
-            Runnable onHideKb) {
+            Runnable onHideKb,
+            java.util.function.Consumer<Boolean> onBattleChanged) {
         if (active != null) {
+            active.onBattleChanged = onBattleChanged;
+            onBattleChanged.accept(active.inBattle);
             if (activeConsole != null) activeConsole.attachSurfaceView(surfaceView, onShowKb, onHideKb);
             return;
         }
@@ -52,6 +58,7 @@ public final class AndroidClient extends GetAmped2 {
         activeConsole = console;
 
         AndroidClient client = new AndroidClient(hostMode, advertisedHost);
+        client.onBattleChanged = onBattleChanged;
         active = client;
         GetAmped2.ga2 = client;
 
@@ -60,6 +67,7 @@ public final class AndroidClient extends GetAmped2 {
         Thread gameThread = new Thread(() -> {
             try {
                 Log.i(TAG, "Starting GetFlix2 66334 hostMode=" + hostMode + " connectIp=" + connectIp);
+                ThaiText.load(ctx.getAssets());
                 client.appmain(console, new String[]{"-kxrres", "-kxrgs"});
             } catch (Throwable t) {
                 Log.e(TAG, "Game thread crashed", t);
@@ -98,5 +106,15 @@ public final class AndroidClient extends GetAmped2 {
         }
         super.process();
         AndroidHudScaler.apply(this);
+        ga2.stage.StageConnector scene = getStageConnector();
+        // The launcher keeps the last connector alive after returning to the title.
+        kotori.kwt.Container panel = scene == null ? null : scene.getStagePanel();
+        boolean battle = (scene instanceof ga2.stage.ArcadeScene || scene instanceof ga2.stage.StageConnector.EventScene)
+                && panel instanceof ga2.stage.ui.ArcadeStagePanel && panel.isVisible()
+                && kwt != null && panel.getRootContainer() == kwt.getRootContainer();
+        if (battle != inBattle) {
+            inBattle = battle;
+            onBattleChanged.accept(battle);
+        }
     }
 }

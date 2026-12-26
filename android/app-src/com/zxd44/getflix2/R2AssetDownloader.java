@@ -74,7 +74,7 @@ public final class R2AssetDownloader {
         } catch (IOException e) {
             throw e;
         } catch (Exception e) {
-            throw new IOException("Invalid r2-manifest.json: " + e.getMessage(), e);
+            throw new IOException("รายการ r2-manifest.json ไม่ถูกต้อง: " + e.getMessage(), e);
         }
     }
 
@@ -125,7 +125,7 @@ public final class R2AssetDownloader {
                     File target = new File(root, e.path);
                     File parent = target.getParentFile();
                     if (parent != null && !parent.exists() && !parent.mkdirs()) {
-                        throw new IOException("Cannot create dir: " + parent);
+                        throw new IOException("สร้างโฟลเดอร์ไม่ได้: " + parent);
                     }
                     if (target.isFile() && target.length() == e.size) {
                         completedBytes += e.size;
@@ -151,7 +151,7 @@ public final class R2AssetDownloader {
                         int code = conn.getResponseCode();
                         if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) {
                             conn.disconnect();
-                            throw new IOException("HTTP " + code + " for " + e.path);
+                            throw new IOException("HTTP " + code + " สำหรับ " + e.path);
                         }
                         boolean append = (code == HttpURLConnection.HTTP_PARTIAL && existing > 0);
                         long fileBytes = append ? existing : 0;
@@ -178,13 +178,13 @@ public final class R2AssetDownloader {
                         }
                     }
                     if (part.length() != e.size) {
-                        throw new IOException("Size mismatch for " + e.path + ": got " + part.length() + ", expected " + e.size);
+                        throw new IOException("ขนาดไฟล์ไม่ตรง " + e.path + ": ได้ " + part.length() + ", ต้องการ " + e.size);
                     }
                     if (target.exists() && !target.delete()) {
-                        throw new IOException("Cannot replace: " + target);
+                        throw new IOException("แทนที่ไม่ได้: " + target);
                     }
                     if (!part.renameTo(target)) {
-                        throw new IOException("Cannot rename: " + part);
+                        throw new IOException("เปลี่ยนชื่อไม่ได้: " + part);
                     }
                     completedBytes += e.size;
                     doneFiles++;

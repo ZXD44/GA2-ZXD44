@@ -19,6 +19,9 @@ public abstract class RoundRectangle2D implements Shape {
         public float x, y, width, height, arcwidth, archeight;
         public Float() {}
         public Float(float x, float y, float w, float h, float arcw, float arch) {
+            setRoundRect(x, y, w, h, arcw, arch);
+        }
+        public void setRoundRect(float x, float y, float w, float h, float arcw, float arch) {
             this.x = x; this.y = y; this.width = w; this.height = h; this.arcwidth = arcw; this.archeight = arch;
         }
         public double getX() { return x; }

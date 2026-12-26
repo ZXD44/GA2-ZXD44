@@ -10,7 +10,8 @@ import kotori.kwt.KWTManager;
 import kotori.kwt.Place;
 
 /**
- * Scales authentic 2008 GetFlix2 KWT HUD bars and centered dialogs for mobile screens.
+ * Scales authentic 2008 GetFlix2 KWT bars and centered dialogs for mobile screens.
+ * Scales bar containers and their buttons together so icons stay aligned inside their frames.
  * Uses Component.p.sx/sy/x/y so KWTManager.getInvGlobalMatrix() keeps touch hit-testing exact.
  */
 public final class AndroidHudScaler {
@@ -20,9 +21,9 @@ public final class AndroidHudScaler {
     private static final float PAD = 12f;
 
     private static final float MAX_DIALOG_SCALE = 1.24f;
-    private static final float TOP_BTN_SCALE = 1.28f;
-    private static final float TOP_MAIL_SCALE = 1.30f;
-    private static final float BOTTOM_SCALE = 1.22f;
+    private static final float TOP_BAR_SCALE = 1.26f;
+    private static final float BOTTOM_BAR_SCALE = 1.25f;
+    private static final float STAGE_MENU_CENTER_X = 592f;
 
     private static final class Saved {
         final float origX, origY, origSx, origSy;
@@ -69,11 +70,11 @@ public final class AndroidHudScaler {
     }
 
     private static boolean walk(Container parent, int depth) {
-        if (depth > 4 || !parent.isVisible()) return false;
+        if (parent == null || depth > 4 || !parent.isVisible()) return false;
         boolean changed = false;
         int n = parent.getComponentCount();
         for (int i = 0; i < n; i++) {
-            Component c = parent.componentAt(i);
+            Component c = safeChild(parent, i);
             if (c instanceof Container && c.isVisible()) {
                 changed |= handleContainer((Container) c, depth + 1);
             }
@@ -89,23 +90,32 @@ public final class AndroidHudScaler {
         float w = c.bnd.w;
         float h = c.bnd.h;
 
-        // TopPanel (top orange/info bar + bottom chatbar)
+        // TopPanel (top brown bar + bottom silver chatbar)
         if ("ga2.client.ui.TopPanel".equals(cls) || "TopPanel".equals(simple)) {
             return scaleTopPanel(c);
         }
 
-        // StagePanel toolbar & exit buttons (MyRoom, Market, Lounge, Street Fight, Tournament, HQ)
-        if ("menu".equals(name) && h > 16f && h < 120f && w > 80f && w < 900f) {
-            Saved s = getSaved(c);
-            if (s.origY < 100f) {
-                return applyAnchored(c, s, TOP_BTN_SCALE, TOP_BTN_SCALE, SCREEN_W * 0.5f, 0f, false, "stage:menu");
+        // Full-width stage menu bar (MyRoom, Market, Lounge, Street Fight, Tournament, HQ)
+        if ("menu".equals(name) && h > 16f && h < 120f) {
+            if (w >= 900f) {
+                return scaleStageMenuBar(c);
+            }
+            if (w > 80f) {
+                Saved s = getSaved(c);
+                if (s.origY < 100f) {
+                    return applyAnchored(c, s, TOP_BAR_SCALE, TOP_BAR_SCALE, SCREEN_W * 0.5f, 0f, false, "stage:menu");
+                }
             }
         }
         if ("exit".equals(name) && h > 16f && h < 120f && w > 16f && w < 200f) {
             Saved s = getSaved(c);
-            // Only scale when actually anchored near the right edge (ignore TitleScene's p=(0,0) wrapper)
+            // TitleScene animates this wrapper back to its original position after loading.
+            if (approx(s.origX, 1040f) && approx(s.origY, 30f)) {
+                return commitLogged(c, s, 24f, 24f, s.origSx, s.origSy, "title:exit");
+            }
+            // Other standalone exit buttons remain anchored near the right edge.
             if (s.origX > 800f && s.origY < 100f) {
-                return applyAnchored(c, s, TOP_BTN_SCALE, TOP_BTN_SCALE, SCREEN_W, 0f, false, "stage:exit");
+                return applyAnchored(c, s, TOP_BAR_SCALE, TOP_BAR_SCALE, SCREEN_W, 0f, false, "stage:exit");
             }
         }
 
@@ -138,7 +148,7 @@ public final class AndroidHudScaler {
         boolean changed = false;
         int n = top.getComponentCount();
         for (int i = 0; i < n; i++) {
-            Component child = top.componentAt(i);
+            Component child = safeChild(top, i);
             if (!(child instanceof Container) || !child.isVisible()) continue;
             String name = getName(child);
             Container bar = (Container) child;
@@ -152,41 +162,95 @@ public final class AndroidHudScaler {
     }
 
     private static boolean scaleTopMenu(Container topmenu) {
-        boolean changed = false;
+        Saved barSaved = getSaved(topmenu);
+        // Scale brown bar frame vertically so top controls stay centered inside the bar
+        boolean changed = applyBar(topmenu, barSaved, 0f, 0f, 1.0f, TOP_BAR_SCALE, "topmenu:bar");
         int n = topmenu.getComponentCount();
         for (int i = 0; i < n; i++) {
-            Component c = topmenu.componentAt(i);
+            Component c = safeChild(topmenu, i);
             if (c == null || !c.isVisible()) continue;
             String name = getName(c);
-            if ("mailmenu".equals(name)) {
-                Saved s = getSaved(c);
-                changed |= applyAnchored(c, s, TOP_MAIL_SCALE, TOP_MAIL_SCALE, s.origX, 0f, false, "topmenu/mailmenu");
+            Saved s = getSaved(c);
+            if ("mailmenu".equals(name) || "helpmenu".equals(name)) {
+                // Keep icon circular/square (parent sy=TOP_BAR_SCALE, child sx=TOP_BAR_SCALE, sy=1.0)
+                float cx = s.origX + c.bnd.w * 0.5f;
+                float nx = cx - c.bnd.w * 0.5f * TOP_BAR_SCALE;
+                changed |= commitLogged(c, s, nx, s.origY, TOP_BAR_SCALE, 1.0f, "topmenu/" + name);
+            } else if ("servertime".equals(name) || "playtime".equals(name) || "channel".equals(name) || "myinfo".equals(name)) {
+                // Keep label text un-stretched below the taller brown bar
+                float invY = 1.0f / TOP_BAR_SCALE;
+                changed |= commitLogged(c, s, s.origX, s.origY, 1.0f, invY, "topmenu/" + name);
+            }
+        }
+        return changed;
+    }
+
+    private static boolean scaleStageMenuBar(Container menu) {
+        Saved barSaved = getSaved(menu);
+        // Match TopPanel brown bar vertical scale so menu icons sit dead-center inside the same frame
+        boolean changed = applyBar(menu, barSaved, 0f, 0f, 1.0f, TOP_BAR_SCALE, "stage:menuBar");
+        int n = menu.getComponentCount();
+        for (int i = 0; i < n; i++) {
+            Component c = safeChild(menu, i);
+            if (c == null || !c.isVisible()) continue;
+            String name = getName(c);
+            Saved s = getSaved(c);
+            if ("destboard_efx".equals(name)) continue;
+            if ("destboard".equals(name)) {
+                float w = c.bnd.w * TOP_BAR_SCALE;
+                float nx = 1173f - w;
+                changed |= commitLogged(c, s, nx, s.origY, TOP_BAR_SCALE, 1.0f, "menu/" + name);
+            } else if ("exit".equals(name)) {
+                float w = c.bnd.w * TOP_BAR_SCALE;
+                float nx = 1274f - w;
+                changed |= commitLogged(c, s, nx, s.origY, TOP_BAR_SCALE, 1.0f, "menu/" + name);
+            } else if (name.endsWith("menu") || "calendar".equals(name)) {
+                // Keep MyRoom buttons completely clear of the fixed yellow diagonal dividers (~631..651, ~860..880)
+                float bw = c.bnd.w * TOP_BAR_SCALE;
+                float gap = 6f;
+                float nx;
+                if ("commentsmenu".equals(name)) nx = 625f - 4f * bw - 3f * gap;
+                else if ("skintryonmenu".equals(name)) nx = 625f - 3f * bw - 2f * gap;
+                else if ("myroomsettingmenu".equals(name)) nx = 625f - 2f * bw - gap;
+                else if ("layoutmenu".equals(name)) nx = 625f - bw;
+                else if ("calendar".equals(name)) nx = 657f;
+                else if ("playermenu".equals(name)) nx = 657f + bw + gap;
+                else if ("settingmenu".equals(name)) nx = 885f;
+                else nx = STAGE_MENU_CENTER_X + (s.origX - STAGE_MENU_CENTER_X) * TOP_BAR_SCALE;
+                changed |= commitLogged(c, s, nx, s.origY, TOP_BAR_SCALE, 1.0f, "menu/" + name);
             }
         }
         return changed;
     }
 
     private static boolean scaleChatBoard(Container chatboard) {
-        boolean changed = false;
-        float anchorY = chatboard.bnd.h > 0f ? chatboard.bnd.h : 245f;
+        Saved barSaved = getSaved(chatboard);
+        float h = chatboard.bnd.h > 0f ? chatboard.bnd.h : 245f;
+        // Scale entire chatboard frame from the bottom edge so buttons never stick out above the silver bar
+        float barY = SCREEN_H - h * BOTTOM_BAR_SCALE;
+        boolean changed = applyBar(chatboard, barSaved, barSaved.origX, barY, 1.0f, BOTTOM_BAR_SCALE, "chatboard:bar");
         int n = chatboard.getComponentCount();
         for (int i = 0; i < n; i++) {
-            Component c = chatboard.componentAt(i);
+            Component c = safeChild(chatboard, i);
             if (c == null || !c.isVisible()) continue;
             String name = getName(c);
             Saved s = getSaved(c);
             if ("chattarget".equals(name)) {
-                // Anchor at left edge of chattarget so it grows rightward without clipping left
-                changed |= applyAnchored(c, s, BOTTOM_SCALE, BOTTOM_SCALE, s.origX, anchorY, false, "chat/chattarget");
+                changed |= commitLogged(c, s, s.origX, s.origY, BOTTOM_BAR_SCALE, 1.0f, "chat/chattarget");
             } else if ("chatinput".equals(name)) {
-                // Keep horizontal width 1.0x (520px at x=209..729) so it never overlaps Area or Sit!
-                changed |= applyAnchored(c, s, 1.0f, BOTTOM_SCALE, s.origX, anchorY, false, "chat/chatinput");
+                // Keep 1.0x width so the input field sits cleanly between Area and Sit
+                changed |= commitLogged(c, s, s.origX, s.origY, 1.0f, 1.0f, "chat/chatinput");
             } else if ("sit".equals(name) || "emotion".equals(name) || "chatlog".equals(name)) {
-                // Anchor right-side controls at right edge (1280) and bottom edge
-                changed |= applyAnchored(c, s, BOTTOM_SCALE, BOTTOM_SCALE, SCREEN_W, anchorY, false, "chat/" + name);
+                float nx = SCREEN_W + (s.origX - SCREEN_W) * BOTTOM_BAR_SCALE;
+                changed |= commitLogged(c, s, nx, s.origY, BOTTOM_BAR_SCALE, 1.0f, "chat/" + name);
             }
         }
         return changed;
+    }
+
+    private static boolean applyBar(Container c, Saved s, float nx, float ny, float nsx, float nsy, String tag) {
+        if (!canReapply(c.p, s)) return false;
+        return commitLogged(c, s, nx, ny, nsx, nsy, tag);
     }
 
     private static boolean applyAnchored(
@@ -207,13 +271,7 @@ public final class AndroidHudScaler {
         if (clampBottom && ny + (c.bnd.y + c.bnd.h) * nsy > SCREEN_H) {
             ny -= (ny + (c.bnd.y + c.bnd.h) * nsy - SCREEN_H);
         }
-
-        boolean did = commit(c, s, nx, ny, nsx, nsy);
-        if (did) {
-            logOnce("applied:" + tag,
-                    "scaled " + tag + " f=(" + fx + "," + fy + ") p=(" + s.origX + "," + s.origY + ")->(" + nx + "," + ny + "," + nsx + "," + nsy + ")");
-        }
-        return did;
+        return commitLogged(c, s, nx, ny, nsx, nsy, tag);
     }
 
     private static boolean scaleCentered(Component c, String tag) {
@@ -244,12 +302,25 @@ public final class AndroidHudScaler {
         if (top < PAD) ny += (PAD - top);
         if (bottom > SCREEN_H - PAD) ny -= (bottom - (SCREEN_H - PAD));
 
+        return commitLogged(c, s, nx, ny, nsx, nsy, "centered/" + tag);
+    }
+
+    private static boolean commitLogged(Component c, Saved s, float nx, float ny, float nsx, float nsy, String tag) {
+        if (!canReapply(c.p, s)) return false;
         boolean did = commit(c, s, nx, ny, nsx, nsy);
         if (did) {
             logOnce("applied:" + tag,
-                    "scaled centered " + tag + " f=" + factor + " to (" + nx + "," + ny + "," + nsx + ")");
+                    "scaled " + tag + " p=(" + s.origX + "," + s.origY + ")->(" + nx + "," + ny + "," + nsx + "," + nsy + ")");
         }
         return did;
+    }
+
+    private static Component safeChild(Container parent, int i) {
+        try {
+            return parent.componentAt(i);
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     private static Saved getSaved(Component c) {

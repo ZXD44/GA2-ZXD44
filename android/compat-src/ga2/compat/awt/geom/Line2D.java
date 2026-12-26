@@ -19,7 +19,8 @@ public abstract class Line2D implements Shape {
     public static class Float extends Line2D {
         public float x1, y1, x2, y2;
         public Float() {}
-        public Float(float x1, float y1, float x2, float y2) { this.x1 = x1; this.y1 = y1; this.x2 = x2; this.y2 = y2; }
+        public Float(float x1, float y1, float x2, float y2) { setLine(x1, y1, x2, y2); }
+        public void setLine(float x1, float y1, float x2, float y2) { this.x1 = x1; this.y1 = y1; this.x2 = x2; this.y2 = y2; }
         public double getX1() { return x1; }
         public double getY1() { return y1; }
         public double getX2() { return x2; }

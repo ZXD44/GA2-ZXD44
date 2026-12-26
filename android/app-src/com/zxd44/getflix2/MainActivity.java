@@ -25,6 +25,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
@@ -45,6 +46,7 @@ public final class MainActivity extends Activity {
     private static final String PREFS = "ga2_prefs";
     private static final String KEY_MODE = "net_mode";
     private static final String KEY_JOIN_IP = "join_ip";
+    private static final String KEY_PAD_VISIBLE = "moba_visible";
 
     private R2AssetDownloader downloader;
     private TextView ipView;
@@ -59,10 +61,15 @@ public final class MainActivity extends Activity {
     private volatile boolean packsReady = false;
     private boolean gameRunning = false;
     private GameSurfaceView gameView;
+    private TouchControlsView touchControls;
+    private ImageButton padToggleBtn;
+    private boolean padEnabled = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ga2.client.ui.SkinPicker.attach(this);
+        if (savedInstanceState == null) ga2.client.ui.SkinPicker.view(getIntent());
         CompatBridge.setContext(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
@@ -70,24 +77,28 @@ public final class MainActivity extends Activity {
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.parseColor("#0B0F17"));
+        scroll.setFillViewport(true);
         int pad = dp(16);
 
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
+        left.setGravity(Gravity.CENTER_VERTICAL);
         left.setPadding(pad, pad, pad, pad);
-        scroll.addView(left);
+        scroll.addView(left, new FrameLayout.LayoutParams(
+                Math.min(dp(420), getResources().getDisplayMetrics().widthPixels),
+                FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP));
 
         TextView title = new TextView(this);
-        title.setText("GetFlix2 66334 · Native Android");
+        title.setText("GetFlix2");
         title.setTextColor(Color.parseColor("#FACC15"));
-        title.setTextSize(20);
+        title.setTextSize(32);
+        title.setShadowLayer(dp(6), 0, dp(2), Color.BLACK);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         left.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("ART + OpenGL ES 3.0 + Tailscale LAN TCP · Authentic 2008 Engine");
-        sub.setTextColor(Color.parseColor("#94A3B8"));
+        sub.setText("66334    /    LAN  +  TAILSCALE");
+        sub.setTextColor(Color.parseColor("#E2E8F0"));
         sub.setTextSize(12);
         sub.setPadding(0, dp(2), 0, dp(12));
         left.addView(sub);
@@ -104,19 +115,19 @@ public final class MainActivity extends Activity {
         ipView = new TextView(this);
         String ipLabel = netInfo.tailscaleIp != null
                 ? "Tailscale IP: " + netInfo.tailscaleIp
-                : "LAN IP: " + primaryIp + " (Tailscale not detected)";
+                : "LAN IP: " + primaryIp + " (ไม่พบ Tailscale)";
         ipView.setText(ipLabel);
         ipView.setTextColor(netInfo.tailscaleIp != null ? Color.parseColor("#4ADE80") : Color.parseColor("#E2E8F0"));
         ipView.setTextSize(13);
         ipView.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         ipRow.addView(ipView, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        Button copyBtn = smallButton("Copy IP", "#1E293B", "#F8FAFC");
+        Button copyBtn = smallButton("คัดลอก IP", "#1E293B", "#F8FAFC");
         copyBtn.setOnClickListener(v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
                 cm.setPrimaryClip(ClipData.newPlainText("GA2 IP", primaryIp));
-                Toast.makeText(this, "Copied " + primaryIp, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "คัดลอกแล้ว " + primaryIp, Toast.LENGTH_SHORT).show();
             }
         });
         ipRow.addView(copyBtn);
@@ -128,13 +139,13 @@ public final class MainActivity extends Activity {
 
         hostRb = new RadioButton(this);
         hostRb.setId(View.generateViewId());
-        hostRb.setText("Host (0.0.0.0:7000/8000/8001)");
+        hostRb.setText("เปิดห้อง");
         hostRb.setTextColor(Color.WHITE);
         hostRb.setTextSize(12);
 
         RadioButton joinRb = new RadioButton(this);
         joinRb.setId(View.generateViewId());
-        joinRb.setText("Join Friend (Tailscale IP)");
+        joinRb.setText("เข้าห้องเพื่อน");
         joinRb.setTextColor(Color.WHITE);
         joinRb.setTextSize(12);
 
@@ -143,7 +154,7 @@ public final class MainActivity extends Activity {
         netCard.addView(modeGroup);
 
         joinIpInput = new EditText(this);
-        joinIpInput.setHint("Friend Tailscale / LAN IP (e.g. 100.64.x.x)");
+        joinIpInput.setHint("IP ของเพื่อนผ่าน Tailscale / LAN (เช่น 100.64.x.x)");
         joinIpInput.setHintTextColor(Color.parseColor("#64748B"));
         joinIpInput.setTextColor(Color.WHITE);
         joinIpInput.setTextSize(13);
@@ -156,10 +167,10 @@ public final class MainActivity extends Activity {
 
         boolean isJoin = "join".equals(prefs.getString(KEY_MODE, "host"));
         modeGroup.check(isJoin ? joinRb.getId() : hostRb.getId());
-        joinIpInput.setEnabled(isJoin);
+        joinIpInput.setVisibility(isJoin ? View.VISIBLE : View.GONE);
         modeGroup.setOnCheckedChangeListener((g, id) -> {
             boolean j = (id == joinRb.getId());
-            joinIpInput.setEnabled(j);
+            joinIpInput.setVisibility(j ? View.VISIBLE : View.GONE);
             prefs.edit().putString(KEY_MODE, j ? "join" : "host").apply();
         });
         left.addView(netCard);
@@ -167,7 +178,7 @@ public final class MainActivity extends Activity {
         // R2 Asset Pack card
         LinearLayout assetCard = card();
         assetStatusView = new TextView(this);
-        assetStatusView.setText("Checking local game packs…");
+        assetStatusView.setText("กำลังตรวจไฟล์เกม…");
         assetStatusView.setTextColor(Color.parseColor("#E2E8F0"));
         assetStatusView.setTextSize(12);
         assetCard.addView(assetStatusView);
@@ -181,13 +192,13 @@ public final class MainActivity extends Activity {
         LinearLayout btnRow = new LinearLayout(this);
         btnRow.setOrientation(LinearLayout.HORIZONTAL);
 
-        downloadBtn = smallButton("Download / Verify Packs (1.38 GB)", "#334155", "#F8FAFC");
+        downloadBtn = smallButton("โหลด / ตรวจไฟล์", "#334155", "#F8FAFC");
         downloadBtn.setOnClickListener(v -> onDownloadClicked());
         LinearLayout.LayoutParams dlParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         dlParams.rightMargin = dp(8);
         btnRow.addView(downloadBtn, dlParams);
 
-        playBtn = smallButton("Play GetFlix2 2008", "#FACC15", "#0B0F17");
+        playBtn = smallButton("เริ่มเล่น", "#FACC15", "#0B0F17");
         playBtn.setTypeface(Typeface.DEFAULT_BOLD);
         playBtn.setTextSize(14);
         playBtn.setEnabled(false);
@@ -196,7 +207,20 @@ public final class MainActivity extends Activity {
         assetCard.addView(btnRow);
         left.addView(assetCard);
 
-        setContentView(scroll);
+        FrameLayout home = new FrameLayout(this);
+        android.widget.ImageView art = new android.widget.ImageView(this);
+        art.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+        try (java.io.InputStream in = getAssets().open("skyline.png")) {
+            art.setImageBitmap(android.graphics.BitmapFactory.decodeStream(in));
+        } catch (java.io.IOException ex) {
+            android.util.Log.w("Launcher", "Background unavailable", ex);
+        }
+        home.addView(art);
+        scroll.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0xF0081026, 0x80081026, 0x00081026}));
+        home.addView(scroll);
+        setContentView(home);
         applyImmersive();
         refreshAssetSummary();
     }
@@ -210,7 +234,7 @@ public final class MainActivity extends Activity {
                 .putString(KEY_JOIN_IP, targetIp)
                 .apply();
         if (!hostMode && targetIp.isEmpty()) {
-            Toast.makeText(this, "Enter friend Tailscale/LAN IP first", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "กรอก IP ของเพื่อนก่อน", Toast.LENGTH_SHORT).show();
             return;
         }
         gameRunning = true;
@@ -221,6 +245,47 @@ public final class MainActivity extends Activity {
         gameView = new GameSurfaceView(this);
         frame.addView(gameView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        padEnabled = prefs.getBoolean(KEY_PAD_VISIBLE, false);
+
+        touchControls = new TouchControlsView(this);
+        touchControls.setVisibility(padEnabled ? View.VISIBLE : View.GONE);
+        frame.addView(touchControls, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        Button back = smallButton("กลับ", "#95CB18", "#101C04");
+        back.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_back, 0, 0, 0);
+        back.setCompoundDrawablePadding(dp(3));
+        back.setTypeface(Typeface.DEFAULT_BOLD);
+        back.setMinWidth(0);
+        back.setMinimumWidth(0);
+        back.setMinHeight(0);
+        back.setMinimumHeight(0);
+        back.setPadding(dp(8), dp(4), dp(10), dp(4));
+        back.setVisibility(View.GONE);
+        back.setOnClickListener(v -> {
+            AndroidConsole console = AndroidClient.getAndroidConsole();
+            if (console == null) return;
+            touchControls.releaseAll();
+            console.setVirtualKey(27, true);
+            console.setVirtualKey(27, false);
+        });
+        FrameLayout.LayoutParams backLp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, dp(36), Gravity.TOP | Gravity.END);
+        backLp.topMargin = dp(6);
+        backLp.rightMargin = dp(8);
+        frame.addView(back, backLp);
+
+        padToggleBtn = new ImageButton(this);
+        padToggleBtn.setPadding(dp(6), dp(6), dp(6), dp(6));
+        padToggleBtn.setOnClickListener(v -> setPadEnabled(!padEnabled));
+        FrameLayout.LayoutParams toggleLp = new FrameLayout.LayoutParams(
+                dp(42), dp(42), Gravity.TOP | Gravity.END);
+        toggleLp.topMargin = Math.round(getResources().getDisplayMetrics().heightPixels * 0.21f);
+        toggleLp.rightMargin = dp(8);
+        frame.addView(padToggleBtn, toggleLp);
+        refreshPadToggleStyle();
 
         setContentView(frame);
         applyImmersive();
@@ -233,24 +298,59 @@ public final class MainActivity extends Activity {
                 primaryIp,
                 targetIp,
                 () -> runOnUiThread(this::showSoftKeyboard),
-                () -> runOnUiThread(this::hideSoftKeyboard)
+                () -> runOnUiThread(this::hideSoftKeyboard),
+                visible -> runOnUiThread(() -> back.setVisibility(visible ? View.VISIBLE : View.GONE))
         );
     }
 
+    private void setPadEnabled(boolean enabled) {
+        padEnabled = enabled;
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(KEY_PAD_VISIBLE, enabled).apply();
+        if (touchControls != null) {
+            if (!enabled) touchControls.releaseAll();
+            touchControls.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        }
+        refreshPadToggleStyle();
+    }
+
+    private void refreshPadToggleStyle() {
+        if (padToggleBtn == null) return;
+        padToggleBtn.setContentDescription(padEnabled ? "ซ่อนจอย" : "เปิดจอย");
+        padToggleBtn.setTooltipText(padToggleBtn.getContentDescription());
+        padToggleBtn.setImageResource(padEnabled ? R.drawable.ic_pad_hide : R.drawable.ic_pad);
+        padToggleBtn.setBackground(rounded(padEnabled ? 0xD418443C : 0xC7111930));
+    }
+
     private void showSoftKeyboard() {
+        if (touchControls != null) {
+            touchControls.releaseAll();
+            touchControls.setVisibility(View.GONE);
+        }
         if (gameView == null) return;
+        gameView.editorActive = true;
         gameView.requestFocus();
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (imm != null) imm.showSoftInput(gameView, InputMethodManager.SHOW_IMPLICIT);
+        if (imm != null) {
+            imm.restartInput(gameView);
+            imm.showSoftInput(gameView, InputMethodManager.SHOW_IMPLICIT);
+        }
     }
 
     private void hideSoftKeyboard() {
+        AndroidConsole cons = AndroidClient.getAndroidConsole();
+        if (cons != null) cons.notifyKeyboardHidden();
+        if (touchControls != null && padEnabled) {
+            touchControls.setVisibility(View.VISIBLE);
+        }
         if (gameView == null) return;
+        gameView.editorActive = false;
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         if (imm != null) imm.hideSoftInputFromWindow(gameView.getWindowToken(), 0);
     }
 
     private static final class GameSurfaceView extends SurfaceView {
+        volatile boolean editorActive;
+
         GameSurfaceView(Context ctx) {
             super(ctx);
             setFocusable(true);
@@ -289,11 +389,12 @@ public final class MainActivity extends Activity {
 
         @Override
         public boolean onCheckIsTextEditor() {
-            return true;
+            return editorActive;
         }
 
         @Override
         public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
+            if (!editorActive) return null;
             outAttrs.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
             outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_DONE;
             return new BaseInputConnection(this, false) {
@@ -322,6 +423,21 @@ public final class MainActivity extends Activity {
                     if (event.getAction() == KeyEvent.ACTION_UP) return onKeyUp(event.getKeyCode(), event);
                     return true;
                 }
+
+                @Override
+                public boolean performEditorAction(int editorAction) {
+                    if (editorAction == EditorInfo.IME_ACTION_DONE
+                            || editorAction == EditorInfo.IME_ACTION_SEND
+                            || editorAction == EditorInfo.IME_ACTION_GO) {
+                        AndroidConsole cons = AndroidClient.getAndroidConsole();
+                        if (cons != null) {
+                            cons.injectKey(10, '\n', true);
+                            cons.injectKey(10, '\n', false);
+                        }
+                        return true;
+                    }
+                    return super.performEditorAction(editorAction);
+                }
             };
         }
     }
@@ -334,16 +450,17 @@ public final class MainActivity extends Activity {
                 int pct = st[3] > 0 ? (int) (st[2] * 1000L / st[3]) : 0;
                 boolean ready = st[1] > 0 && st[0] == st[1];
                 packsReady = ready;
-                String msg = String.format(Locale.US, "Packs: %d / %d files (%.2f / %.2f GB)%s",
+                String msg = String.format(Locale.US, "แพ็กเกม %d / %d ไฟล์ (%.2f / %.2f GB)%s",
                         st[0], st[1], st[2] / 1073741824.0, st[3] / 1073741824.0,
-                        ready ? " · READY" : "");
+                        ready ? " · พร้อมเล่น" : "");
                 runOnUiThread(() -> {
                     assetStatusView.setText(msg);
                     progressBar.setProgress(pct);
                     playBtn.setEnabled(ready);
+                    if (ready && ga2.client.ui.SkinPicker.hasFile()) launchGame();
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> assetStatusView.setText("Manifest error: " + e.getMessage()));
+                runOnUiThread(() -> assetStatusView.setText("อ่านรายการไฟล์ไม่ได้ " + e.getMessage()));
             }
         }).start();
     }
@@ -352,11 +469,11 @@ public final class MainActivity extends Activity {
         if (downloading) {
             downloader.cancel();
             downloading = false;
-            downloadBtn.setText("Download / Verify Packs (1.38 GB)");
+            downloadBtn.setText("โหลด / ตรวจไฟล์");
             return;
         }
         downloading = true;
-        downloadBtn.setText("Cancel Download");
+        downloadBtn.setText("ยกเลิกการดาวน์โหลด");
         downloader.syncAll(new R2AssetDownloader.Listener() {
             @Override
             public void onProgress(long completedBytes, long totalBytes, String currentFile, int doneFiles, int totalFiles) {
@@ -375,9 +492,9 @@ public final class MainActivity extends Activity {
                 packsReady = true;
                 runOnUiThread(() -> {
                     progressBar.setProgress(1000);
-                    assetStatusView.setText(String.format(Locale.US, "Ready: %d files (%.2f GB) in %s",
+                    assetStatusView.setText(String.format(Locale.US, "พร้อมเล่น %d ไฟล์ (%.2f GB) ใน %s",
                             totalFiles, totalBytes / 1073741824.0, rootDir.getName()));
-                    downloadBtn.setText("Verify Packs Again");
+                    downloadBtn.setText("ตรวจไฟล์อีกครั้ง");
                     playBtn.setEnabled(true);
                 });
             }
@@ -386,8 +503,8 @@ public final class MainActivity extends Activity {
             public void onError(String message) {
                 downloading = false;
                 runOnUiThread(() -> {
-                    assetStatusView.setText("Download stopped: " + message);
-                    downloadBtn.setText("Resume Download");
+                    assetStatusView.setText("หยุดดาวน์โหลดแล้ว " + message);
+                    downloadBtn.setText("ดาวน์โหลดต่อ");
                 });
             }
         });
@@ -396,7 +513,7 @@ public final class MainActivity extends Activity {
     private LinearLayout card() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackgroundColor(Color.parseColor("#131B2A"));
+        box.setBackground(rounded(0xE5111930));
         int p = dp(12);
         box.setPadding(p, p, p, p);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -406,12 +523,21 @@ public final class MainActivity extends Activity {
         return box;
     }
 
+    private android.graphics.drawable.GradientDrawable rounded(int color) {
+        android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
+        shape.setCornerRadius(dp(14));
+        shape.setColor(color);
+        shape.setStroke(dp(1), 0x33FFFFFF);
+        return shape;
+    }
+
     private Button smallButton(String label, String bgHex, String fgHex) {
         Button b = new Button(this);
         b.setText(label);
         b.setAllCaps(false);
         b.setTextSize(12);
-        b.setBackgroundColor(Color.parseColor(bgHex));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x44FFFFFF), rounded(Color.parseColor(bgHex)), null));
         b.setTextColor(Color.parseColor(fgHex));
         b.setPadding(dp(12), dp(8), dp(12), dp(8));
         return b;
@@ -443,13 +569,35 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        if (touchControls != null) touchControls.releaseAll();
+        hideSoftKeyboard();
+        super.onPause();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         applyImmersive();
     }
 
     @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        ga2.client.ui.SkinPicker.view(intent);
+        if (packsReady && ga2.client.ui.SkinPicker.hasFile()) launchGame();
+    }
+
+    @Override
+    protected void onActivityResult(int request, int status, android.content.Intent data) {
+        super.onActivityResult(request, status, data);
+        ga2.client.ui.SkinPicker.receive(this, request, status, data);
+    }
+
+    @Override
     protected void onDestroy() {
+        ga2.client.ui.SkinPicker.detach(this);
+        if (touchControls != null) touchControls.releaseAll();
         if (downloader != null) downloader.cancel();
         super.onDestroy();
     }

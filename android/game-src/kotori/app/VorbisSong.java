@@ -6,6 +6,8 @@ import android.media.MediaExtractor;
 import android.media.MediaFormat;
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Android MediaCodec Vorbis decoder for packed voice clips. Times are in seconds. */
 public final class VorbisSong {
@@ -13,10 +15,25 @@ public final class VorbisSong {
     public int samplebits = 16;
     public int channel = 1;
     public int frames;
+    private static final ExecutorService decoder = Executors.newSingleThreadExecutor(
+            r -> new Thread(r, "GA2-VoiceDecode"));
+    private volatile boolean disposed;
     private byte[] pcm;
 
     public VorbisSong(final byte[] data) {
-        if (data == null || data.length == 0) return;
+        decode(data);
+    }
+
+    private VorbisSong() {}
+
+    public static VorbisSong prepare(byte[] data) {
+        VorbisSong song = new VorbisSong();
+        decoder.execute(() -> song.decode(data));
+        return song;
+    }
+
+    private void decode(final byte[] data) {
+        if (disposed || data == null || data.length == 0) return;
         MediaExtractor extractor = new MediaExtractor();
         MediaCodec codec = null;
         try {
@@ -53,9 +70,10 @@ public final class VorbisSong {
 
             ByteArrayOutputStream out = new ByteArrayOutputStream(Math.max(4096, data.length * 4));
             MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+            byte[] chunk = new byte[8192];
             boolean inDone = false;
             boolean outDone = false;
-            while (!outDone) {
+            while (!outDone && !disposed) {
                 if (!inDone) {
                     int idx = codec.dequeueInputBuffer(10_000L);
                     if (idx >= 0) {
@@ -76,9 +94,9 @@ public final class VorbisSong {
                         ByteBuffer ob = codec.getOutputBuffer(oidx);
                         ob.position(info.offset);
                         ob.limit(info.offset + info.size);
-                        byte[] chunk = new byte[info.size];
-                        ob.get(chunk);
-                        out.write(chunk);
+                        if (info.size > chunk.length) chunk = new byte[info.size];
+                        ob.get(chunk, 0, info.size);
+                        out.write(chunk, 0, info.size);
                     }
                     codec.releaseOutputBuffer(oidx, false);
                     if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) outDone = true;
@@ -86,13 +104,18 @@ public final class VorbisSong {
                     break;
                 }
             }
-            pcm = out.toByteArray();
-            frames = pcm.length / Math.max(1, channel * 2);
-        } catch (Throwable ignored) {
-            pcm = null;
-            frames = 0;
+            if (disposed) return;
+            byte[] samples = out.toByteArray();
+            synchronized (this) {
+                if (disposed) return;
+                pcm = samples;
+                frames = samples.length / Math.max(1, channel * 2);
+            }
+            android.util.Log.i("GA2-Voice", "Decoded " + frames + " frames on " + Thread.currentThread().getName());
+        } catch (Exception e) {
+            android.util.Log.w("GA2-Voice", "Could not decode voice", e);
         } finally {
-            try { if (codec != null) { codec.stop(); codec.release(); } } catch (Throwable ignored) {}
+            try { if (codec != null) codec.release(); } catch (RuntimeException ignored) {}
             try { extractor.release(); } catch (Throwable ignored) {}
         }
     }
@@ -100,6 +123,7 @@ public final class VorbisSong {
     public static int liveDecoders() { return 0; }
 
     public synchronized void dispose() {
+        disposed = true;
         pcm = null;
         frames = 0;
     }

@@ -12,7 +12,7 @@ import java.util.jar.*;
  * - Redirects Resource.fromClass -> APK JarSource via AndroidPaths
  * - Resolves relative file paths in ga2.* / kotori.* -> Android external files dir
  * - Routes JpegGLImage & VecMovie through Android MovieTexture
- * - Keeps TitleScene, TCPConnection, TCPConnectionServer, StageServerRunner untouched
+ * - Keeps TCPConnection, TCPConnectionServer, StageServerRunner untouched
  */
 public final class AndroidPatch {
     private static final Set<String> IO_TARGETS = Set.of(
@@ -106,6 +106,61 @@ public final class AndroidPatch {
                 + "}");
         patched.put("kotori/gfx/img/JpegGLImage.class", toBytes(jpeg));
 
+        // Load compressed voices through the existing resource path on the game thread.
+        // Only MediaCodec runs asynchronously. A cold battle clip can be skipped until ready.
+        CtClass voice = pool.get("ga2.data.VoiceSet");
+        CtMethod prepare = CtNewMethod.copy(voice.getDeclaredMethod("getVoiceSound"), "prepareBattleClip", voice, null);
+        prepare.instrument(new ExprEditor() {
+            @Override public void edit(NewExpr expr) throws CannotCompileException {
+                if (expr.getClassName().equals("kotori.app.VorbisSong"))
+                    expr.replace("{ $_ = kotori.app.VorbisSong.prepare($1); }");
+            }
+        });
+        voice.addMethod(prepare);
+        voice.addMethod(CtNewMethod.make(
+                "public void warmBattleVoice() { if (song != null || voice == null || err) return;"
+                + " for (int i = 0; i < voice.length; i++) if (voice[i] != null) { prepareBattleClip(i); return; } }", voice));
+        voice.getDeclaredMethod("preloard").setBody("{ warmBattleVoice(); }");
+        patched.put("ga2/data/VoiceSet.class", toBytes(voice));
+
+        CtClass player = pool.get("ga2.stage.PlayerViewModel");
+        player.getDeclaredMethod("updatePlayerViewData").insertAfter(
+                "{ if (voiceset != null && ga2.setting.GameSetting.getSetting().voiceenabled) voiceset.warmBattleVoice(); }");
+        patched.put("ga2/stage/PlayerViewModel.class", toBytes(player));
+
+        CtClass model = pool.get("kotori.gfx.KGLScriptModel");
+        model.instrument(new ExprEditor() {
+            @Override public void edit(MethodCall call) throws CannotCompileException {
+                if (call.getClassName().equals("ga2.data.VoiceSet") && call.getMethodName().equals("getVoiceSound"))
+                    call.replace("{ $_ = $0.prepareBattleClip($1); }");
+            }
+        });
+        patched.put("kotori/gfx/KGLScriptModel.class", toBytes(model));
+
+        CtClass figure = pool.get("kotori.kwt.TextFigure");
+        figure.getDeclaredMethod("setFont").insertBefore(
+                "{ if ($1 instanceof kotori.gfx.font.SingleBitmapFont && ga2.android.ThaiText.containsThai(this.text))"
+                + " $1 = kotori.kwt.KWTManager.getLibrary().getFont(\"gothic\"); }");
+        figure.getDeclaredMethod("setText").insertAfter(
+                "{ if (this.font instanceof kotori.gfx.font.SingleBitmapFont && ga2.android.ThaiText.containsThai(this.text))"
+                + " this.setFont(this.font); }");
+        patched.put("kotori/kwt/TextFigure.class", toBytes(figure));
+
+        // 3b. AmpedButton2 labels are set directly from code (e.g. "Hide Players"), not through the dict.
+        CtClass button2 = pool.get("ga2.laf.amped2.AmpedButton2");
+        button2.getDeclaredMethod("setParam").insertBefore(
+                "{ if ($1 == 54 && ($2 instanceof String)) $2 = ga2.android.ThaiText.display((String)$2); }");
+        patched.put("ga2/laf/amped2/AmpedButton2.class", toBytes(button2));
+
+        CtClass texture = pool.get("kotori.gfx.img.ResourceTexture");
+        texture.getDeclaredMethod("_texImage").instrument(new ExprEditor() {
+            @Override public void edit(MethodCall call) throws CannotCompileException {
+                if (call.getMethodName().equals("getContent"))
+                    call.replace("{ $_ = ga2.android.ThaiButtons.caption($0, $proceed()); }");
+            }
+        });
+        patched.put("kotori/gfx/img/ResourceTexture.class", toBytes(texture));
+
         // 4. VecMovie is overridden directly in android/game-src/kotori/app/VecMovie.java
 
         // 5. Null guard in AmpedStageData.getCollisionModel
@@ -147,12 +202,151 @@ public final class AndroidPatch {
                     while ((n = is.read(buf)) >= 0) baos.write(buf, 0, n);
                     raw = baos.toByteArray();
                 }
-                if (!mentionsIoClass(raw)) continue;
+                boolean ui = name.startsWith("ga2/client/ui/") || name.startsWith("ga2/stage/ui/")
+                        || name.startsWith("ga2/laf/");
+                if (!ui && !mentionsIoClass(raw)) continue;
 
                 CtClass cc = pool.get(clsName);
                 if (cc.isFrozen()) cc.defrost();
                 final int[] hits = {0};
+                if (clsName.equals("ga2.client.ui.SkinEditScene")) {
+                    for (CtMethod start : cc.getDeclaredMethods())
+                        if (start.getName().equals("start"))
+                            start.insertAfter("{ ga2.client.ui.SkinPicker.editor(topmenu); }");
+                    cc.getDeclaredMethod("exit").insertBefore("{ ga2.client.ui.SkinPicker.editor(null); }");
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.stage.ui.MyRoomStagePanel")) {
+                    cc.getDeclaredMethod("updateFrame").insertAfter(
+                            "{ if (ga2.client.ui.SkinPicker.hasFile()) ga2.client.ui.SkinPicker.enter(skineditmenu); }");
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.client.ui.SkinEditScene$TopMenu")) {
+                    cc.getDeclaredMethod("saveSkin").setBody(
+                            "{ ga2.client.ui.SkinPicker.save(buildPlayerSkinData(), this.this$0.extraskin); }");
+                    cc.getDeclaredMethod("openSkin").setBody(
+                            "{ this.this$0.bodyedit.saveParts(); this.this$0.faceedit.saveParts();"
+                            + " this.this$0.headedit.saveParts(); ga2.client.ui.SkinPicker.open(this); }");
+                    cc.getDeclaredMethod("loadSkinFile").instrument(new ExprEditor() {
+                        public void edit(FieldAccess field) throws CannotCompileException {
+                            if (field.isWriter() && field.getFieldName().equals("accs"))
+                                field.replace("{ $proceed(ga2.client.ui.SkinPicker.equippedAccessory(this.this$0)); }");
+                        }
+                        public void edit(MethodCall call) throws CannotCompileException {
+                            if (call.getMethodName().equals("partsSelect"))
+                                call.replace("{ }");
+                            else if (call.getClassName().equals("ga2.data.PlayerViewData") && call.getMethodName().equals("set"))
+                                call.replace("{ $5 = this.this$0.ui.accs; $proceed($$); }");
+                            else if (call.getMethodName().equals("readObject"))
+                                call.replace("{ try { $_ = $proceed(); } finally { $0.close(); } }");
+                            else if (call.getMethodName().equals("uncompress"))
+                                call.replace("{ $_ = kotori.util.KotoriUtil.uncompressUntrusted($1); }");
+                        }
+                    });
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.client.ui.ImageCanvas")) {
+                    // Fit after layout. Desktop panning allows half the viewport to be empty.
+                    cc.addField(CtField.make("private boolean fitOnPaint;", cc));
+                    cc.getDeclaredMethod("setImage").insertAfter("{ if ($4) fitOnPaint = true; }");
+                    cc.getDeclaredMethod("paint").insertBefore(
+                            "{ if (fitOnPaint && img != null && bnd.w > 0 && bnd.h > 0) {"
+                            + " int i = 0; while (i+1 < zooms.length && img.getWidth()*zooms[i+1] <= bnd.w*100"
+                            + " && img.getHeight()*zooms[i+1] <= bnd.h*100) i++;"
+                            + " fitOnPaint = false; cx = 0; cy = 0; setZoom(i); } }");
+                    for (String method : List.of("move", "zoom"))
+                        cc.getDeclaredMethod(method).insertAfter("{ setZoom(zoomi); }");
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.client.ui.SkinEditorBand") || clsName.equals("ga2.client.ui.SkinEditorDock")) {
+                    cc.getDeclaredMethod("makeButton").insertBefore("{ $1 = ga2.android.ThaiText.display($1); }");
+                    if (clsName.endsWith("Band")) {
+                        // Keep selection tools together on row one and colour tools on row two.
+                        cc.getDeclaredMethod("modeButtons").insertAfter(
+                                "{ if (!$1) { $_[3] = clearbtn; $_[4] = fillbtn; $_[5] = colorswapbtn;"
+                                + " $_[6] = scopebtn; $_[7] = methodbtn; } }");
+                        cc.getDeclaredMethod("modeButtonRects").insertBefore(
+                                "{ if ($5 >= 8 && $4 >= 28 + $7) $6 = ($3 + $7) / (($5 + 1) / 2) - $7 - 0.1f; }");
+                        cc.getDeclaredMethod("toleranceLabel").setBody("{ return \"ความไว \" + ga2.client.ui.ImageCanvas.wandTolerance; }");
+                        cc.getDeclaredMethod("angleLabel").setBody("{ return \"มุม \" + (int)ROTATE_ANGLES[rotateAngle]; }");
+                        cc.getDeclaredMethod("axisLabel").insertAfter("{ $_ = $_.replace(\"Axis\", \"แกน\"); }");
+                        cc.getDeclaredMethod("setLabel").insertBefore("{ $2 = ga2.android.ThaiText.display($2); }");
+                    } else {
+                        for (String method : List.of("autoSaveLabel", "outlineLabel"))
+                            cc.getDeclaredMethod(method).insertAfter("{ $_ = ga2.android.ThaiText.display($_); }");
+                    }
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.stage.ui.ArcadeStagePanel")) {
+                    // Local Arcade uses the same explicit Yes/No dialog as the tutorial.
+                    // Keep the original match restrictions and prompts for network play.
+                    cc.getDeclaredMethod("processKeyEvent").instrument(new ExprEditor() {
+                        @Override public void edit(MethodCall call) throws CannotCompileException {
+                            if (!call.getMethodName().equals("showForceExit")) return;
+                            call.replace("{ if (this.con instanceof ga2.stage.ArcadeScene) "
+                                    + "$_ = \"yes\".equals(ga2.laf.amped2.AmpedPopupWindow.confiemPopup("
+                                    + "\"$challenge.confirm.giveup\", this.getKWTManager())); "
+                                    + "else $_ = $proceed(); }");
+                            hits[0]++;
+                        }
+                    });
+                    if (hits[0] != 1) throw new IllegalStateException("Unexpected Arcade exit handler");
+                }
+                if (clsName.equals("ga2.client.ui.TutorialExitPanel")) {
+                    cc.getDeclaredMethod("setStageConnector").insertAfter(
+                            "{ if (exit != null && $1 != null && $1.getStagePanel() instanceof ga2.stage.ui.EventBattleStagePanel) exit.setVisible(false); }");
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.client.ui.TitleScene")) {
+                    cc.getDeclaredMethod("start").insertAfter("{ ga2.client.ui.SkinPicker.title(skinedit); }");
+                    cc.getConstructor("(ZZ)V").insertAfter(
+                            "{ if (cnt != null) ga2.android.TitleArt.install(cnt); }");
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.setting.GameSetting")) {
+                    cc.getDeclaredMethod("applyLocalTextOverrides").insertAfter(
+                            "{ ga2.android.ThaiText.apply(this.dicts); }");
+                    hits[0]++;
+                }
+                if (clsName.equals("ga2.client.ui.TalkPanel")) {
+                    cc.getDeclaredMethod("message").insertBefore("{ $1 = ga2.android.ThaiText.display($1); }");
+                    hits[0]++;
+                }
+                if (clsName.startsWith("ga2.stage.ui.PracticeStagePanel")) {
+                    for (CtMethod method : cc.getDeclaredMethods()) {
+                        if (!method.getName().equals("setTechName") || !method.getSignature().equals("(Ljava/lang/String;)V")) continue;
+                        method.insertBefore("{ $1 = ga2.android.ThaiText.display($1); }");
+                        hits[0]++;
+                    }
+                }
                 cc.instrument(new ExprEditor() {
+                    @Override
+                    public void edit(FieldAccess f) throws CannotCompileException {
+                        if (!ui || !f.isReader() || !f.getSignature().equals("Ljava/lang/String;")
+                                || !f.getClassName().startsWith("ga2.data.")
+                                || !Set.of("name", "desc", "rewardtext").contains(f.getFieldName())
+                                || f.getClassName().contains("UserInfo") || f.getClassName().contains("UserData")) return;
+                        f.replace("{ $_ = ga2.android.ThaiText.display($proceed()); }");
+                        hits[0]++;
+                    }
+
+                    @Override
+                    public void edit(MethodCall call) throws CannotCompileException {
+                        if (!ui) return;
+                        if ((clsName.equals("ga2.client.ui.TalkPanel$ChooseDialog")
+                                || (clsName.equals("ga2.client.ui.TalkPanel") && call.where().getName().equals("speaker")))
+                                && call.getMethodName().equals("setText") && call.getSignature().equals("(Ljava/lang/String;)V")) {
+                            call.replace("{ $proceed(ga2.android.ThaiText.display($1)); }");
+                            hits[0]++;
+                        } else if (call.getClassName().startsWith("ga2.data.")
+                                && !call.getClassName().contains("User")
+                                && call.getSignature().equals("()Ljava/lang/String;")
+                                && Set.of("getName", "getDesc", "getDescription").contains(call.getMethodName())) {
+                            call.replace("{ $_ = ga2.android.ThaiText.display($proceed()); }");
+                            hits[0]++;
+                        }
+                    }
+
                     @Override
                     public void edit(NewExpr ne) throws CannotCompileException {
                         String cn = ne.getClassName();

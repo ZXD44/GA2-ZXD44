@@ -14,17 +14,22 @@ import java.util.Locale;
 /** Android Typeface + Paint + Bitmap glyph rasterizer backing SystemFont. */
 public final class AndroidFont {
     private static final class FontEntry {
-        final Paint paint;
+        final Paint paint, thai;
         Paint altPaint;
         int altX, altY;
         final float ascent, descent, height;
 
         FontEntry(Paint p) {
             this.paint = p;
+            thai = new Paint(p);
+            thai.setTypeface(Typeface.create("sans-serif", p.getTypeface().getStyle()));
+            thai.setTextLocale(new Locale("th"));
+            thai.setAntiAlias(true);
+            thai.setTextScaleX(0.94f);
             Paint.FontMetrics fm = p.getFontMetrics();
             this.ascent = Math.max(1f, -fm.ascent);
             this.descent = Math.max(0f, fm.descent);
-            this.height = Math.max(1f, fm.descent - fm.ascent);
+            this.height = Math.max(1f, fm.descent - fm.ascent + Math.max(0f, fm.leading));
         }
     }
 
@@ -36,6 +41,8 @@ public final class AndroidFont {
     private static int[] scratchPx;
 
     private AndroidFont() {}
+
+    static boolean isThai(char c) { return c >= 0x0e01 && c <= 0x0e5b; }
 
     public static synchronized int activateFont(String fontfile) {
         if (fontfile == null || fontfile.isEmpty()) return 0;
@@ -67,18 +74,38 @@ public final class AndroidFont {
         return bold ? Typeface.create(tf, Typeface.BOLD) : tf;
     }
 
+    // Mirrors ga2.client.drv.lwjgl3.Lwjgl3FontCalibration so wrapped dialogs match 2008 box heights
+    private static float calibratedSize(String name, int requestedSize, int flags) {
+        if (requestedSize <= 0) return Math.max(1f, requestedSize);
+        String family = name == null ? "" : name.toLowerCase(Locale.ROOT);
+        boolean large = (flags & 0x40) != 0;
+        if (family.contains("yahei") || family.contains("msyh")) {
+            if (!large && requestedSize == 18) return 12.0f;
+            if (!large && requestedSize == 20) return 14.0f;
+            return large ? requestedSize : Math.round(requestedSize * 2.0f / 3.0f);
+        }
+        if (family.contains("pmingliu") || family.contains("mingliu")) {
+            if (!large && requestedSize == 11) return 8.0f;
+            if (large && requestedSize == 27) return 26.0f;
+            return large ? requestedSize : Math.round(requestedSize * 0.73f);
+        }
+        return requestedSize;
+    }
+
     private static Paint makePaint(String name, int size, int flags) {
         boolean bold = (flags & 1) != 0;
         boolean aa = (flags & 32) != 0 || true;
+        float renderSize = calibratedSize(name, size, flags);
         Paint p = new Paint();
         p.setTypeface(resolveTypeface(name, bold));
-        p.setTextSize(Math.max(1f, size));
+        p.setTextSize(Math.max(1f, renderSize));
         p.setAntiAlias(aa);
         p.setSubpixelText(true);
-        p.setTextScaleX(0.90f);
+        p.setTextScaleX(1.0f);
         p.setColor(Color.WHITE);
         p.setFilterBitmap(true);
         if (bold && !p.getTypeface().isBold()) p.setFakeBoldText(true);
+        android.util.Log.i("AndroidFont", "init name=" + name + " req=" + size + " flags=" + flags + " -> " + renderSize);
         return p;
     }
 
@@ -107,15 +134,15 @@ public final class AndroidFont {
         out[2] = fe.height;
     }
 
-    public static synchronized void measure(int ref, char c, float[] out) {
+    public static synchronized void measure(int ref, String s, float[] out) {
         FontEntry fe = entries.get(ref);
         if (fe == null) {
             out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0; out[4] = 4; out[5] = 0; out[6] = 0; out[7] = 0;
             return;
         }
-        boolean useAlt = fe.altPaint != null && c > 0x7F;
-        Paint p = useAlt ? fe.altPaint : fe.paint;
-        String s = String.valueOf(c);
+        char c = s.charAt(0);
+        boolean useAlt = !isThai(c) && fe.altPaint != null && c > 0x7F;
+        Paint p = isThai(c) ? fe.thai : useAlt ? fe.altPaint : fe.paint;
         float adv = p.measureText(s);
         if (Character.isWhitespace(c)) {
             out[0] = 0; out[1] = 0; out[2] = fe.ascent; out[3] = fe.descent;
@@ -123,7 +150,7 @@ public final class AndroidFont {
             return;
         }
         Rect bounds = new Rect();
-        p.getTextBounds(s, 0, 1, bounds);
+        p.getTextBounds(s, 0, s.length(), bounds);
         int w = Math.max(1, bounds.width() + 2);
         int h = Math.max(1, bounds.height() + 2);
         int lsb = bounds.left - 1;
@@ -138,10 +165,10 @@ public final class AndroidFont {
         out[7] = useAlt ? 1f : 0f;
     }
 
-    public static synchronized void renderGlyph(int ref, char c, int w, int h, int cy, float lsb, boolean useAlt, byte[] out) {
+    public static synchronized void renderGlyph(int ref, String s, int w, int h, int cy, float lsb, boolean useAlt, byte[] out) {
         FontEntry fe = entries.get(ref);
         if (fe == null || w <= 0 || h <= 0 || out.length < w * h) return;
-        Paint p = (useAlt && fe.altPaint != null) ? fe.altPaint : fe.paint;
+        Paint p = isThai(s.charAt(0)) ? fe.thai : (useAlt && fe.altPaint != null) ? fe.altPaint : fe.paint;
         if (scratchBmp == null || scratchBmp.getWidth() < w || scratchBmp.getHeight() < h) {
             int nw = Math.max(64, w);
             int nh = Math.max(64, h);
@@ -152,7 +179,7 @@ public final class AndroidFont {
         Canvas canvas = new Canvas(scratchBmp);
         float dx = -lsb + (useAlt ? fe.altX : 0);
         float dy = -cy + (useAlt ? fe.altY : 0);
-        canvas.drawText(String.valueOf(c), dx, dy, p);
+        canvas.drawText(s, dx, dy, p);
         scratchBmp.getPixels(scratchPx, 0, w, 0, 0, w, h);
         int total = w * h;
         for (int i = 0; i < total; i++) {

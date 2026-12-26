@@ -17,7 +17,8 @@ public abstract class Rectangle2D implements Shape {
     public static class Float extends Rectangle2D {
         public float x, y, width, height;
         public Float() {}
-        public Float(float x, float y, float w, float h) { this.x = x; this.y = y; this.width = w; this.height = h; }
+        public Float(float x, float y, float w, float h) { setRect(x, y, w, h); }
+        public void setRect(float x, float y, float w, float h) { this.x = x; this.y = y; this.width = w; this.height = h; }
         public double getX() { return x; }
         public double getY() { return y; }
         public double getWidth() { return width; }

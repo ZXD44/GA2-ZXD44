@@ -31,7 +31,17 @@ public class Graphics2D extends Graphics {
     private Composite composite = AlphaComposite.SrcOver;
     private AffineTransform transform = new AffineTransform();
 
-    public Graphics2D(Canvas canvas) {
+    private final BufferedImage owner;
+
+    private Canvas drawingCanvas() {
+        if (owner != null) owner.beforeDraw();
+        return canvas;
+    }
+
+    public Graphics2D(Canvas canvas) { this(canvas, null); }
+
+    public Graphics2D(Canvas canvas, BufferedImage owner) {
+        this.owner = owner;
         this.canvas = canvas;
         this.paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);
         applyColor();
@@ -129,7 +139,7 @@ public class Graphics2D extends Graphics {
     }
 
     public Graphics create() {
-        Graphics2D g = new Graphics2D(canvas);
+        Graphics2D g = new Graphics2D(canvas, owner);
         g.color = this.color;
         g.awtPaint = this.awtPaint;
         g.font = this.font;
@@ -212,53 +222,53 @@ public class Graphics2D extends Graphics {
     public void clearRect(int x, int y, int width, int height) {
         android.graphics.Paint p = new android.graphics.Paint();
         p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        canvas.drawRect(x, y, x + width, y + height, p);
+        drawingCanvas().drawRect(x, y, x + width, y + height, p);
     }
 
     public void fillRect(int x, int y, int width, int height) {
         syncPaintForDraw();
         paint.setStyle(android.graphics.Paint.Style.FILL);
-        canvas.drawRect(x, y, x + width, y + height, paint);
+        drawingCanvas().drawRect(x, y, x + width, y + height, paint);
     }
 
     public void drawRect(int x, int y, int width, int height) {
         syncPaintForDraw();
         applyStroke();
         paint.setStyle(android.graphics.Paint.Style.STROKE);
-        canvas.drawRect(x, y, x + width, y + height, paint);
+        drawingCanvas().drawRect(x, y, x + width, y + height, paint);
     }
 
     public void fillRoundRect(int x, int y, int width, int height, int arcW, int arcH) {
         syncPaintForDraw();
         paint.setStyle(android.graphics.Paint.Style.FILL);
-        canvas.drawRoundRect(new RectF(x, y, x + width, y + height), arcW * 0.5f, arcH * 0.5f, paint);
+        drawingCanvas().drawRoundRect(new RectF(x, y, x + width, y + height), arcW * 0.5f, arcH * 0.5f, paint);
     }
 
     public void drawRoundRect(int x, int y, int width, int height, int arcW, int arcH) {
         syncPaintForDraw();
         applyStroke();
         paint.setStyle(android.graphics.Paint.Style.STROKE);
-        canvas.drawRoundRect(new RectF(x, y, x + width, y + height), arcW * 0.5f, arcH * 0.5f, paint);
+        drawingCanvas().drawRoundRect(new RectF(x, y, x + width, y + height), arcW * 0.5f, arcH * 0.5f, paint);
     }
 
     public void fillOval(int x, int y, int width, int height) {
         syncPaintForDraw();
         paint.setStyle(android.graphics.Paint.Style.FILL);
-        canvas.drawOval(new RectF(x, y, x + width, y + height), paint);
+        drawingCanvas().drawOval(new RectF(x, y, x + width, y + height), paint);
     }
 
     public void drawOval(int x, int y, int width, int height) {
         syncPaintForDraw();
         applyStroke();
         paint.setStyle(android.graphics.Paint.Style.STROKE);
-        canvas.drawOval(new RectF(x, y, x + width, y + height), paint);
+        drawingCanvas().drawOval(new RectF(x, y, x + width, y + height), paint);
     }
 
     public void drawLine(int x1, int y1, int x2, int y2) {
         syncPaintForDraw();
         applyStroke();
         paint.setStyle(android.graphics.Paint.Style.STROKE);
-        canvas.drawLine(x1, y1, x2, y2, paint);
+        drawingCanvas().drawLine(x1, y1, x2, y2, paint);
     }
 
     public void fillPolygon(int[] xPoints, int[] yPoints, int nPoints) {
@@ -269,7 +279,7 @@ public class Graphics2D extends Graphics {
         p.close();
         syncPaintForDraw();
         paint.setStyle(android.graphics.Paint.Style.FILL);
-        canvas.drawPath(p, paint);
+        drawingCanvas().drawPath(p, paint);
     }
 
     public void drawPolygon(int[] xPoints, int[] yPoints, int nPoints) {
@@ -281,7 +291,7 @@ public class Graphics2D extends Graphics {
         syncPaintForDraw();
         applyStroke();
         paint.setStyle(android.graphics.Paint.Style.STROKE);
-        canvas.drawPath(p, paint);
+        drawingCanvas().drawPath(p, paint);
     }
 
     public void draw(Shape s) {
@@ -289,14 +299,14 @@ public class Graphics2D extends Graphics {
         syncPaintForDraw();
         applyStroke();
         paint.setStyle(android.graphics.Paint.Style.STROKE);
-        canvas.drawPath(toPath(s), paint);
+        drawingCanvas().drawPath(toPath(s), paint);
     }
 
     public void fill(Shape s) {
         if (s == null) return;
         syncPaintForDraw();
         paint.setStyle(android.graphics.Paint.Style.FILL);
-        canvas.drawPath(toPath(s), paint);
+        drawingCanvas().drawPath(toPath(s), paint);
     }
 
     public void drawString(String str, int x, int y) { drawString(str, (float) x, (float) y); }
@@ -305,7 +315,7 @@ public class Graphics2D extends Graphics {
         syncPaintForDraw();
         applyFont();
         paint.setStyle(android.graphics.Paint.Style.FILL);
-        canvas.drawText(str, x, y, paint);
+        drawingCanvas().drawText(str, x, y, paint);
     }
 
     private Bitmap unwrap(Image img) {
@@ -316,7 +326,7 @@ public class Graphics2D extends Graphics {
         Bitmap bmp = unwrap(img);
         if (bmp == null) return false;
         applyColor();
-        canvas.drawBitmap(bmp, x, y, paint);
+        drawingCanvas().drawBitmap(bmp, x, y, paint);
         return true;
     }
 
@@ -324,7 +334,7 @@ public class Graphics2D extends Graphics {
         Bitmap bmp = unwrap(img);
         if (bmp == null) return false;
         applyColor();
-        canvas.drawBitmap(bmp, null, new Rect(x, y, x + width, y + height), paint);
+        drawingCanvas().drawBitmap(bmp, null, new Rect(x, y, x + width, y + height), paint);
         return true;
     }
 
@@ -342,7 +352,7 @@ public class Graphics2D extends Graphics {
         Bitmap bmp = unwrap(img);
         if (bmp == null) return false;
         applyColor();
-        canvas.drawBitmap(bmp, new Rect(sx1, sy1, sx2, sy2), new Rect(dx1, dy1, dx2, dy2), paint);
+        drawingCanvas().drawBitmap(bmp, new Rect(sx1, sy1, sx2, sy2), new Rect(dx1, dy1, dx2, dy2), paint);
         return true;
     }
 
@@ -350,7 +360,7 @@ public class Graphics2D extends Graphics {
         Bitmap bmp = unwrap(img);
         if (bmp == null) return false;
         applyColor();
-        canvas.drawBitmap(bmp, xform != null ? xform.toAndroidMatrix() : new Matrix(), paint);
+        drawingCanvas().drawBitmap(bmp, xform != null ? xform.toAndroidMatrix() : new Matrix(), paint);
         return true;
     }
 

@@ -28,7 +28,7 @@
 - `tools/AndroidPatch.java` — Javassist hook เส้นทางไฟล์ Android (`AndroidPaths`), resource ใน APK, JPEG/VecMovie และ null guard
 - `tools/gen_glandroid.py` — สร้าง `kotori.gfx.GLGraphics` ที่ส่งต่อเข้า `kotori.gfx.GLAndroid` (OpenGL ES 3.0)
 - `android/AndroidManifest.xml`, `android/res/`, `android/assets/r2-manifest.json` — คอนฟิกแอป (ชื่อ `GetFlix2` + ไอคอนจาก `GetFlix2.exe`) และรายการไฟล์ 74 ไฟล์ (1.38 GiB) บน R2
-- `android/app-src/com/zxd44/getflix2/` — `MainActivity`, `R2AssetDownloader`, `TailscaleNet`
+- `android/app-src/com/zxd44/getflix2/` — `MainActivity`, `TouchControlsView`, `R2AssetDownloader`, `TailscaleNet`
 - `android/compat-src/ga2/compat/` — Android shims สำหรับ `java.awt`/`javax.swing`/`javax.imageio`/`javax.sound`/`java.lang.management`
 - `android/game-src/` — `AndroidPaths`, `AndroidHudScaler`, `Console`/`AndroidConsole` (EGL14 + VSync 60Hz + Touch coalescing + Soft Keyboard), `SystemFont`/`AndroidFont`, `AndroidAudioManager`/`VorbisSong`, `GLAndroid` (zero-`glBufferSubData` DirectBuffer GLES 3.0), `AndroidClient`, `ChannelServer`/`AndroidStages`
 - `.build/android/testing/` — ภาพหน้าจอและไฟล์ทดสอบ (gitignored, แยก `iqoo12/`, `emulator/`, `legacy-phases/`)

@@ -96,8 +96,8 @@ public class BufferedImage extends Image implements RenderedImage {
     public int getHeight(ImageObserver observer) { return height; }
     public int getType() { return imageType; }
     public ColorModel getColorModel() { return colorModel; }
-    public WritableRaster getRaster() { syncBitmapToBuffer(); return raster; }
-    public Raster getData() { syncBitmapToBuffer(); return raster; }
+    public WritableRaster getRaster() { syncBitmapToBuffer(); bufferDirty = true; return raster; }
+    public Raster getData() { syncBitmapToBuffer(); bufferDirty = true; return raster; }
 
     public int getRGB(int x, int y) {
         syncBitmapToBuffer();
@@ -118,11 +118,13 @@ public class BufferedImage extends Image implements RenderedImage {
     public int[] getRGB(int startX, int startY, int w, int h, int[] rgbArray, int offset, int scansize) {
         syncBitmapToBuffer();
         if (rgbArray == null) rgbArray = new int[offset + h * scansize];
+        syncBufferToBitmap();
         bitmap.getPixels(rgbArray, offset, scansize, startX, startY, w, h);
         return rgbArray;
     }
 
     public void setRGB(int startX, int startY, int w, int h, int[] rgbArray, int offset, int scansize) {
+        syncBufferToBitmap();
         bitmap.setPixels(rgbArray, offset, scansize, startX, startY, w, h);
         bitmapDirty = true;
     }
@@ -130,7 +132,12 @@ public class BufferedImage extends Image implements RenderedImage {
     public Graphics2D createGraphics() {
         syncBufferToBitmap();
         bitmapDirty = true;
-        return new Graphics2D(new Canvas(bitmap));
+        return new Graphics2D(new Canvas(bitmap), this);
+    }
+
+    public void beforeDraw() {
+        syncBufferToBitmap();
+        bitmapDirty = true;
     }
 
     public Graphics getGraphics() { return createGraphics(); }
